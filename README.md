@@ -1,0 +1,27 @@
+# Website Portofolio Andreas Calvin Soetjijo
+
+Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: https://andreassoetjijo.github.io
+
+## Isi folder
+- `index.html` : halaman utama (Tentang, Pengalaman, Keahlian, Karya, Publikasi, Kontak)
+- `css/style.css` : tampilan
+- `js/works.js` : **daftar karya** (bagian yang paling sering diubah)
+- `js/main.js` : kode yang menampilkan kartu karya (tidak perlu diubah)
+- `assets/` : tempat gambar karya dan favicon
+- `sitemap.xml`, `robots.txt` : supaya mudah ditemukan Google
+
+## Menambah karya baru
+1. Buka `js/works.js`, klik ikon pensil (Edit).
+2. Salin satu blok `{ ... },` lalu tempel di paling atas daftar `WORKS`.
+3. Ubah `title`, `year`, `category`, `summary`, dan isi `impact` dengan capaian berangka.
+4. Kalau ada gambar, unggah ke folder `assets/` lalu tulis `image: "assets/nama-gambar.jpg"`.
+5. Kalau karyanya punya tautan publik (PDF, demo, video, artefak), isi `link` dan `linkLabel`.
+6. Klik Commit changes. Website otomatis ter-update dalam 1–2 menit.
+
+Kategori baru akan muncul sendiri sebagai tombol filter.
+
+## Agar cepat muncul di Google
+Daftarkan alamat website di Google Search Console, lalu kirim `sitemap.xml`.
+
+## Pindah ke domain sendiri (nanti)
+Beli domain (misalnya `.com`), lalu di Settings → Pages isi Custom domain dan atur DNS sesuai petunjuk GitHub. Ganti `andreassoetjijo.github.io` di `index.html`, `sitemap.xml`, dan `robots.txt` dengan domain baru.
