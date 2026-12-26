@@ -14,6 +14,9 @@
   catch (e) { return; }
   var scene = new T.Scene(), world = new T.Group();
   scene.add(world);
+  // tepi bayangan dihaluskan dengan 4 sampel saja (bawaan three.js 17), jauh lebih ringan untuk kartu grafis lama
+  T.ShaderChunk.shadowmap_pars_fragment = T.ShaderChunk.shadowmap_pars_fragment.replace(/#if defined\( SHADOWMAP_TYPE_PCF \)[\s\S]*?\( 1\.0 \/ 17\.0 \);/,
+    '#if defined( SHADOWMAP_TYPE_PCF )\nvec2 g = shadowCoord.xy * shadowMapSize - 0.5, f = fract( g ), px = 1.0 / shadowMapSize, uv = ( floor( g ) + 0.5 ) * px;\nshadow = mix( mix( texture2DCompare( shadowMap, uv, shadowCoord.z ), texture2DCompare( shadowMap, uv + vec2( px.x, 0.0 ), shadowCoord.z ), f.x ), mix( texture2DCompare( shadowMap, uv + vec2( 0.0, px.y ), shadowCoord.z ), texture2DCompare( shadowMap, uv + px, shadowCoord.z ), f.x ), f.y );');
 
   /* ---------- bahan dan bentuk dasar ---------- */
   function lam(o) { return new T.MeshLambertMaterial(o || {}); }
@@ -238,9 +241,11 @@
 
   /* ---------- cahaya: siang dan malam ---------- */
   var sky = new T.HemisphereLight(0xffffff, 0xcfe3b4, 0.72), sun = new T.DirectionalLight(0xfff4d8, 0.52);
-  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.01; sun.shadow.radius = 2; scene.add(sky, sun, sun.target);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+  sun.castShadow = true;  sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.01; sun.shadow.radius = 2; scene.add(sky, sun, sun.target);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
+  // peta bayangan besar untuk seluruh kota, lebih kecil saat satu bangunan dibuka karena diperbarui terus
   function bayang(x, y, z, r) {
+    var u = SHOT || r > 10 ? Math.min(4096, renderer.capabilities.maxTextureSize) : 2048; if (sun.shadow.mapSize.x !== u) { sun.shadow.mapSize.set(u, u); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
     sun.target.position.set(x, y, z); sun.position.set(x - 9 * 1.3, y + 20 * 1.3, z + 13 * 1.3); var s = sun.shadow.camera; s.left = s.bottom = -r; s.right = s.top = r; s.near = 1; s.far = 75; s.updateProjectionMatrix(); sun.shadow.bias = r > 10 ? -0.0004 : -0.0002; renderer.shadowMap.needsUpdate = true;
   }
   var root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
@@ -309,7 +314,7 @@
   }
   var dengar = null; function kabar() { if (dengar) dengar(buka, e, buka ? GRUP[buka].n : jumlah); }
 
-  var clock = 0, last = 0, on = false, drag = null, sway = 0;
+  var hitungan = 0, clock = 0, last = 0, on = false, drag = null, sway = 0;
   function naik(x) { return x < 3.3 ? 0.04 : x < 4.12 ? 0.04 + (x - 3.3) / 0.82 * 0.235 : x < 9.08 ? 0.275 : x < 9.9 ? 0.275 - (x - 9.08) / 0.82 * 0.235 : 0.04; }
   function jalan(g, x, z, arah) { g.position.set(x, naik(x), z); g.rotation.y = arah > 0 ? 0 : PI; g.rotation.z = arah * (naik(x + 0.3) - naik(x - 0.3)) / 0.6; g.scale.setScalar(Math.max(0.001, Math.min(1, (12.3 - Math.abs(x)) * 2.2))); }
   function step(dt, nyata) {
@@ -324,7 +329,7 @@
     drone.position.set(1.2 + Math.sin(clock * 0.45) * 3, 5.6 + Math.sin(clock * 1.7) * 0.1, 3.4 + Math.cos(clock * 0.45) * 1.6);
     if (!drag) { sway += dt; turn += (Math.sin(sway * 0.22) * 0.16 - turn) * Math.min(1, dt * (buka ? 0.35 : 0.8)); }
     if (maju < 1) maju = Math.min(1, maju + nyata / 1.3);
-    if (buka && maju > 0.55 && e !== eTuju) { var d = nyata / 1.6; e = e < eTuju ? Math.min(eTuju, e + d) : Math.max(eTuju, e - d); urai(buka, e); renderer.shadowMap.needsUpdate = true; kabar(); }
+    if (buka && maju > 0.55 && e !== eTuju) { var d = nyata / 1.6; e = e < eTuju ? Math.min(eTuju, e + d) : Math.max(eTuju, e - d); urai(buka, e); if (e === eTuju || ++hitungan % 3 === 0) renderer.shadowMap.needsUpdate = true; kabar(); }
     pandang(maju);
   }
   // kalau perangkat terasa berat, ketajaman diturunkan bertahap, lalu kota hanya digambar saat disentuh
