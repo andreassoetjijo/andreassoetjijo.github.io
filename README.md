@@ -7,7 +7,8 @@ Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: ht
 - `css/style.css` : tampilan (tema kota berkelanjutan)
 - `js/city.js` : model kota 3D di halaman depan, memakai `js/vendor/three.min.js`
 - `js/works.js` : **daftar karya** (bagian yang paling sering diubah)
-- `js/main.js` : kode yang menampilkan kartu karya (tidak perlu diubah)
+- `js/posts.js` : daftar posting LinkedIn; gambar slide dan PDF-nya ada di `assets/posting/`
+- `js/main.js` : kode yang menampilkan kartu karya dan posting (tidak perlu diubah)
 - `assets/` : gambar; foto asli ada di `assets/foto/`, ilustrasi karya ada di `assets/works/`
 - `sitemap.xml`, `robots.txt` : supaya mudah ditemukan Google
 
