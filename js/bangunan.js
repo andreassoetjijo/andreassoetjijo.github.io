@@ -38,7 +38,7 @@
   P.bola = function (c, x, y, z, a, b, d, kind) { this.raw(kind || 's', c, a, 0, 0, 0, b || a, 0, 0, 0, d || a, x, y, z); };
   // balok atau pipa dari titik a ke titik b
   P.arah = function (kind, c, a, b, h, w, naik, geser) {
-    var x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], n = hypot(x, y, z) || 1e-6, dx = x / n, dy = y / n, dz = z / n;
+    var x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], n = hypot(x, y, z), dx = x / n, dy = y / n, dz = z / n; if (n < 1e-5) return;
     var sx, sy, sz, q;
     if (Math.abs(dy) > 0.995) { sx = 1; sy = 0; sz = 0; } else { q = hypot(dx, dz); sx = -dz / q; sy = 0; sz = dx / q; }
     var ux = sy * dz - sz * dy, uy = sz * dx - sx * dz, uz = sx * dy - sy * dx; naik = naik || 0; geser = geser || 0;

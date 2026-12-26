@@ -24,13 +24,12 @@
     for (i = 0; i < 3; i++) v.push(-0.5, 0, 0.5, s[i + 2][0], s[i + 2][1], 0.5, s[i + 1][0], s[i + 1][1], 0.5);
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g;
   })();
-  var datarMat = lam(); datarMat.flatShading = true;
   var kacaMat = lam({ transparent: true, opacity: 0.3, depthWrite: false }), lampuMat = lam({ emissive: 0x6b5a20 });
   // jenis: [bentuk, bahan, membuat bayangan]
   var KIND = {
     b: [new T.BoxGeometry(1, 1, 1), lam(), 1], f: [new T.BoxGeometry(1, 1, 1), lam(), 0], g: [new T.BoxGeometry(1, 1, 1), kacaMat, 0], e: [new T.BoxGeometry(1, 1, 1), lampuMat, 0],
     c: [new T.CylinderGeometry(0.5, 0.5, 1, 8), lam(), 1], r: [new T.CylinderGeometry(0.5, 0.5, 1, 32), lam(), 1], gr: [new T.CylinderGeometry(0.5, 0.5, 1, 32), kacaMat, 0], n: [new T.CylinderGeometry(0.5, 0.5, 1, 6), lam(), 0],
-    u: [datar(new T.CylinderGeometry(0.5, 0.7, 1, 4).rotateY(PI / 4)), lam(), 1], s: [new T.SphereGeometry(0.5, 8, 6), lam(), 0], l: [new T.IcosahedronGeometry(0.5, 1), datarMat, 1], t: [genteng, lam(), 1]
+    u: [datar(new T.CylinderGeometry(0.5, 0.7, 1, 4).rotateY(PI / 4)), lam(), 1], s: [new T.SphereGeometry(0.5, 8, 6), lam(), 0], l: [new T.IcosahedronGeometry(0.5, 1), lam(), 1], t: [genteng, lam(), 1]
   };
   var k = new B.Kit();
   function put(c, x, y, z, w, h, d) { k.box(c, x, y, z, w, h, d); }
@@ -175,16 +174,43 @@
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { k.pipa(0x24414a, [q[0] * 0.18, 0.01, q[1] * 0.1], [q[0] * 0.5, 0.05, q[1] * 0.5], 0.05); k.cyl(0x24414a, q[0] * 0.5, 0, q[1] * 0.5, 0.11, 0.12); k.cyl(0xffc526, q[0] * 0.5, 0.12, q[1] * 0.5, 0.06, 0.03); k.bola(q[0] > 0 ? 0x3fb56a : 0xe2574c, q[0] * 0.5, -0.01, q[1] * 0.5, 0.05); k.pipa(0x24414a, [q[0] * 0.16, -0.04, q[1] * 0.13], [q[0] * 0.2, -0.3, q[1] * 0.24], 0.025); });
   [-1, 1].forEach(function (z) { k.pipa(0x24414a, [-0.28, -0.3, z * 0.24], [0.28, -0.3, z * 0.24], 0.03); });
 
-  /* ---------- jadikan satu per jenis supaya ringan ---------- */
-  var GRUP = {}, jumlah = 0;
+  /* ---------- gabungkan komponen jadi beberapa bongkah besar supaya ringan ---------- */
+  // padat: membuat bayangan; rata: tanpa bayangan; kota dibagi 3 x 3 petak supaya yang di luar layar tidak ikut digambar
+  var GRUP = {}, jumlah = 0, warnaMat = lam({ vertexColors: true }), bahan = { padat: warnaMat, rata: warnaMat, baut: warnaMat, kaca: kacaMat, lampu: lampuMat };
+  kacaMat.vertexColors = lampuMat.vertexColors = true;
+  function kelas(kind) { return kind === 'g' || kind === 'gr' ? 'kaca' : kind === 'e' ? 'lampu' : kind === 'n' ? 'baut' : KIND[kind][2] ? 'padat' : 'rata'; }
+  Object.keys(KIND).forEach(function (j) { var g = KIND[j][0]; KIND[j].p = g.attributes.position.array; KIND[j].n = g.attributes.normal.array; KIND[j].i = g.index ? g.index.array : null; KIND[j].v = KIND[j].p.length / 3; KIND[j].t = g.index ? g.index.count : KIND[j].v; });
+  var wadah = {};
   Object.keys(k.bag).forEach(function (id) {
-    var b = k.bag[id], d = KIND[b.kind], n = b.c.length / 3, m = new T.InstancedMesh(d[0], d[1], n), g = GRUP[b.g] || (GRUP[b.g] = { grup: new T.Group(), lapis: {}, n: 0, baut: [] });
-    m.instanceMatrix = new T.InstancedBufferAttribute(new Float32Array(b.m), 16); m.instanceColor = new T.InstancedBufferAttribute(new Float32Array(b.c), 3);
-    m.castShadow = !!d[2]; m.receiveShadow = d[1] !== kacaMat; m.frustumCulled = false; if (d[1] === kacaMat) m.renderOrder = 2;
-    if (!g.lapis[b.l]) { g.lapis[b.l] = new T.Group(); g.grup.add(g.lapis[b.l]); }
-    g.lapis[b.l].add(m); g.n += n; jumlah += n; if (b.kind === 'n') { g.baut.push(m); m.visible = false; }
+    var b = k.bag[id], jenis = kelas(b.kind), n = b.c.length / 3, g = GRUP[b.g] || (GRUP[b.g] = { grup: new T.Group(), lapis: {}, n: 0, baut: [] });
+    g.n += n; jumlah += n; if (b.g === 'kota' && jenis === 'baut') return;
+    for (var q = 0; q < n; q++) {
+      var o = q * 16, petak = b.g === 'kota' ? Math.max(0, Math.min(2, Math.floor((b.m[o + 12] + 12.5) / 8.34))) * 3 + Math.max(0, Math.min(2, Math.floor((b.m[o + 14] + 12.5) / 8.34))) : 0, kunci = b.g + '|' + b.l + '|' + jenis + '|' + petak;
+      var w = wadah[kunci] || (wadah[kunci] = { g: b.g, l: b.l, jenis: jenis, isi: [], v: 0, t: 0 }), d = KIND[b.kind];
+      w.isi.push(b, q); w.v += d.v; w.t += d.t;
+    }
+  });
+  Object.keys(wadah).forEach(function (kunci) {
+    var w = wadah[kunci], g = GRUP[w.g], P = new Float32Array(w.v * 3), N = new Int8Array(w.v * 4), C = new Uint8Array(w.v * 4), I = new Uint32Array(w.t), v = 0, t = 0;
+    for (var q = 0; q < w.isi.length; q += 2) {
+      var b = w.isi[q], o = w.isi[q + 1] * 16, u = w.isi[q + 1] * 3, m = b.m, d = KIND[b.kind], p = d.p, n = d.n, i, s = [0, 4, 8].map(function (z) { return 1 / (m[o + z] * m[o + z] + m[o + z + 1] * m[o + z + 1] + m[o + z + 2] * m[o + z + 2] || 1); });
+      var r = b.c[u] * 255, gr = b.c[u + 1] * 255, bl = b.c[u + 2] * 255;
+      for (i = 0; i < d.v; i++) {
+        var x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], a = n[i * 3] * s[0], e2 = n[i * 3 + 1] * s[1], c = n[i * 3 + 2] * s[2], j = v + i;
+        P[j * 3] = m[o] * x + m[o + 4] * y + m[o + 8] * z + m[o + 12]; P[j * 3 + 1] = m[o + 1] * x + m[o + 5] * y + m[o + 9] * z + m[o + 13]; P[j * 3 + 2] = m[o + 2] * x + m[o + 6] * y + m[o + 10] * z + m[o + 14];
+        var nx = m[o] * a + m[o + 4] * e2 + m[o + 8] * c, ny = m[o + 1] * a + m[o + 5] * e2 + m[o + 9] * c, nz = m[o + 2] * a + m[o + 6] * e2 + m[o + 10] * c, l = 127 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
+        N[j * 4] = nx * l; N[j * 4 + 1] = ny * l; N[j * 4 + 2] = nz * l; C[j * 4] = r; C[j * 4 + 1] = gr; C[j * 4 + 2] = bl; C[j * 4 + 3] = 255;
+      }
+      for (i = 0; i < d.t; i++) I[t + i] = v + (d.i ? d.i[i] : i);
+      v += d.v; t += d.t;
+    }
+    var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(P, 3)); geo.setAttribute('normal', new T.BufferAttribute(N, 4, true)); geo.setAttribute('color', new T.BufferAttribute(C, 4, true)); geo.setIndex(new T.BufferAttribute(I, 1)); geo.computeBoundingSphere();
+    var mesh = new T.Mesh(geo, bahan[w.jenis]); mesh.castShadow = w.jenis === 'padat'; mesh.receiveShadow = w.jenis !== 'kaca'; if (w.jenis === 'kaca') mesh.renderOrder = 2;
+    if (!g.lapis[w.l]) { g.lapis[w.l] = new T.Group(); g.grup.add(g.lapis[w.l]); }
+    g.lapis[w.l].add(mesh); if (w.jenis === 'baut') { g.baut.push(mesh); mesh.visible = false; }
     if (!g.grup.parent) world.add(g.grup);
   });
+  wadah = null;
   k.bag = {};
   var train = GRUP.kereta.grup, bus = GRUP.bus.grup, drone = GRUP.drone.grup, mobil = [0, 1, 2].map(function (i) { return GRUP['mobil' + i].grup; }), props = [];
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { var p = new T.Mesh(new T.BoxGeometry(0.56, 0.012, 0.05), lam({ color: 0x33474b })); p.position.set(q[0] * 0.5, 0.15, q[1] * 0.5); drone.add(p); props.push(p); });
@@ -279,7 +305,7 @@
     if (nama) { GRUP[nama].baut.forEach(function (m) { m.visible = true; }); var b = LIHAT[nama][1] || LIHAT[nama][0]; bayang(b[0], b[1], b[2], Math.max(b[3], b[4]) * 1.5 + 1); }
     else bayang(0, 0, 0, 19);
     if (still) { maju = 1; e = eTuju; if (nama) urai(nama, e); renderer.shadowMap.needsUpdate = true; pandang(1); }
-    if (!on) draw(); kabar();
+    if (!on) { draw(); play(true); } kabar();
   }
   var dengar = null; function kabar() { if (dengar) dengar(buka, e, buka ? GRUP[buka].n : jumlah); }
 
@@ -301,19 +327,20 @@
     if (buka && maju > 0.55 && e !== eTuju) { var d = nyata / 1.6; e = e < eTuju ? Math.min(eTuju, e + d) : Math.max(eTuju, e - d); urai(buka, e); renderer.shadowMap.needsUpdate = true; kabar(); }
     pandang(maju);
   }
-  // kalau perangkat terasa berat, ketajaman diturunkan bertahap
-  var catat = 0, lambat = 0;
+  // kalau perangkat terasa berat, ketajaman diturunkan bertahap, lalu kota hanya digambar saat disentuh
+  var catat = 0, lambat = 0, diam = false;
   function loop(now) {
     if (!on) return;
     var dt = (now - last) / 1000 || 0; step(Math.min(0.05, dt), Math.min(0.25, dt)); last = now; draw();
-    if (++catat > 20 && dt < 0.5) { lambat = lambat * 0.95 + dt * 0.05; if (catat > 80 && lambat > 0.036 && rasio > 1) { rasio = Math.max(1, rasio - 0.5); catat = 0; lambat = 0; size(); } }
+    if (++catat > 20 && dt < 0.5) { lambat = lambat * 0.95 + dt * 0.05; if (catat > 80 && lambat > 0.036) { if (rasio > 1) { rasio = Math.max(1, rasio - 0.5); size(); } else if (lambat > 0.055) diam = true; catat = 0; lambat = 0; } }
+    if (diam && maju >= 1 && e === eTuju && !drag) { on = false; return; }
     requestAnimationFrame(loop);
   }
   function play(v) { v = v && !still && !document.hidden; if (v && !on) { on = true; catat = 0; last = performance.now(); requestAnimationFrame(loop); } else if (!v) on = false; }
 
   var canvas = renderer.domElement; canvas.setAttribute('aria-hidden', 'true');
   host.insertBefore(canvas, host.firstChild);
-  canvas.addEventListener('pointerdown', function (ev) { drag = { x: ev.clientX, t: turn }; canvas.setPointerCapture(ev.pointerId); });
+  canvas.addEventListener('pointerdown', function (ev) { drag = { x: ev.clientX, t: turn }; canvas.setPointerCapture(ev.pointerId); play(true); });
   canvas.addEventListener('pointermove', function (ev) { if (drag) { turn = drag.t - (ev.clientX - drag.x) * 0.008; if (!on) draw(); } });
   ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { drag = null; }); });
 
