@@ -57,8 +57,8 @@
     var b = e.target.closest('button');
     if (b) pick(b.getAttribute('data-cat'));
   });
-  // Label di model kota membuka karya yang sesuai
-  document.querySelectorAll('.pin').forEach(function (p) {
+  // Tautan di panel model kota membuka karya dengan kategori yang sesuai
+  document.querySelectorAll('#kupas .card-link').forEach(function (p) {
     p.addEventListener('click', function () { pick(p.getAttribute('data-cat')); });
   });
   pick(active);
