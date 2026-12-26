@@ -9,6 +9,13 @@
     });
   }
 
+  function media(w, img) {
+    var n = (w.photos || []).length;
+    if (n) return '<button type="button" class="card-media" data-buka="' + esc(w.title) + '" aria-label="Buka ' + n + ' gambar: ' + esc(w.title) + '">' + img + '<span class="tag-foto">Lihat ' + n + ' gambar</span></button>';
+    var ilustrasi = (w.image || '').indexOf('assets/works/') === 0;
+    return '<div class="card-media">' + img + (ilustrasi ? '<span class="tag-foto">Ilustrasi</span>' : '') + '</div>';
+  }
+
   function render() {
     grid.classList.toggle('all', active === 'Semua');
     var list = WORKS.filter(function (w) { return active === 'Semua' || w.category === active; });
@@ -22,7 +29,7 @@
         ? '<a class="card-link" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.linkLabel || 'Lihat karya') + ' →</a>'
         : '';
       return '<article class="card">' +
-        '<div class="card-media">' + img + '</div>' +
+        media(w, img) +
         '<div class="card-body">' +
           '<div class="card-meta"><span>' + esc(w.category) + '</span><span>' + esc(w.year) + '</span></div>' +
           '<h3>' + esc(w.title) + '</h3>' +
@@ -55,6 +62,43 @@
     p.addEventListener('click', function () { pick(p.getAttribute('data-cat')); });
   });
   pick(active);
+
+  // Penampil foto: dibuka dari kartu karya, galeri dokumentasi, dan halaman Pengalaman
+  (function () {
+  var lihat = document.getElementById('lihat'), foto = [], ke = 0;
+  if (!lihat) return;
+  var gbr = lihat.querySelector('img'), ket = lihat.querySelector('.lihat-ket'), hit = lihat.querySelector('.lihat-hitung');
+  var galeri = document.querySelectorAll('#photos [data-foto]');
+  function tampil(n) {
+    ke = (n + foto.length) % foto.length;
+    gbr.src = foto[ke][0]; gbr.alt = ket.textContent = foto[ke][1];
+    hit.textContent = (ke + 1) + ' / ' + foto.length;
+    lihat.classList.toggle('satu', foto.length < 2);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-buka],[data-foto]');
+    if (!b) return;
+    var n = 0;
+    if (b.hasAttribute('data-foto')) {
+      foto = Array.prototype.map.call(galeri, function (x) { return [x.querySelector('img').getAttribute('src'), x.getAttribute('data-foto')]; });
+      n = Array.prototype.indexOf.call(galeri, b);
+    } else {
+      var w = WORKS.filter(function (x) { return x.title.indexOf(b.getAttribute('data-buka')) === 0; })[0];
+      if (!w || !w.photos) return;
+      foto = w.photos; n = +(b.getAttribute('data-ke') || 0);
+    }
+    tampil(n); lihat.showModal();
+  });
+  lihat.addEventListener('click', function (e) {
+    if (e.target === lihat || e.target.closest('.lihat-tutup')) lihat.close();
+    else if (e.target.closest('.lihat-lalu')) tampil(ke - 1);
+    else if (e.target.closest('.lihat-lanjut')) tampil(ke + 1);
+  });
+  lihat.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') tampil(ke - 1);
+    if (e.key === 'ArrowRight') tampil(ke + 1);
+  });
+  })();
 
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');

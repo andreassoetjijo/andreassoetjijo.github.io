@@ -12,7 +12,9 @@
     impact    : daftar capaian berangka (boleh kosong: [])
     tags      : kata kunci pendek, misal ["ArcGIS", "Revit"]
     image     : path gambar, misal "assets/works/nama-file.jpg" (boleh "")
-                Gambar sekarang adalah ilustrasi dari model kota; ganti dengan foto karya asli kapan saja.
+                Foto asli disimpan di assets/foto/. Gambar dari assets/works/ otomatis diberi tanda "Ilustrasi".
+    photos    : daftar foto tambahan, tiap foto ditulis ["path gambar", "keterangan"] (boleh dihapus).
+                Kalau diisi, gambar kartu bisa dibuka untuk melihat semua fotonya.
     link      : tautan ke artefak/demo/dokumen publik (boleh "")
     linkLabel : teks tombol tautan, misal "Lihat demo" (boleh "")
 */
@@ -24,7 +26,17 @@ const WORKS = [
     summary: "Survei pemindaian laser dan pemodelan BIM gedung-gedung di kawasan Kementerian PU sebagai dasar manajemen aset digital.",
     impact: ["Model BIM untuk 8 gedung Kementerian PU dengan Autodesk Revit"],
     tags: ["Revit", "TLS", "Laser Scanning", "Asset Management"],
-    image: "assets/works/bim.jpg",
+    image: "assets/foto/bim-1.jpg",
+    photos: [
+      ["assets/foto/bim-1.jpg", "Model BIM gedung Kementerian PU, 1 dari 8"],
+      ["assets/foto/bim-2.jpg", "Model BIM gedung Kementerian PU, 2 dari 8"],
+      ["assets/foto/bim-3.jpg", "Model BIM gedung Kementerian PU, 3 dari 8"],
+      ["assets/foto/bim-4.jpg", "Model BIM gedung Kementerian PU, 4 dari 8"],
+      ["assets/foto/bim-5.jpg", "Model BIM gedung Kementerian PU, 5 dari 8"],
+      ["assets/foto/bim-6.jpg", "Model BIM gedung Kementerian PU, 6 dari 8"],
+      ["assets/foto/bim-7.jpg", "Model BIM gedung Kementerian PU, 7 dari 8"],
+      ["assets/foto/bim-8.jpg", "Model BIM gedung Kementerian PU, 8 dari 8"]
+    ],
     link: "",
     linkLabel: ""
   },
@@ -57,7 +69,13 @@ const WORKS = [
     summary: "Presentasi pengelolaan data spasial yang akuntabel dan efisien dengan ArcGIS Enterprise di Pusdatin Kementerian PU.",
     impact: [],
     tags: ["ArcGIS Enterprise", "Esri", "Spatial Data"],
-    image: "assets/works/map.jpg",
+    image: "assets/foto/geo-penghargaan.jpg",
+    photos: [
+      ["assets/foto/geo-penghargaan.jpg", "Kementerian Pekerjaan Umum menerima penghargaan di GeoInnovation 2026, 3 Desember 2026"],
+      ["assets/foto/andreas.jpg", "Andreas berbicara di sesi GeoInnovation 2026"],
+      ["assets/foto/geo-arcgis-pro.jpg", "Latihan Oriented Imagery di ArcGIS Pro, GeoInnovation 2026"],
+      ["assets/foto/geo-digital-twin.jpg", "Digital twin hub di GeoInnovation 2026"]
+    ],
     link: "",
     linkLabel: ""
   },
@@ -94,7 +112,13 @@ const WORKS = [
     summary: "Kajian dan rekomendasi reformasi parkir Jakarta dengan studi kasus kawasan Dukuh Atas, untuk mendorong peralihan ke transportasi publik.",
     impact: [],
     tags: ["Transport Planning", "Survey", "Policy"],
-    image: "assets/works/street.jpg",
+    image: "assets/foto/parkir-zona.jpg",
+    photos: [
+      ["assets/foto/parkir-zona.jpg", "Peta zona parkir Jakarta"],
+      ["assets/foto/parkir-on-street.jpg", "Peta parkir di badan jalan (on-street)"],
+      ["assets/foto/parkir-off-street.jpg", "Peta parkir di luar badan jalan (off-street)"],
+      ["assets/foto/parkir-park-and-ride.jpg", "Peta lokasi park and ride dan jalur angkutan rel"]
+    ],
     link: "",
     linkLabel: ""
   },
@@ -105,7 +129,15 @@ const WORKS = [
     summary: "Perancangan ulang kawasan Kebon Jeruk dengan sistem transportasi terintegrasi: analisis potensi-masalah, masterplan, citra 3D, dan video tapak.",
     impact: [],
     tags: ["Urban Design", "Masterplan", "SketchUp"],
-    image: "assets/works/kampung.jpg",
+    image: "assets/foto/kebonjeruk-transit.jpg",
+    photos: [
+      ["assets/foto/kebonjeruk-transit.jpg", "Gedung transit beratap hijau"],
+      ["assets/foto/kebonjeruk-kawasan.jpg", "Tampilan seluruh kawasan"],
+      ["assets/foto/kebonjeruk-masterplan.jpg", "Masterplan kawasan"],
+      ["assets/foto/kebonjeruk-stasiun.jpg", "Stasiun kereta"],
+      ["assets/foto/kebonjeruk-terminal.jpg", "Terminal bus"],
+      ["assets/foto/kebonjeruk-halte.jpg", "Halte bus"]
+    ],
     link: "",
     linkLabel: ""
   }
