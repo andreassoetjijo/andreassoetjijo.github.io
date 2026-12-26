@@ -3,19 +3,19 @@
 Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: https://andreassoetjijo.github.io
 
 ## Isi folder
-- `index.html` : halaman utama (Tentang, Pengalaman, Keahlian, Karya, Publikasi, Kontak)
-- `css/style.css` : tampilan
+- `index.html` : halaman depan (Tentang, Keahlian, Karya, Publikasi, Kontak) dan halaman Pengalaman yang dibuka dari menu
+- `css/style.css` : tampilan (tema kota berkelanjutan)
+- `js/city.js` : model kota 3D di halaman depan, memakai `js/vendor/three.min.js`
 - `js/works.js` : **daftar karya** (bagian yang paling sering diubah)
-- `js/ilustrasi.js` : gambar otomatis untuk kartu karya yang belum punya gambar (tidak perlu diubah)
 - `js/main.js` : kode yang menampilkan kartu karya (tidak perlu diubah)
-- `assets/` : tempat gambar karya dan favicon
+- `assets/` : gambar; gambar karya ada di `assets/works/`
 - `sitemap.xml`, `robots.txt` : supaya mudah ditemukan Google
 
 ## Menambah karya baru
 1. Buka `js/works.js`, klik ikon pensil (Edit).
 2. Salin satu blok `{ ... },` lalu tempel di paling atas daftar `WORKS`.
 3. Ubah `title`, `year`, `category`, `summary`, dan isi `impact` dengan capaian berangka.
-4. Kalau ada gambar, unggah ke folder `assets/` lalu tulis `image: "assets/nama-gambar.jpg"`.
+4. Kalau ada gambar, unggah ke folder `assets/works/` lalu tulis `image: "assets/works/nama-gambar.jpg"`.
 5. Kalau karyanya punya tautan publik (PDF, demo, video, artefak), isi `link` dan `linkLabel`.
 6. Klik Commit changes. Website otomatis ter-update dalam 1–2 menit.
 

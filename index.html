@@ -10,13 +10,12 @@
   <link rel="canonical" href="https://andreassoetjijo.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Andreas Calvin Soetjijo – GIS, BIM &amp; Urban Planning">
-  <meta property="og:description" content="Portofolio karya GIS, BIM, dan perencanaan kota untuk infrastruktur yang lebih baik.">
+  <meta property="og:description" content="Portofolio karya GIS, BIM, dan perencanaan kota untuk kota yang berkelanjutan.">
   <meta property="og:url" content="https://andreassoetjijo.github.io/">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#CFE6E8">
-  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <meta property="og:image" content="https://andreassoetjijo.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg?v=kota3d-1" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=kota3d-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,9 +30,9 @@
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="#top">Andreas Soetjijo</a>
-    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
-    <nav class="nav-links">
+    <a class="brand" href="#top">Andreas Calvin Soetjijo</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu" aria-label="Menu utama">
       <a href="#about">Tentang</a>
       <a href="#experience">Pengalaman</a>
       <a href="#skills">Keahlian</a>
@@ -43,185 +42,195 @@
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <!-- ==================== HALAMAN DEPAN ==================== -->
+  <main id="home">
+    <section class="hero" id="top">
       <div class="hero-text">
-        <h1>Andreas Calvin Soe<span class="rapat">t</span>jijo</h1>
-        <div class="hero-row">
-          <p class="lead">Saya menggabungkan data spasial, BIM, dan perencanaan kota untuk membantu infrastruktur dibangun dan dikelola dengan lebih baik.</p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#works">Lihat karya</a>
-            <a class="btn" href="#contact">Hubungi saya</a>
-          </div>
+        <p class="field">GIS, BIM, Urban &amp; Regional Planning</p>
+        <h1>Andreas Calvin Soetjijo</h1>
+        <p class="lead">Saya menggabungkan data spasial, BIM, dan perencanaan kota untuk membantu infrastruktur dibangun dan dikelola dengan lebih baik.</p>
+        <div class="row">
+          <a class="btn" href="#works">Lihat karya</a>
+          <a class="btn line" href="#contact">Hubungi saya</a>
         </div>
       </div>
-      <div class="kota-geser" tabindex="-1">
-<svg class="kota" viewBox="0 0 2000 560" role="img" aria-label="Potongan kota berkelanjutan: kampung di lereng, gedung beratap hijau, jalur kereta layang, jembatan, kali, dan bendungan"><defs>
-<pattern id="pj1" width="12" height="16" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="#2F6B66" opacity=".62"/></pattern>
-<pattern id="pj2" width="19" height="22" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#2F6B66" opacity=".72"/></pattern>
-<pattern id="pj3" width="16" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="11" fill="#8CC3BC" opacity=".5"/></pattern>
-<pattern id="pj4" width="16" height="24" patternUnits="userSpaceOnUse"><rect width="9" height="15" fill="#F3E4B8" opacity=".85"/></pattern>
-<g id="trembesi"><path d="M-4 0 Q-2 -26 -24 -48 M4 0 Q2 -28 26 -50 M0 0 V-56" fill="none" stroke="#5B4636" stroke-width="6"/><path d="M-66 -50 Q-70 -68 -46 -70 Q-38 -90 -12 -86 Q8 -98 28 -84 Q54 -86 56 -68 Q74 -62 66 -48 Q36 -40 0 -44 Q-36 -40 -66 -50Z" fill="#2F7D4F"/><path d="M-50 -60 Q-42 -80 -14 -78 Q10 -90 30 -76 Q44 -76 46 -66 Q0 -58 -50 -60Z" fill="#4E9F5B"/></g>
-<g id="bulat"><path d="M0 0 V-34" stroke="#5B4636" stroke-width="5"/><circle cx="0" cy="-46" r="22" fill="#2F7D4F"/><circle cx="-5" cy="-51" r="15" fill="#4E9F5B"/></g>
-<g id="ketapang"><path d="M0 0 V-78" stroke="#5B4636" stroke-width="4.5"/><path d="M-30 -26 Q0 -44 30 -26 Q0 -20 -30 -26Z M-24 -46 Q0 -62 24 -46 Q0 -40 -24 -46Z M-16 -65 Q0 -80 16 -65 Q0 -60 -16 -65Z" fill="#4E9F5B"/></g>
-<g id="palem"><path d="M0 0 Q6 -36 2 -66" fill="none" stroke="#7A6248" stroke-width="4.5"/><path d="M2 -66 Q-16 -84 -32 -62 Q-14 -72 2 -66Z M2 -66 Q20 -86 36 -62 Q18 -72 2 -66Z M2 -66 Q-10 -98 -26 -86 Q-8 -84 2 -66Z M2 -66 Q14 -98 28 -86 Q12 -84 2 -66Z M2 -66 Q-14 -64 -20 -46 Q-8 -60 2 -66Z M2 -66 Q18 -64 24 -46 Q12 -60 2 -66Z" fill="#7DBB6A"/></g>
-</defs>
-<g data-layer="latar"><circle cx="1452" cy="176" r="86" fill="#F4B83A"/><path d="M0 330 L120 250 L210 300 L330 190 L470 310 L600 260 L760 340 L900 300 L1100 350 L1240 290 L1400 330 L1560 210 L1660 270 L1790 150 L1930 250 L2000 215 V560 H0Z" fill="#A3CBC6"/><path d="M0 390 L160 330 L300 380 L520 330 L800 400 L1180 370 L1380 390 L1540 310 L1700 350 L1850 260 L2000 320 V560 H0Z" fill="#8FBDB5"/><rect x="380" y="306" width="34" height="164" fill="#B4D6D6"/><rect x="395.5" y="284" width="3" height="22" fill="#B4D6D6"/><rect x="428" y="374" width="26" height="96" fill="#B4D6D6"/><rect x="460" y="303" width="26" height="167" fill="#B4D6D6"/><rect x="486" y="359" width="54" height="111" fill="#B4D6D6"/><rect x="546" y="343" width="34" height="127" fill="#B4D6D6"/><rect x="580" y="317" width="34" height="153" fill="#B4D6D6"/><rect x="595.5" y="295" width="3" height="22" fill="#B4D6D6"/><rect x="620" y="257" width="54" height="213" fill="#B4D6D6"/><rect x="645.5" y="235" width="3" height="22" fill="#B4D6D6"/><rect x="688" y="343" width="26" height="127" fill="#B4D6D6"/><rect x="720" y="220" width="26" height="250" fill="#B4D6D6"/><rect x="731.5" y="198" width="3" height="22" fill="#B4D6D6"/><rect x="746" y="270" width="54" height="200" fill="#B4D6D6"/><rect x="814" y="240" width="54" height="230" fill="#B4D6D6"/><rect x="868" y="286" width="26" height="184" fill="#B4D6D6"/><rect x="879.5" y="264" width="3" height="22" fill="#B4D6D6"/><rect x="908" y="241" width="54" height="229" fill="#B4D6D6"/><rect x="962" y="325" width="26" height="145" fill="#B4D6D6"/><rect x="973.5" y="303" width="3" height="22" fill="#B4D6D6"/><rect x="1002" y="338" width="26" height="132" fill="#B4D6D6"/><rect x="1034" y="211" width="26" height="259" fill="#B4D6D6"/><rect x="1066" y="243" width="26" height="227" fill="#B4D6D6"/><rect x="1106" y="340" width="26" height="130" fill="#B4D6D6"/><rect x="1146" y="380" width="34" height="90" fill="#B4D6D6"/><rect x="1194" y="346" width="42" height="124" fill="#B4D6D6"/><rect x="1250" y="346" width="54" height="124" fill="#B4D6D6"/></g>
-<g data-layer="bangunan"><rect x="372" y="280" width="92" height="190" fill="#F6FAF7"/><rect x="380" y="296" width="76" height="15" fill="#A9CDBF"/><rect x="368" y="311" width="100" height="4" fill="#DCEBE3"/><circle cx="372.52" cy="307.83" r="3.20426" fill="#4E9F5B"/><circle cx="379.017" cy="308.544" r="3.1637" fill="#4E9F5B"/><circle cx="385.514" cy="306.083" r="4.19262" fill="#7DBB6A"/><circle cx="392.011" cy="307.57" r="4.12779" fill="#7DBB6A"/><circle cx="398.509" cy="308.898" r="3.18217" fill="#2F7D4F"/><circle cx="405.006" cy="308.854" r="4.78383" fill="#4E9F5B"/><circle cx="411.503" cy="308.808" r="3.43374" fill="#4E9F5B"/><circle cx="418" cy="308.8" r="4.60868" fill="#4E9F5B"/><circle cx="424.497" cy="306.467" r="4.69347" fill="#7DBB6A"/><circle cx="430.994" cy="308.932" r="4.72991" fill="#2F7D4F"/><circle cx="437.491" cy="306.542" r="3.69038" fill="#7DBB6A"/><circle cx="443.989" cy="307.359" r="3.81394" fill="#4E9F5B"/><circle cx="450.486" cy="308.667" r="3.49757" fill="#4E9F5B"/><circle cx="456.983" cy="308.082" r="3.39441" fill="#7DBB6A"/><circle cx="463.48" cy="307.5" r="3.79825" fill="#7DBB6A"/><rect x="380" y="324" width="76" height="15" fill="#A9CDBF"/><rect x="368" y="339" width="100" height="4" fill="#DCEBE3"/><circle cx="372.52" cy="334.579" r="4.32574" fill="#7DBB6A"/><circle cx="379.017" cy="334.24" r="3.26092" fill="#4E9F5B"/><circle cx="385.514" cy="334.215" r="3.22414" fill="#4E9F5B"/><circle cx="392.011" cy="335.809" r="3.69338" fill="#4E9F5B"/><circle cx="398.509" cy="336.157" r="3.88146" fill="#4E9F5B"/><circle cx="405.006" cy="335.031" r="3.55235" fill="#7DBB6A"/><circle cx="411.503" cy="334.258" r="4.35046" fill="#4E9F5B"/><circle cx="418" cy="336.93" r="3.50596" fill="#4E9F5B"/><circle cx="424.497" cy="336.572" r="4.38345" fill="#4E9F5B"/><circle cx="430.994" cy="334.108" r="4.78369" fill="#7DBB6A"/><circle cx="437.491" cy="335.376" r="4.48492" fill="#7DBB6A"/><circle cx="443.989" cy="334.044" r="3.23929" fill="#2F7D4F"/><circle cx="450.486" cy="335.389" r="3.85066" fill="#7DBB6A"/><circle cx="456.983" cy="336.382" r="3.43185" fill="#4E9F5B"/><circle cx="463.48" cy="335.357" r="3.66089" fill="#2F7D4F"/><rect x="380" y="352" width="76" height="15" fill="#A9CDBF"/><rect x="368" y="367" width="100" height="4" fill="#DCEBE3"/><circle cx="372.52" cy="364.414" r="4.02991" fill="#7DBB6A"/><circle cx="379.017" cy="362.837" r="3.69477" fill="#2F7D4F"/><circle cx="385.514" cy="362.715" r="4.47275" fill="#7DBB6A"/><circle cx="392.011" cy="364.124" r="4.52498" fill="#2F7D4F"/><circle cx="398.509" cy="362.633" r="4.55082" fill="#2F7D4F"/><circle cx="405.006" cy="362.152" r="3.24554" fill="#4E9F5B"/><circle cx="411.503" cy="362.006" r="4.49036" fill="#4E9F5B"/><circle cx="418" cy="363.204" r="3.5404" fill="#4E9F5B"/><circle cx="424.497" cy="363.295" r="3.99702" fill="#2F7D4F"/><circle cx="430.994" cy="362.918" r="3.19726" fill="#7DBB6A"/><circle cx="437.491" cy="364.039" r="3.50229" fill="#2F7D4F"/><circle cx="443.989" cy="364.716" r="3.17238" fill="#7DBB6A"/><circle cx="450.486" cy="364.701" r="3.15183" fill="#4E9F5B"/><circle cx="456.983" cy="362.768" r="4.30121" fill="#7DBB6A"/><circle cx="463.48" cy="362.718" r="4.72758" fill="#4E9F5B"/><rect x="380" y="380" width="76" height="15" fill="#A9CDBF"/><rect x="368" y="395" width="100" height="4" fill="#DCEBE3"/><circle cx="372.52" cy="392.596" r="4.2972" fill="#7DBB6A"/><circle cx="379.017" cy="392.749" r="4.32624" fill="#2F7D4F"/><circle cx="385.514" cy="392.645" r="3.81496" fill="#7DBB6A"/><circle cx="392.011" cy="390.396" r="4.45037" fill="#2F7D4F"/><circle cx="398.509" cy="390.134" r="3.58887" fill="#4E9F5B"/><circle cx="405.006" cy="391.095" r="3.97664" fill="#4E9F5B"/><circle cx="411.503" cy="391.893" r="3.9346" fill="#2F7D4F"/><circle cx="418" cy="392.573" r="3.33341" fill="#7DBB6A"/><circle cx="424.497" cy="392.339" r="4.38026" fill="#7DBB6A"/><circle cx="430.994" cy="391.946" r="3.37893" fill="#2F7D4F"/><circle cx="437.491" cy="390.08" r="4.13919" fill="#7DBB6A"/><circle cx="443.989" cy="391.598" r="3.90092" fill="#2F7D4F"/><circle cx="450.486" cy="392.331" r="4.55586" fill="#7DBB6A"/><circle cx="456.983" cy="391.674" r="3.49691" fill="#4E9F5B"/><circle cx="463.48" cy="392.171" r="4.15639" fill="#7DBB6A"/><rect x="380" y="408" width="76" height="15" fill="#A9CDBF"/><rect x="368" y="423" width="100" height="4" fill="#DCEBE3"/><circle cx="372.52" cy="418.781" r="4.26313" fill="#4E9F5B"/><circle cx="379.017" cy="418.688" r="3.32825" fill="#7DBB6A"/><circle cx="385.514" cy="419.063" r="4.10848" fill="#4E9F5B"/><circle cx="392.011" cy="420.468" r="3.74221" fill="#2F7D4F"/><circle cx="398.509" cy="419.679" r="4.81164" fill="#7DBB6A"/><circle cx="405.006" cy="420.41" r="3.514" fill="#4E9F5B"/><circle cx="411.503" cy="418.147" r="4.19965" fill="#4E9F5B"/><circle cx="418" cy="419.345" r="3.65071" fill="#7DBB6A"/><circle cx="424.497" cy="418.148" r="3.90678" fill="#7DBB6A"/><circle cx="430.994" cy="419.49" r="3.20528" fill="#2F7D4F"/><circle cx="437.491" cy="420.562" r="4.23551" fill="#7DBB6A"/><circle cx="443.989" cy="419.904" r="4.65035" fill="#7DBB6A"/><circle cx="450.486" cy="419.921" r="3.74564" fill="#7DBB6A"/><circle cx="456.983" cy="418.85" r="4.10041" fill="#4E9F5B"/><circle cx="463.48" cy="418.979" r="4.80315" fill="#2F7D4F"/><rect x="380" y="436" width="76" height="15" fill="#A9CDBF"/><rect x="368" y="451" width="100" height="4" fill="#DCEBE3"/><circle cx="372.52" cy="446.869" r="4.39902" fill="#4E9F5B"/><circle cx="379.017" cy="447.911" r="4.38995" fill="#2F7D4F"/><circle cx="385.514" cy="446.046" r="3.55488" fill="#4E9F5B"/><circle cx="392.011" cy="447.461" r="4.70263" fill="#7DBB6A"/><circle cx="398.509" cy="447.47" r="3.8405" fill="#4E9F5B"/><circle cx="405.006" cy="446.741" r="4.38799" fill="#4E9F5B"/><circle cx="411.503" cy="448.3" r="4.33351" fill="#7DBB6A"/><circle cx="418" cy="447.588" r="3.41848" fill="#4E9F5B"/><circle cx="424.497" cy="447.251" r="3.32717" fill="#2F7D4F"/><circle cx="430.994" cy="447.821" r="3.23938" fill="#2F7D4F"/><circle cx="437.491" cy="447.754" r="3.64375" fill="#7DBB6A"/><circle cx="443.989" cy="447.807" r="3.49289" fill="#2F7D4F"/><circle cx="450.486" cy="448.178" r="4.43309" fill="#4E9F5B"/><circle cx="456.983" cy="448.554" r="3.40363" fill="#7DBB6A"/><circle cx="463.48" cy="448.93" r="3.74534" fill="#2F7D4F"/><circle cx="376.2" cy="278.136" r="5.702" fill="#2F7D4F"/><circle cx="388.143" cy="277.342" r="7.40216" fill="#2F7D4F"/><circle cx="400.086" cy="278.07" r="6.60648" fill="#2F7D4F"/><circle cx="412.029" cy="277.496" r="6.13343" fill="#2F7D4F"/><circle cx="423.971" cy="279.141" r="7.01738" fill="#7DBB6A"/><circle cx="435.914" cy="278.389" r="7.84974" fill="#2F7D4F"/><circle cx="447.857" cy="277.238" r="6.61614" fill="#7DBB6A"/><circle cx="459.8" cy="279.133" r="7.92111" fill="#4E9F5B"/><rect x="474" y="352" width="118" height="118" fill="#F3E4B8"/><rect x="484" y="366" width="98" height="78" fill="url(#pj2)"/><path d="M480 348 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M489 348 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><path d="M499 348 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M508 348 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><path d="M518 348 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M527 348 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><path d="M537 348 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M546 348 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><path d="M556 348 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M565 348 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><rect x="604" y="178" width="74" height="292" fill="#2F6B66"/><rect x="610" y="192" width="62" height="252" fill="url(#pj3)"/><rect x="604" y="168" width="74" height="10" fill="#0F4A3C"/><circle cx="610.2" cy="165.256" r="6.36701" fill="#7DBB6A"/><circle cx="622.52" cy="167.204" r="7.12792" fill="#7DBB6A"/><circle cx="634.84" cy="167.293" r="5.84609" fill="#7DBB6A"/><circle cx="647.16" cy="167.393" r="5.48526" fill="#2F7D4F"/><circle cx="659.48" cy="165.333" r="7.78434" fill="#4E9F5B"/><circle cx="671.8" cy="166.554" r="7.53169" fill="#7DBB6A"/><rect x="600" y="266" width="82" height="20" fill="#0F4A3C"/><circle cx="606.2" cy="279.895" r="5.96231" fill="#4E9F5B"/><circle cx="617.8" cy="280.457" r="6.4461" fill="#4E9F5B"/><circle cx="629.4" cy="279.055" r="6.77532" fill="#4E9F5B"/><circle cx="641" cy="280.86" r="7.92796" fill="#7DBB6A"/><circle cx="652.6" cy="281.827" r="7.23588" fill="#2F7D4F"/><circle cx="664.2" cy="281.435" r="6.34317" fill="#7DBB6A"/><circle cx="675.8" cy="281.123" r="8.00517" fill="#4E9F5B"/><rect x="600" y="356" width="82" height="20" fill="#0F4A3C"/><circle cx="606.2" cy="370.016" r="7.79147" fill="#7DBB6A"/><circle cx="617.8" cy="369.645" r="6.55107" fill="#4E9F5B"/><circle cx="629.4" cy="371.203" r="6.76722" fill="#2F7D4F"/><circle cx="641" cy="371.643" r="7.40164" fill="#2F7D4F"/><circle cx="652.6" cy="370.917" r="6.49613" fill="#2F7D4F"/><circle cx="664.2" cy="369.346" r="6.09406" fill="#7DBB6A"/><circle cx="675.8" cy="371.528" r="7.58948" fill="#2F7D4F"/><path d="M690 470 V234 L770 202 V470Z" fill="#A9CDBF"/><path d="M698 450 V248 L762 223 V450Z" fill="url(#pj1)"/><path d="M700 224 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M709 224 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><rect x="782" y="320" width="138" height="150" fill="#F6FAF7"/><rect x="792" y="334" width="118" height="110" fill="url(#pj2)"/><circle cx="786.2" cy="318.216" r="6.99091" fill="#4E9F5B"/><circle cx="797" cy="317.193" r="7.49229" fill="#4E9F5B"/><circle cx="807.8" cy="319.725" r="5.38004" fill="#2F7D4F"/><circle cx="818.6" cy="319.295" r="7.23563" fill="#7DBB6A"/><circle cx="829.4" cy="318.746" r="7.79481" fill="#4E9F5B"/><circle cx="840.2" cy="317.738" r="6.68862" fill="#7DBB6A"/><circle cx="851" cy="319.301" r="6.07159" fill="#4E9F5B"/><circle cx="861.8" cy="317.636" r="6.05348" fill="#7DBB6A"/><circle cx="872.6" cy="317.475" r="7.76957" fill="#4E9F5B"/><circle cx="883.4" cy="318.044" r="5.31702" fill="#4E9F5B"/><circle cx="894.2" cy="318.25" r="5.68021" fill="#7DBB6A"/><circle cx="905" cy="318.987" r="8.03246" fill="#4E9F5B"/><circle cx="915.8" cy="317.459" r="6.84311" fill="#4E9F5B"/><rect x="812" y="280" width="74" height="40" fill="#DCEBE3"/><rect x="820" y="288" width="58" height="24" fill="url(#pj2)"/><path d="M815 276 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M824 276 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><path d="M834 276 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M843 276 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><path d="M853 276 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M862 276 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><rect x="932" y="234" width="96" height="236" fill="#DCEBE3"/><rect x="940" y="248" width="80" height="196" fill="url(#pj1)"/><circle cx="936.2" cy="232.418" r="7.14752" fill="#2F7D4F"/><circle cx="947.15" cy="231.059" r="6.78136" fill="#4E9F5B"/><circle cx="958.1" cy="233.4" r="5.8074" fill="#2F7D4F"/><circle cx="969.05" cy="233.449" r="7.12803" fill="#4E9F5B"/><circle cx="980" cy="231.971" r="5.56179" fill="#7DBB6A"/><circle cx="990.95" cy="234" r="5.42052" fill="#2F7D4F"/><circle cx="1001.9" cy="232.963" r="5.97818" fill="#2F7D4F"/><circle cx="1012.85" cy="233.96" r="7.98144" fill="#2F7D4F"/><circle cx="1023.8" cy="232.253" r="5.65962" fill="#7DBB6A"/><rect x="944" y="170" width="72" height="64" fill="#DCEBE3"/><rect x="952" y="180" width="56" height="44" fill="url(#pj1)"/><circle cx="947.6" cy="168.927" r="6.75878" fill="#2F7D4F"/><circle cx="956.857" cy="169.836" r="5.62873" fill="#2F7D4F"/><circle cx="966.114" cy="169.084" r="5.0131" fill="#4E9F5B"/><circle cx="975.371" cy="168.073" r="5.13138" fill="#2F7D4F"/><circle cx="984.629" cy="168.265" r="5.3717" fill="#7DBB6A"/><circle cx="993.886" cy="169.971" r="4.80753" fill="#7DBB6A"/><circle cx="1003.14" cy="167.959" r="5.7283" fill="#2F7D4F"/><circle cx="1012.4" cy="168.224" r="5.75868" fill="#7DBB6A"/><rect x="960" y="124" width="40" height="46" fill="#DCEBE3"/><rect x="966" y="132" width="28" height="32" fill="url(#pj1)"/><circle cx="963" cy="123.605" r="5.03152" fill="#4E9F5B"/><circle cx="971.5" cy="121.945" r="4.93698" fill="#7DBB6A"/><circle cx="980" cy="122.154" r="4.9856" fill="#4E9F5B"/><circle cx="988.5" cy="121.976" r="5.62613" fill="#2F7D4F"/><circle cx="997" cy="121.073" r="5.45303" fill="#2F7D4F"/><rect x="1040" y="300" width="84" height="170" fill="#C4573A"/><rect x="1050" y="314" width="64" height="130" fill="url(#pj4)"/><circle cx="1120.01" cy="410.329" r="5.80646" fill="#4E9F5B"/><circle cx="1118.64" cy="316.955" r="8.18024" fill="#2F7D4F"/><circle cx="1114.92" cy="381.331" r="5.27271" fill="#2F7D4F"/><circle cx="1103.14" cy="319.637" r="5.30447" fill="#4E9F5B"/><circle cx="1105.91" cy="382.599" r="8.52526" fill="#4E9F5B"/><circle cx="1110.09" cy="336.32" r="5.17598" fill="#2F7D4F"/><circle cx="1098.58" cy="417.693" r="6.28407" fill="#4E9F5B"/><circle cx="1111.37" cy="417.581" r="6.95785" fill="#4E9F5B"/><circle cx="1120.87" cy="408.536" r="8.69042" fill="#2F7D4F"/><circle cx="1103.23" cy="384.448" r="8.34411" fill="#2F7D4F"/><circle cx="1109.52" cy="339.495" r="5.88334" fill="#2F7D4F"/><circle cx="1106.6" cy="329.135" r="8.16274" fill="#4E9F5B"/><circle cx="1109.5" cy="463.279" r="7.64706" fill="#7DBB6A"/><circle cx="1099.4" cy="318.417" r="6.48051" fill="#2F7D4F"/><circle cx="1110.78" cy="348.671" r="6.12518" fill="#2F7D4F"/><circle cx="1120.91" cy="361.967" r="5.41739" fill="#4E9F5B"/><circle cx="1101.53" cy="315.661" r="6.38888" fill="#2F7D4F"/><circle cx="1107.63" cy="346.479" r="7.58852" fill="#4E9F5B"/><circle cx="1106.83" cy="320.003" r="6.90641" fill="#2F7D4F"/><circle cx="1115.71" cy="429.079" r="8.85288" fill="#2F7D4F"/><circle cx="1114.16" cy="324.293" r="5.53534" fill="#7DBB6A"/><circle cx="1099.39" cy="310.045" r="7.57681" fill="#7DBB6A"/><circle cx="1114.8" cy="386.046" r="5.23985" fill="#4E9F5B"/><circle cx="1098.57" cy="443.078" r="5.92748" fill="#2F7D4F"/><circle cx="1106.68" cy="385.247" r="6.39546" fill="#7DBB6A"/><circle cx="1117.95" cy="324.469" r="6.74991" fill="#7DBB6A"/><circle cx="1117.29" cy="319.152" r="8.44899" fill="#2F7D4F"/><circle cx="1097.31" cy="436.508" r="6.85522" fill="#7DBB6A"/><circle cx="1113.8" cy="369.862" r="6.82536" fill="#2F7D4F"/><circle cx="1106.75" cy="319.921" r="6.49651" fill="#7DBB6A"/><circle cx="1106.38" cy="318.355" r="6.17566" fill="#7DBB6A"/><circle cx="1103.09" cy="415.31" r="6.57952" fill="#7DBB6A"/><circle cx="1108.12" cy="433.416" r="5.18531" fill="#2F7D4F"/><circle cx="1101.35" cy="314.177" r="7.01166" fill="#4E9F5B"/><circle cx="1111.25" cy="304.39" r="7.84692" fill="#2F7D4F"/><circle cx="1117.6" cy="398.742" r="8.16095" fill="#7DBB6A"/><circle cx="1098.55" cy="380.027" r="8.99065" fill="#4E9F5B"/><circle cx="1104.2" cy="462.023" r="7.41291" fill="#2F7D4F"/><circle cx="1100.18" cy="304.211" r="6.3777" fill="#4E9F5B"/><circle cx="1116.59" cy="453.001" r="6.71879" fill="#2F7D4F"/><circle cx="1119.91" cy="335.114" r="8.56672" fill="#2F7D4F"/><circle cx="1115.46" cy="389.919" r="8.85806" fill="#2F7D4F"/><circle cx="1098.41" cy="393.221" r="6.53787" fill="#7DBB6A"/><circle cx="1120.07" cy="307.914" r="5.82655" fill="#2F7D4F"/><circle cx="1103.88" cy="343.089" r="6.25663" fill="#2F7D4F"/><circle cx="1113.84" cy="393.425" r="6.6171" fill="#7DBB6A"/><path d="M1046 296 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M1055 296 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><path d="M1065 296 l5 -11 h13 l-5 11z" fill="#1F4E79"/><path d="M1074 296 v4" fill="none" stroke="#0E2A25" stroke-width="1.5"/><rect x="1136" y="378" width="112" height="92" fill="#F6FAF7"/><rect x="1145" y="394" width="7" height="76" fill="#2F6B66"/><rect x="1159.4" y="394" width="7" height="76" fill="#2F6B66"/><rect x="1173.8" y="394" width="7" height="76" fill="#2F6B66"/><rect x="1188.2" y="394" width="7" height="76" fill="#2F6B66"/><rect x="1202.6" y="394" width="7" height="76" fill="#2F6B66"/><rect x="1217" y="394" width="7" height="76" fill="#2F6B66"/><rect x="1231.4" y="394" width="7" height="76" fill="#2F6B66"/><path d="M1126 378 h132 l-14 -14 h-104z" fill="#0F4A3C"/><circle cx="1145.6" cy="363.438" r="6.03922" fill="#4E9F5B"/><circle cx="1154.88" cy="363.618" r="5.98616" fill="#7DBB6A"/><circle cx="1164.16" cy="362.171" r="6.79333" fill="#2F7D4F"/><circle cx="1173.44" cy="362.312" r="5.55061" fill="#7DBB6A"/><circle cx="1182.72" cy="362.662" r="6.53978" fill="#2F7D4F"/><circle cx="1192" cy="364.904" r="4.92165" fill="#2F7D4F"/><circle cx="1201.28" cy="363.15" r="6.68219" fill="#4E9F5B"/><circle cx="1210.56" cy="364.371" r="5.1009" fill="#7DBB6A"/><circle cx="1219.84" cy="363.143" r="5.4729" fill="#4E9F5B"/><circle cx="1229.12" cy="363.931" r="6.76825" fill="#4E9F5B"/><circle cx="1238.4" cy="364.424" r="6.66827" fill="#2F7D4F"/></g>
-<g data-layer="transit"><path d="M295 530 V410 L285 394 H315 L305 410 V530Z" fill="#C3D6CF"/><path d="M413 530 V410 L403 394 H433 L423 410 V530Z" fill="#C3D6CF"/><path d="M531 530 V410 L521 394 H551 L541 410 V530Z" fill="#C3D6CF"/><path d="M649 530 V410 L639 394 H669 L659 410 V530Z" fill="#C3D6CF"/><path d="M767 530 V410 L757 394 H787 L777 410 V530Z" fill="#C3D6CF"/><path d="M885 530 V410 L875 394 H905 L895 410 V530Z" fill="#C3D6CF"/><path d="M1003 530 V410 L993 394 H1023 L1013 410 V530Z" fill="#C3D6CF"/><path d="M1121 530 V410 L1111 394 H1141 L1131 410 V530Z" fill="#C3D6CF"/><path d="M1239 530 V410 L1229 394 H1259 L1249 410 V530Z" fill="#C3D6CF"/><path d="M1357 530 V410 L1347 394 H1377 L1367 410 V530Z" fill="#C3D6CF"/><path d="M1475 530 V410 L1465 394 H1495 L1485 410 V530Z" fill="#C3D6CF"/><path d="M1593 530 V410 L1583 394 H1613 L1603 410 V530Z" fill="#C3D6CF"/><rect x="200" y="384" width="1560" height="12" fill="#F6FAF7"/><rect x="200" y="394" width="1560" height="4" fill="#A9BFB7"/><g class="kereta"><path d="M0 383 V370 Q0 354 16 354 H72 Q75 354 75 357 V383Z" fill="#F6FAF7"/><rect x="0" y="375" width="75" height="5" fill="#F4B83A"/><rect x="9" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="24.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="40" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="55.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><path d="M78 383 V357 Q78 354 81 354 H150 Q153 354 153 357 V383Z" fill="#F6FAF7"/><rect x="78" y="375" width="75" height="5" fill="#F4B83A"/><rect x="87" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="102.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="118" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="133.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><path d="M156 383 V357 Q156 354 159 354 H228 Q231 354 231 357 V383Z" fill="#F6FAF7"/><rect x="156" y="375" width="75" height="5" fill="#F4B83A"/><rect x="165" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="180.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="196" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="211.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><path d="M234 383 V357 Q234 354 237 354 H293 Q309 354 309 370 V383Z" fill="#F6FAF7"/><rect x="234" y="375" width="75" height="5" fill="#F4B83A"/><rect x="243" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="258.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="274" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/><rect x="289.5" y="360" width="11" height="10" fill="#2F6B66" rx="1.5"/></g><rect x="742" y="378" width="232" height="6" fill="#A9BFB7"/><path d="M730 338 Q858 310 986 338 L980 344 Q858 318 736 344Z" fill="#F4B83A"/><rect x="758" y="338" width="4" height="46" fill="#0E2A25"/><rect x="856" y="330" width="4" height="54" fill="#0E2A25"/><rect x="954" y="338" width="4" height="46" fill="#0E2A25"/><rect x="846" y="398" width="24" height="72" fill="#DCEBE3"/><rect x="850" y="404" width="16" height="60" fill="#4C9CB9" opacity=".6"/><rect x="520" y="437" width="82" height="27" fill="#2B7A9B" rx="4"/><rect x="520" y="456" width="82" height="4" fill="#F4B83A"/><rect x="526" y="441" width="11.5" height="11" fill="#F6FAF7" rx="1.5"/><rect x="540.6" y="441" width="11.5" height="11" fill="#F6FAF7" rx="1.5"/><rect x="555.2" y="441" width="11.5" height="11" fill="#F6FAF7" rx="1.5"/><rect x="569.8" y="441" width="11.5" height="11" fill="#F6FAF7" rx="1.5"/><rect x="584.4" y="441" width="11.5" height="11" fill="#F6FAF7" rx="1.5"/><circle cx="538" cy="465" r="5.6" fill="#0E2A25"/><circle cx="584" cy="465" r="5.6" fill="#0E2A25"/></g>
-<g data-layer="tanah"><path d="M-6 352 H0 C60 350 90 366 130 372 H196 C220 376 236 410 262 414 H306 C330 418 340 470 366 470 H1262 L1284 488 H1306 L1330 508 H1348 L1366 530 C1400 540 1440 540 1470 530 L1490 506 H1510 L1532 470 H1622 C1652 470 1668 420 1700 358 H1742 L1782 454 C1840 474 1900 450 2000 400 H2006 V560 H-6Z" fill="#0F4A3C"/><path d="M0 352 C60 350 90 366 130 372 H196 C220 376 236 410 262 414 H306 C330 418 340 470 366 470" fill="none" stroke="#4E9F5B" stroke-width="7" stroke-linejoin="round"/><path d="M1532 470 H1622 C1652 470 1668 420 1700 358 H1742" fill="none" stroke="#4E9F5B" stroke-width="7" stroke-linejoin="round"/></g>
-<g data-layer="kawasan"><rect x="16" y="324" width="58" height="30" fill="#F6FAF7"/><path d="M9 324 L29.92 298.5 H60.08 L81 324Z" fill="#C4573A"/><rect x="24.12" y="332.4" width="12.76" height="21.6" fill="#2F6B66"/><rect x="45" y="333" width="19.72" height="10.2" fill="#0E2A25" opacity=".75"/><rect x="134" y="341" width="56" height="32" fill="#F3E4B8"/><path d="M127 341 L147.44 313.8 H176.56 L197 341Z" fill="#C4573A"/><rect x="141.84" y="349.96" width="12.32" height="23.04" fill="#2F6B66"/><rect x="162" y="350.6" width="19.04" height="10.88" fill="#0E2A25" opacity=".75"/><path d="M153.04 335 l6 -14.96 h16.8 l6 14.96z" fill="#1F4E79"/><rect x="258" y="387" width="46" height="28" fill="#F6FAF7"/><path d="M251 387 L269.04 363.2 H292.96 L311 387Z" fill="#A94730"/><rect x="286.52" y="394.84" width="10.12" height="20.16" fill="#2F6B66"/><rect x="264.44" y="395.4" width="15.64" height="9.52" fill="#0E2A25" opacity=".75"/><use href="#trembesi" transform="translate(104 368) scale(0.82 0.82)"/><use href="#palem" transform="translate(6 354) scale(0.8 0.8)"/><use href="#palem" transform="translate(214 384) scale(-0.95 0.95)"/><use href="#bulat" transform="translate(238 408) scale(0.62 0.62)"/><use href="#bulat" transform="translate(322 430) scale(0.7 0.7)"/><use href="#ketapang" transform="translate(346 466) scale(0.8 0.8)"/><use href="#bulat" transform="translate(398 467) scale(0.8 0.8)"/><use href="#ketapang" transform="translate(468 467) scale(-0.82 0.82)"/><use href="#trembesi" transform="translate(596 467) scale(-0.8 0.8)"/><use href="#bulat" transform="translate(684 467) scale(-0.72 0.72)"/><use href="#palem" transform="translate(724 467) scale(-0.8 0.8)"/><use href="#palem" transform="translate(992 467) scale(-0.86 0.86)"/><use href="#ketapang" transform="translate(1032 467) scale(-0.84 0.84)"/><use href="#bulat" transform="translate(1128 467) scale(-0.8 0.8)"/><use href="#trembesi" transform="translate(1226 467) scale(0.72 0.72)"/><use href="#trembesi" transform="translate(1590 470) scale(1 1)"/><use href="#bulat" transform="translate(1548 470) scale(0.7 0.7)"/><use href="#ketapang" transform="translate(1642 462) scale(0.78 0.78)"/><use href="#bulat" transform="translate(1968 398) scale(0.8 0.8)"/><use href="#bulat" transform="translate(1990 392) scale(0.95 0.95)"/><use href="#bulat" transform="translate(1946 404) scale(0.62 0.62)"/></g>
-<g data-layer="jalan"><rect x="362" y="465" width="902" height="7" fill="#3A5550"/><rect x="1256" y="461" width="284" height="11" fill="#3A5550"/><path d="M1262 464 Q1398 320 1534 464" fill="none" stroke="#C4573A" stroke-width="9"/><path d="M1284.7 442.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1307.3 424.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1330.0 410.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1352.7 400.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1375.3 394.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1398.0 392.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1420.7 394.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1443.3 400.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1466.0 410.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1488.7 424.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><path d="M1511.3 442.0 V462" fill="none" stroke="#C4573A" stroke-width="2.4"/><rect x="1253" y="461" width="18" height="26" fill="#A94730"/><rect x="1525" y="461" width="18" height="26" fill="#A94730"/><path d="M420 465 V418 q0 -8 9 -8 h8" fill="none" stroke="#0E2A25" stroke-width="2.4"/><path d="M432 409 h13 v4 h-13z" fill="#F4B83A"/><path d="M558 465 V418 q0 -8 9 -8 h8" fill="none" stroke="#0E2A25" stroke-width="2.4"/><path d="M570 409 h13 v4 h-13z" fill="#F4B83A"/><path d="M696 465 V418 q0 -8 9 -8 h8" fill="none" stroke="#0E2A25" stroke-width="2.4"/><path d="M708 409 h13 v4 h-13z" fill="#F4B83A"/><path d="M834 465 V418 q0 -8 9 -8 h8" fill="none" stroke="#0E2A25" stroke-width="2.4"/><path d="M846 409 h13 v4 h-13z" fill="#F4B83A"/><path d="M972 465 V418 q0 -8 9 -8 h8" fill="none" stroke="#0E2A25" stroke-width="2.4"/><path d="M984 409 h13 v4 h-13z" fill="#F4B83A"/><path d="M1110 465 V418 q0 -8 9 -8 h8" fill="none" stroke="#0E2A25" stroke-width="2.4"/><path d="M1122 409 h13 v4 h-13z" fill="#F4B83A"/><path d="M1248 465 V418 q0 -8 9 -8 h8" fill="none" stroke="#0E2A25" stroke-width="2.4"/><path d="M1260 409 h13 v4 h-13z" fill="#F4B83A"/><circle cx="640" cy="459" r="6" fill="none" stroke="#0E2A25" stroke-width="1.8"/><circle cx="659" cy="459" r="6" fill="none" stroke="#0E2A25" stroke-width="1.8"/><path d="M640 459 L647 450 H656 L659 459 M647 450 L650 459 L656 450" fill="none" stroke="#0E2A25" stroke-width="1.8"/><path d="M647 448 L651 437 L656 446" fill="none" stroke="#C4573A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="652.5" cy="432" r="3.8" fill="#8A5A3C"/><circle cx="1072" cy="459" r="6" fill="none" stroke="#0E2A25" stroke-width="1.8"/><circle cx="1091" cy="459" r="6" fill="none" stroke="#0E2A25" stroke-width="1.8"/><path d="M1072 459 L1079 450 H1088 L1091 459 M1079 450 L1082 459 L1088 450" fill="none" stroke="#0E2A25" stroke-width="1.8"/><path d="M1079 448 L1083 437 L1088 446" fill="none" stroke="#F4B83A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1084.5" cy="432" r="3.8" fill="#8A5A3C"/><circle cx="1380" cy="459" r="6" fill="none" stroke="#0E2A25" stroke-width="1.8"/><circle cx="1399" cy="459" r="6" fill="none" stroke="#0E2A25" stroke-width="1.8"/><path d="M1380 459 L1387 450 H1396 L1399 459 M1387 450 L1390 459 L1396 450" fill="none" stroke="#0E2A25" stroke-width="1.8"/><path d="M1387 448 L1391 437 L1396 446" fill="none" stroke="#F6FAF7" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1392.5" cy="432" r="3.8" fill="#8A5A3C"/><path d="M442 465 L444 454 L447 465" fill="none" stroke="#0E2A25" stroke-width="2.4" stroke-linecap="round"/><path d="M444 454 V445" fill="none" stroke="#C4573A" stroke-width="6" stroke-linecap="round"/><circle cx="444" cy="438" r="3.8" fill="#8A5A3C"/><path d="M778 465 L780 454 L783 465" fill="none" stroke="#0E2A25" stroke-width="2.4" stroke-linecap="round"/><path d="M780 454 V445" fill="none" stroke="#F6FAF7" stroke-width="6" stroke-linecap="round"/><circle cx="780" cy="438" r="3.8" fill="#8A5A3C"/><path d="M794 465 L796 454 L799 465" fill="none" stroke="#0E2A25" stroke-width="2.4" stroke-linecap="round"/><path d="M796 454 V445" fill="none" stroke="#C4573A" stroke-width="6" stroke-linecap="round"/><circle cx="796" cy="438" r="3.8" fill="#8A5A3C"/><path d="M910 465 L912 454 L915 465" fill="none" stroke="#0E2A25" stroke-width="2.4" stroke-linecap="round"/><path d="M912 454 V445" fill="none" stroke="#F4B83A" stroke-width="6" stroke-linecap="round"/><circle cx="912" cy="438" r="3.8" fill="#8A5A3C"/><path d="M1178 465 L1180 454 L1183 465" fill="none" stroke="#0E2A25" stroke-width="2.4" stroke-linecap="round"/><path d="M1180 454 V445" fill="none" stroke="#2B7A9B" stroke-width="6" stroke-linecap="round"/><circle cx="1180" cy="438" r="3.8" fill="#8A5A3C"/><path d="M1190 465 L1192 454 L1195 465" fill="none" stroke="#0E2A25" stroke-width="2.4" stroke-linecap="round"/><path d="M1192 454 V445" fill="none" stroke="#C4573A" stroke-width="6" stroke-linecap="round"/><circle cx="1192" cy="438" r="3.8" fill="#8A5A3C"/><path d="M1570 470 L1572 459 L1575 470" fill="none" stroke="#0E2A25" stroke-width="2.4" stroke-linecap="round"/><path d="M1572 459 V450" fill="none" stroke="#F4B83A" stroke-width="6" stroke-linecap="round"/><circle cx="1572" cy="443" r="3.8" fill="#8A5A3C"/></g>
-<g data-layer="air"><path d="M1322 502 H1494 L1490 506 L1470 530 C1440 540 1400 540 1366 530 L1348 508 H1330Z" fill="#2B7A9B"/><path d="M1340 511 h34 M1392 516 h46 M1450 510 h26" fill="none" stroke="#4C9CB9" stroke-width="3" stroke-linecap="round"/><path d="M1752 386 H2000 V400 C1900 450 1840 474 1782 454Z" fill="#2B7A9B"/><path d="M1790 402 h44 M1850 412 h70 M1940 400 h34 M1812 426 h36" fill="none" stroke="#4C9CB9" stroke-width="3" stroke-linecap="round"/><rect x="1796" y="344" width="16" height="70" fill="#F6FAF7"/><path d="M1790 344 h28 l-6 -12 h-16z" fill="#C4573A"/><path d="M1742 356 H1796" fill="none" stroke="#F6FAF7" stroke-width="4"/><path d="M1290 488 q-2 -12 -5 -20 M1290 488 q1 -14 3 -24" fill="none" stroke="#7DBB6A" stroke-width="2.4" stroke-linecap="round"/><path d="M1297 488 q-2 -12 -5 -20 M1297 488 q1 -14 3 -24" fill="none" stroke="#7DBB6A" stroke-width="2.4" stroke-linecap="round"/><path d="M1303 488 q-2 -12 -5 -20 M1303 488 q1 -14 3 -24" fill="none" stroke="#7DBB6A" stroke-width="2.4" stroke-linecap="round"/><path d="M1334 508 q-2 -12 -5 -20 M1334 508 q1 -14 3 -24" fill="none" stroke="#7DBB6A" stroke-width="2.4" stroke-linecap="round"/><path d="M1340 508 q-2 -12 -5 -20 M1340 508 q1 -14 3 -24" fill="none" stroke="#7DBB6A" stroke-width="2.4" stroke-linecap="round"/><path d="M1500 508 q-2 -12 -5 -20 M1500 508 q1 -14 3 -24" fill="none" stroke="#7DBB6A" stroke-width="2.4" stroke-linecap="round"/><path d="M1506 508 q-2 -12 -5 -20 M1506 508 q1 -14 3 -24" fill="none" stroke="#7DBB6A" stroke-width="2.4" stroke-linecap="round"/></g></svg>
-      </div>
-      <div class="lapisan">
-        <div class="lapisan-tombol" role="group" aria-label="Lapisan kota">
-          <button type="button" data-lapis="kawasan" data-karya="Redesain Kawasan" data-teks="Untuk tugas akhir, saya merancang ulang kawasan Kebon Jeruk, Bandung, dengan sistem transportasi terintegrasi.">Kawasan</button>
-          <button type="button" data-lapis="bangunan" data-karya="Scan to BIM" data-teks="Saya membangun model BIM untuk 8 gedung Kementerian PU sebagai dasar manajemen aset digital.">Bangunan</button>
-          <button type="button" data-lapis="transit" data-karya="Jakarta Parking Reform" data-teks="Saya ikut menyusun kajian reformasi parkir di Dukuh Atas, Jakarta, supaya orang beralih ke transportasi publik.">Transportasi publik</button>
-          <button type="button" data-lapis="jalan" data-karya="Monitoring Proyek Jalan" data-teks="Saya memantau 245 paket jalan dan jembatan pada 2024, dan 214 di antaranya selesai tepat waktu.">Jalan dan jembatan</button>
-          <button type="button" data-lapis="air" data-karya="Survei Drone" data-teks="Saya ikut survei drone, TLS, dan LiDAR untuk manajemen aset Bendungan Ciawi.">Air</button>
-        </div>
-        <p class="lapisan-teks" aria-live="polite"><span>Pilih satu lapisan kota untuk melihat pekerjaan saya di sana.</span> <a href="#works" hidden>Buka karyanya</a></p>
+      <div id="city" role="group" aria-label="Model 3D kota berkelanjutan dengan atap hijau, panel surya, turbin angin, LRT, jembatan, dan drone">
+        <img src="assets/city.webp" alt="Model kota berkelanjutan" width="1200" height="845">
+        <a class="pin" href="#works" data-cat="BIM" data-at="1.4,4.1,-5.6"><span>Gedung BIM</span></a>
+        <a class="pin" href="#works" data-cat="GIS" data-at="0,6,3" data-follow="drone"><span>Drone &amp; LiDAR</span></a>
+        <a class="pin low" href="#works" data-cat="Planning" data-at="9.4,0.2,0.9"><span>Jalan &amp; jembatan</span></a>
+        <a class="pin low" href="#works" data-cat="Planning" data-at="2.6,1.3,8.4"><span>Transportasi publik</span></a>
+        <p class="hint">Geser untuk memutar kota</p>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <h2>Tentang <span class="en">About</span></h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>Lulusan S1 Perencanaan Wilayah dan Kota, Institut Teknologi Bandung (2019–2023). Berpengalaman di Kementerian Pekerjaan Umum dalam pemodelan BIM, survei drone, TLS, dan LiDAR, manajemen aset digital, serta pengembangan Common Data Environment (CDE). Sebelumnya saya memantau ratusan paket pembangunan jalan dan jembatan sebagai Project Management Officer.</p>
-          <p>Di luar pekerjaan utama, saya aktif sebagai trainer dan mentor di MAPID Academy, membagikan ilmu analisis geospasial kepada peserta dari berbagai latar belakang. Saya tertarik pada Urban Digital Twin, smart infrastructure, dan pembangunan kota yang berkelanjutan.</p>
-        </div>
-        <dl class="angka">
-          <div><dt>proyek konstruksi dipantau (2024)</dt><dd>245</dd></div>
-          <div><dt>gedung dimodelkan dalam BIM</dt><dd>8</dd></div>
-          <div><dt>artikel terbit tentang BIM &amp; digitalisasi</dt><dd>8</dd></div>
-          <div><dt>peserta dibimbing di MAPID Academy</dt><dd>90+</dd></div>
-        </dl>
+    <section class="stats" aria-label="Ringkasan angka">
+      <div><b>245</b><span>proyek konstruksi dipantau (2024)</span></div>
+      <div><b>8</b><span>gedung dimodelkan dalam BIM</span></div>
+      <div><b>8</b><span>artikel terbit tentang BIM &amp; digitalisasi</span></div>
+      <div><b>90+</b><span>peserta dibimbing di MAPID Academy</span></div>
+    </section>
+
+    <section id="about" class="section split about">
+      <h2>Tentang <small lang="en">About</small></h2>
+      <div>
+        <p>Lulusan S1 Perencanaan Wilayah dan Kota, Institut Teknologi Bandung (2019–2023). Berpengalaman di Kementerian Pekerjaan Umum dalam pemodelan BIM, survei drone, TLS, dan LiDAR, manajemen aset digital, serta pengembangan Common Data Environment (CDE). Sebelumnya saya memantau ratusan paket pembangunan jalan dan jembatan sebagai Project Management Officer.</p>
+        <p>Di luar pekerjaan utama, saya aktif sebagai trainer dan mentor di MAPID Academy, membagikan ilmu analisis geospasial kepada peserta dari berbagai latar belakang. Saya tertarik pada Urban Digital Twin, smart infrastructure, dan pembangunan kota yang berkelanjutan.</p>
+        <a class="btn" href="#experience">Buka halaman pengalaman</a>
       </div>
     </section>
 
-    <section id="experience" class="section">
-      <h2>Pengalaman <span class="en">Experience</span></h2>
-      <div class="peta-jalur">
-        <ol class="jalur">
-          <li class="stasiun">
-            <p class="date">Jul 2025 – Des 2026</p>
-            <h3>Spatial Data Analysis Assistant (GIS &amp; BIM)</h3>
-            <p class="org">Pusat Data dan Teknologi Informasi, Kementerian Pekerjaan Umum</p>
-            <ul>
-            <li>Menerbitkan 8 artikel tentang digitalisasi data infrastruktur, BIM, dan Urban Digital Twin.</li>
-            <li>Membangun model BIM untuk 8 gedung Kementerian PU dengan Autodesk Revit untuk manajemen aset digital.</li>
-            <li>Melaksanakan survei drone, TLS, dan LiDAR untuk pembangunan UNIPI dan manajemen aset Bendungan Ciawi.</li>
-            <li>Mendukung pimpinan menyusun policy brief dan inisiatif SMART BIM untuk mempercepat adopsi BIM.</li>
-            <li>Ikut mengembangkan Common Data Environment (CDE) dan memantau pembangunan Sekolah Rakyat serta IKN.</li>
-            <li>Memandu 11 finalis sebagai moderator Lomba BIM 2026 Kementerian PU.</li>
-          </ul>
-          </li>
-          <li class="stasiun">
-            <p class="date">Mei 2024 – Jul 2025</p>
-            <h3>Project Management Officer</h3>
-            <p class="org">Direktorat Sistem dan Strategi Penyelenggaraan, Ditjen Bina Marga, Kementerian PU</p>
-            <ul>
-            <li>Memantau 245 paket konstruksi jalan dan jembatan SBSN tahun 2024 (anggaran Rp14,3 triliun); 214 paket (87%) selesai tepat waktu.</li>
-            <li>Mendorong realisasi anggaran 56,1% pada Q3 2024, naik dari 47,4% pada periode yang sama tahun sebelumnya.</li>
-            <li>Mengawal kesiapan 135 kegiatan SBSN 2025; 135 dari 148 paket (91%) dokumennya lengkap per Maret 2025.</li>
-            <li>Menyusun laporan kinerja bulanan dan materi briefing paket kritis untuk pengambilan keputusan.</li>
-          </ul>
-          </li>
-          <li class="stasiun">
-            <p class="date">Nov 2023 – Mei 2024</p>
-            <h3>Transport Intern</h3>
-            <p class="org">Institute for Transportation and Development Policy (ITDP) Indonesia</p>
-            <ul>
-            <li>Menyusun kajian Jakarta Parking Reform dengan survei pemetaan parkir di kawasan Dukuh Atas.</li>
-            <li>Membantu penghitungan pejalan kaki di Kuningan dan Cawang.</li>
-          </ul>
-          </li>
-          <li class="stasiun">
-            <p class="date">Jun – Agu 2022</p>
-            <h3>Staff Analyst Intern</h3>
-            <p class="org">Kementerian Dalam Negeri</p>
-            <ul>
-            <li>Mengikuti lebih dari 30 rapat pemerintah pusat dan daerah serta menyusun laporannya.</li>
-            <li>Memetakan sebaran Proyek Strategis Nasional di 34 provinsi.</li>
-          </ul>
-          </li>
-        </ol>
-        <div class="jalur-samping">
-          <p class="jalur-ket">Berjalan bersamaan dengan pekerjaan di Kementerian PU</p>
-          <ol class="jalur kedua">
-          <li class="stasiun">
-            <p class="date">Sep 2024 – Sep 2026</p>
-            <h3>Trainer &amp; Mentor, Key Speaker (Freelance)</h3>
-            <p class="org">MAPID</p>
-            <ul>
-            <li>Melatih dan membimbing 91 peserta di 6 batch MAPID Academy hingga mampu memublikasikan analisis geospasial.</li>
-            <li>Pembicara kelas tematik Smart Infrastructure, Digital Twin, dan pemetaan rawan banjir.</li>
-            <li>Proyek GIS untuk data gerbang tol, tenant stasiun PT KAI, dan analisis lokasi ritel.</li>
-          </ul>
-          </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <h2>Keahlian <span class="en">Skills</span></h2>
-      <div class="skills-list">
-        <div class="skill">
-          <h3>GIS &amp; Spatial Analysis</h3>
-          <p>ArcGIS / ArcMap, ArcGIS Enterprise, MAPID, digitasi, site selection, pemetaan tematik.</p>
-        </div>
-        <div class="skill">
-          <h3>BIM &amp; Reality Capture</h3>
-          <p>Autodesk Revit, Scan to BIM, drone (UAV), TLS, LiDAR, Common Data Environment.</p>
-        </div>
-        <div class="skill">
-          <h3>Urban &amp; Regional Planning</h3>
-          <p>Rencana tata ruang, urban design, perencanaan transportasi, AutoCAD, SketchUp.</p>
-        </div>
-        <div class="skill">
-          <h3>Project Management</h3>
-          <p>Monitoring proyek, pelaporan kinerja, koordinasi pemangku kepentingan dan vendor.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="works" class="section">
-      <h2>Karya <span class="en">Works</span></h2>
-      <div class="filters" id="filters"></div>
-      <div class="works-grid" id="works-grid"></div>
-    </section>
-
-    <section id="highlights" class="section">
-      <h2>Publikasi &amp; Kegiatan <span class="en">Publications &amp; Highlights</span></h2>
-      <ul class="highlights">
-        <li><strong>8 artikel</strong> tentang digitalisasi data infrastruktur, BIM, dan Urban Digital Twin (Pusdatin Kementerian PU, 2025–2026).</li>
-        <li><strong>GeoInnovation Award 2026</strong> – presentasi pengelolaan data spasial dengan ArcGIS Enterprise.</li>
-        <li><strong>Moderator Lomba BIM 2026</strong> – Auditorium Kementerian PU, 26 November 2026.</li>
-        <li><strong>Key Speaker MAPID Thematic Class</strong> – Smart Infrastructure &amp; Digital Twin (2025).</li>
+    <section id="skills" class="section split soft">
+      <h2>Keahlian <small lang="en">Skills</small></h2>
+      <ul class="rows">
+        <li><h3>GIS &amp; Spatial Analysis</h3><p>ArcGIS / ArcMap, ArcGIS Enterprise, MAPID, digitasi, site selection, pemetaan tematik.</p></li>
+        <li><h3>BIM &amp; Reality Capture</h3><p>Autodesk Revit, Scan to BIM, drone (UAV), TLS, LiDAR, Common Data Environment.</p></li>
+        <li><h3>Urban &amp; Regional Planning</h3><p>Rencana tata ruang, urban design, perencanaan transportasi, AutoCAD, SketchUp.</p></li>
+        <li><h3>Project Management</h3><p>Monitoring proyek, pelaporan kinerja, koordinasi pemangku kepentingan dan vendor.</p></li>
       </ul>
     </section>
 
-    <section id="contact" class="section contact">
-      <h2>Kontak <span class="en">Contact</span></h2>
-      <p>Terbuka untuk peluang kerja dan kolaborasi di bidang GIS, BIM, dan perencanaan infrastruktur.</p>
-      <div class="contact-links">
-        <a class="btn primary" href="mailto:andreas.soetjijo@gmail.com">andreas.soetjijo@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/andreas-soetjijo" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://www.instagram.com/andreas_soetjijo" target="_blank" rel="noopener">Instagram</a>
+    <section id="works" class="section">
+      <div class="works-head">
+        <h2>Karya <small lang="en">Works</small></h2>
+        <div class="filters" id="filters" role="group" aria-label="Saring karya"></div>
+      </div>
+      <div class="works-grid" id="works-grid"></div>
+      <p class="note">Gambar karya di atas adalah ilustrasi dari model kota ini, bukan foto proyek.</p>
+    </section>
+
+    <section id="highlights" class="section split soft">
+      <h2>Publikasi &amp; kegiatan <small lang="en">Publications &amp; highlights</small></h2>
+      <ul class="rows">
+        <li><h3>8 artikel</h3><p>Tentang digitalisasi data infrastruktur, BIM, dan Urban Digital Twin (Pusdatin Kementerian PU, 2025–2026).</p></li>
+        <li><h3>GeoInnovation Award 2026</h3><p>Presentasi pengelolaan data spasial dengan ArcGIS Enterprise.</p></li>
+        <li><h3>Moderator Lomba BIM 2026</h3><p>Auditorium Kementerian PU, 26 November 2026.</p></li>
+        <li><h3>Key Speaker MAPID Thematic Class</h3><p>Smart Infrastructure &amp; Digital Twin (2025).</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ==================== HALAMAN PENGALAMAN (dibuka dari menu) ==================== -->
+  <main id="experience" hidden>
+    <section class="line-head">
+      <div>
+        <h1>Pengalaman</h1>
+        <p>Lima peran, dari Kementerian Dalam Negeri tahun 2022 sampai Kementerian Pekerjaan Umum tahun 2026.</p>
+      </div>
+      <img src="assets/line.webp" alt="LRT layang melintasi model kota berkelanjutan" width="1400" height="583">
+    </section>
+    <section class="section">
+      <ol class="stops">
+        <li class="stop now">
+          <div>
+            <p class="when">Jul 2025 – Des 2026</p>
+            <div class="span" aria-hidden="true"><i style="left:70.0%;width:30.0%"></i></div>
+            <div class="years" aria-hidden="true"><span>2022</span><span>2026</span></div>
+          </div>
+          <div>
+            <h3>Spatial Data Analysis Assistant (GIS &amp; BIM)</h3>
+            <p class="org">Pusat Data dan Teknologi Informasi, Kementerian Pekerjaan Umum</p>
+            <ul>
+              <li>Menerbitkan <b>8 artikel</b> tentang digitalisasi data infrastruktur, BIM, dan Urban Digital Twin.</li>
+              <li>Membangun model BIM untuk <b>8 gedung</b> Kementerian PU dengan Autodesk Revit untuk manajemen aset digital.</li>
+              <li>Melaksanakan survei drone, TLS, dan LiDAR untuk pembangunan UNIPI dan manajemen aset Bendungan Ciawi.</li>
+              <li>Mendukung pimpinan menyusun policy brief dan inisiatif SMART BIM untuk mempercepat adopsi BIM.</li>
+              <li>Ikut mengembangkan Common Data Environment (CDE) dan memantau pembangunan Sekolah Rakyat serta IKN.</li>
+              <li>Memandu <b>11 finalis</b> sebagai moderator Lomba BIM 2026 Kementerian PU.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop">
+          <div>
+            <p class="when">Mei 2024 – Jul 2025</p>
+            <div class="span" aria-hidden="true"><i style="left:46.7%;width:25.0%"></i></div>
+            <div class="years" aria-hidden="true"><span>2022</span><span>2026</span></div>
+          </div>
+          <div>
+            <h3>Project Management Officer</h3>
+            <p class="org">Direktorat Sistem dan Strategi Penyelenggaraan, Ditjen Bina Marga, Kementerian PU</p>
+            <ul>
+              <li>Memantau <b>245 paket</b> konstruksi jalan dan jembatan SBSN tahun 2024 (anggaran Rp14,3 triliun); <b>214 paket (87%)</b> selesai tepat waktu.</li>
+              <li>Mendorong realisasi anggaran <b>56,1%</b> pada Q3 2024, naik dari 47,4% pada periode yang sama tahun sebelumnya.</li>
+              <li>Mengawal kesiapan 135 kegiatan SBSN 2025; <b>135 dari 148 paket (91%)</b> dokumennya lengkap per Maret 2025.</li>
+              <li>Menyusun laporan kinerja bulanan dan materi briefing paket kritis untuk pengambilan keputusan.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop">
+          <div>
+            <p class="when">Sep 2024 – Sep 2026</p>
+            <div class="span" aria-hidden="true"><i style="left:53.3%;width:41.7%"></i></div>
+            <div class="years" aria-hidden="true"><span>2022</span><span>2026</span></div>
+          </div>
+          <div>
+            <h3>Trainer &amp; Mentor, Key Speaker (Freelance)</h3>
+            <p class="org">MAPID</p>
+            <ul>
+              <li>Melatih dan membimbing <b>91 peserta</b> di 6 batch MAPID Academy hingga mampu memublikasikan analisis geospasial.</li>
+              <li>Pembicara kelas tematik Smart Infrastructure, Digital Twin, dan pemetaan rawan banjir.</li>
+              <li>Proyek GIS untuk data gerbang tol, tenant stasiun PT KAI, dan analisis lokasi ritel.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop">
+          <div>
+            <p class="when">Nov 2023 – Mei 2024</p>
+            <div class="span" aria-hidden="true"><i style="left:36.7%;width:11.7%"></i></div>
+            <div class="years" aria-hidden="true"><span>2022</span><span>2026</span></div>
+          </div>
+          <div>
+            <h3>Transport Intern</h3>
+            <p class="org">Institute for Transportation and Development Policy (ITDP) Indonesia</p>
+            <ul>
+              <li>Menyusun kajian Jakarta Parking Reform dengan survei pemetaan parkir di kawasan Dukuh Atas.</li>
+              <li>Membantu penghitungan pejalan kaki di Kuningan dan Cawang.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop">
+          <div>
+            <p class="when">Jun – Agu 2022</p>
+            <div class="span" aria-hidden="true"><i style="left:8.3%;width:5.0%"></i></div>
+            <div class="years" aria-hidden="true"><span>2022</span><span>2026</span></div>
+          </div>
+          <div>
+            <h3>Staff Analyst Intern</h3>
+            <p class="org">Kementerian Dalam Negeri</p>
+            <ul>
+              <li>Mengikuti lebih dari <b>30 rapat</b> pemerintah pusat dan daerah serta menyusun laporannya.</li>
+              <li>Memetakan sebaran Proyek Strategis Nasional di <b>34 provinsi</b>.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <div class="row" style="margin-top:40px">
+        <a class="btn" href="#works">Lihat karya</a>
+        <a class="btn line" href="#top">Kembali ke halaman depan</a>
       </div>
     </section>
   </main>
 
+  <section id="contact" class="section contact">
+    <h2>Kontak <small lang="en">Contact</small></h2>
+    <div>
+      <p>Terbuka untuk peluang kerja dan kolaborasi di bidang GIS, BIM, dan perencanaan infrastruktur.</p>
+      <div class="row">
+        <a class="btn" href="mailto:andreas.soetjijo@gmail.com">andreas.soetjijo@gmail.com</a>
+        <a class="btn line" href="https://www.linkedin.com/in/andreas-soetjijo" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn line" href="https://www.instagram.com/andreas_soetjijo" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
-    <p>© <span id="year"></span> Andreas Calvin Soetjijo</p>
+    <span>© <span id="year"></span> Andreas Calvin Soetjijo</span>
+    <a href="#top">Kembali ke atas</a>
   </footer>
 
-  <script src="js/works.js"></script>
-  <script src="js/ilustrasi.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/works.js?v=kota3d-1"></script>
+  <script src="js/main.js?v=kota3d-1"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/city.js?v=kota3d-1"></script>
 </body>
 </html>
