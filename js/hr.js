@@ -14,44 +14,74 @@
     wide  : true supaya kartu selebar dua kolom (boleh dihapus)
     top   : true supaya tampil di tab "Utama" (boleh dihapus)
     work  : awal judul karya terkait di js/works.js, untuk tombol "Lihat karya" (boleh dihapus)
+    en    : terjemahan Inggris [lbl, det] untuk tombol bahasa EN
+  Versi Inggris bisa dibuka langsung lewat alamat: https://andreassoetjijo.github.io/?lang=en#ringkas
 */
 var KPI = [
-  { role: "binamarga", val: 87, suf: "%", lbl: "Paket konstruksi selesai tepat waktu", det: "214 dari 245 paket jalan dan jembatan SBSN yang dipantau, 2024", bar: 87, top: true, work: "Monitoring Proyek Jalan" },
-  { role: "binamarga", val: 14.3, pre: "Rp", suf: " T", dec: 1, lbl: "Nilai anggaran paket yang dipantau", det: "Portofolio SBSN 2024, dilaporkan tiap bulan untuk pimpinan", top: true, work: "Monitoring Proyek Jalan" },
-  { role: "binamarga", val: 56.1, suf: "%", dec: 1, lbl: "Realisasi anggaran Q3 2024", det: "Naik 8,7 poin dari 47,4% pada periode yang sama tahun sebelumnya", cmp: [["Q3 2023", 47.4], ["Q3 2024", 56.1]], wide: true, top: true, work: "Monitoring Proyek Jalan" },
-  { role: "binamarga", val: 91, suf: "%", lbl: "Paket SBSN 2025 dengan dokumen lengkap", det: "135 dari 148 paket siap per Maret 2025", bar: 91, top: true, work: "Monitoring Proyek Jalan" },
-  { role: "pusdatin", val: 8, lbl: "Gedung Kementerian PU dimodelkan dalam BIM", det: "Autodesk Revit, untuk manajemen aset digital", top: true, work: "Scan to BIM" },
-  { role: "pusdatin", val: 8, lbl: "Artikel terbit", det: "Digitalisasi data infrastruktur, BIM, dan Urban Digital Twin" },
-  { role: "pusdatin", val: 11, lbl: "Finalis Lomba BIM 2026 dipandu", det: "Sebagai moderator, termasuk rekap skor akhir juri", work: "Moderator Lomba BIM" },
-  { role: "pusdatin", val: 2, lbl: "Lokasi survei drone, TLS, dan LiDAR", det: "Pembangunan UNIPI dan manajemen aset Bendungan Ciawi", work: "Survei Drone" },
-  { role: "mapid", val: 91, lbl: "Peserta dibimbing di MAPID Academy", det: "6 batch, Januari 2025 sampai September 2026", top: true },
-  { role: "mapid", val: 30, lbl: "Peserta kelas tematik Smart Infrastructure", det: "Sebagai key speaker, April 2025" },
-  { role: "magang", val: 34, lbl: "Provinsi dipetakan untuk Proyek Strategis Nasional", det: "Kementerian Dalam Negeri, 2022" },
-  { role: "magang", val: 30, suf: "+", lbl: "Rapat pemerintah pusat dan daerah dilaporkan", det: "Kementerian Dalam Negeri, 2022" }
+  { role: "binamarga", val: 87, suf: "%", lbl: "Paket konstruksi selesai tepat waktu", det: "214 dari 245 paket jalan dan jembatan SBSN yang dipantau, 2024", bar: 87, top: true, work: "Monitoring Proyek Jalan", en: ["Construction packages finished on time", "214 of 245 SBSN-funded road and bridge packages monitored, 2024"] },
+  { role: "binamarga", val: 14.3, pre: "Rp", suf: " T", dec: 1, lbl: "Nilai anggaran paket yang dipantau", det: "Portofolio SBSN 2024, dilaporkan tiap bulan untuk pimpinan", top: true, work: "Monitoring Proyek Jalan", en: ["Budget of monitored packages", "SBSN portfolio 2024, reported monthly to leadership"] },
+  { role: "binamarga", val: 56.1, suf: "%", dec: 1, lbl: "Realisasi anggaran Q3 2024", det: "Naik 8,7 poin dari 47,4% pada periode yang sama tahun sebelumnya", cmp: [["Q3 2023", 47.4], ["Q3 2024", 56.1]], wide: true, top: true, work: "Monitoring Proyek Jalan", en: ["Budget absorption, Q3 2024", "Up 8.7 points from 47.4% in the same period a year earlier"] },
+  { role: "binamarga", val: 91, suf: "%", lbl: "Paket SBSN 2025 dengan dokumen lengkap", det: "135 dari 148 paket siap per Maret 2025", bar: 91, top: true, work: "Monitoring Proyek Jalan", en: ["SBSN 2025 packages with complete documents", "135 of 148 packages ready as of March 2025"] },
+  { role: "pusdatin", val: 8, lbl: "Gedung Kementerian PU dimodelkan dalam BIM", det: "Autodesk Revit, untuk manajemen aset digital", top: true, work: "Scan to BIM", en: ["Ministry buildings modelled in BIM", "Autodesk Revit, for digital asset management"] },
+  { role: "pusdatin", val: 8, lbl: "Artikel terbit", det: "Digitalisasi data infrastruktur, BIM, dan Urban Digital Twin", en: ["Articles published", "On infrastructure data digitalisation, BIM and Urban Digital Twin"] },
+  { role: "pusdatin", val: 11, lbl: "Finalis Lomba BIM 2026 dipandu", det: "Sebagai moderator, termasuk rekap skor akhir juri", work: "Moderator Lomba BIM", en: ["BIM Competition 2026 finalists moderated", "As moderator, including the final jury score recap"] },
+  { role: "pusdatin", val: 2, lbl: "Lokasi survei drone, TLS, dan LiDAR", det: "Pembangunan UNIPI dan manajemen aset Bendungan Ciawi", work: "Survei Drone", en: ["Drone, TLS and LiDAR survey sites", "UNIPI campus construction and Ciawi Dam asset management"] },
+  { role: "mapid", val: 91, lbl: "Peserta dibimbing di MAPID Academy", det: "6 batch, Januari 2025 sampai September 2026", top: true, en: ["Learners mentored at MAPID Academy", "6 cohorts, January 2025 to September 2026"] },
+  { role: "mapid", val: 30, lbl: "Peserta kelas tematik Smart Infrastructure", det: "Sebagai key speaker, April 2025", en: ["Participants in the Smart Infrastructure thematic class", "As key speaker, April 2025"] },
+  { role: "magang", val: 34, lbl: "Provinsi dipetakan untuk Proyek Strategis Nasional", det: "Kementerian Dalam Negeri, 2022", en: ["Provinces mapped for National Strategic Projects", "Ministry of Home Affairs, 2022"] },
+  { role: "magang", val: 30, suf: "+", lbl: "Rapat pemerintah pusat dan daerah dilaporkan", det: "Kementerian Dalam Negeri, 2022", en: ["Central and regional government meetings reported", "Ministry of Home Affairs, 2022"] }
 ];
 
 (function () {
-  var ROLES = { utama: "Utama", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Magang", semua: "Semua (" + KPI.length + ")" };
-  var ROLE_NAME = { binamarga: "Project Management Officer, Ditjen Bina Marga", pusdatin: "GIS & BIM, Pusdatin Kementerian PU", mapid: "Trainer & Mentor, MAPID", magang: "Magang, Kementerian Dalam Negeri" };
+  var T = {
+    id: {
+      roles: { utama: "Utama", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Magang", semua: "Semua (" + KPI.length + ")" },
+      roleName: { binamarga: "Project Management Officer, Ditjen Bina Marga", pusdatin: "GIS & BIM, Pusdatin Kementerian PU", mapid: "Trainer & Mentor, MAPID", magang: "Magang, Kementerian Dalam Negeri" },
+      link: "Lihat karya terkait →", pre: { "Rp": "Rp" }, dot: ","
+    },
+    en: {
+      roles: { utama: "Highlights", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Internship", semua: "All (" + KPI.length + ")" },
+      roleName: { binamarga: "Project Management Officer, Directorate General of Highways", pusdatin: "GIS & BIM, Pusdatin, Ministry of Public Works", mapid: "Trainer & Mentor, MAPID", magang: "Intern, Ministry of Home Affairs" },
+      link: "See related work →", pre: { "Rp": "IDR " }, dot: ".",
+      tag: "For recruiters · At a glance",
+      h2: "GIS & BIM Analyst with a background in urban planning and infrastructure project management",
+      facts: [
+        ["Full-time experience", "2 years 7 months at the Ministry of Public Works (May 2024 – Dec 2026)"],
+        ["Latest role", "Spatial Data Analysis Assistant (GIS & BIM), Pusdatin, Ministry of Public Works"],
+        ["Education", "Bachelor's in Urban and Regional Planning, Institut Teknologi Bandung"],
+        ["Core skills", "ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, drone survey, TLS and LiDAR"],
+        ["Languages", "Indonesian, English (fluent)"],
+        ["Based in", "Jakarta"],
+        ["Status", "Open to full-time roles in GIS, BIM and infrastructure planning"]
+      ],
+      btns: ["See full experience", "Print summary"],
+      head: ["Measured impact", "KPI terukur"],
+      note: "Figures are taken from performance reports and work documents for each role."
+    }
+  };
   var grid = document.getElementById('kpi-grid'), tabs = document.getElementById('kpi-tabs');
   if (!grid || !tabs) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var active = 'utama';
+  var lang = /[?&]lang=en\b/.test(location.search) ? 'en' : 'id';
+  try { if (lang === 'id' && localStorage.getItem('hr-lang') === 'en') lang = 'en'; } catch (e) {}
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmt(n, dec) { return n.toFixed(dec || 0).replace('.', ','); }
+  function fmt(n, dec) { return n.toFixed(dec || 0).replace('.', T[lang].dot); }
 
   function card(k) {
+    var L = T[lang], lbl = lang === 'en' && k.en ? k.en[0] : k.lbl, det = lang === 'en' && k.en ? k.en[1] : k.det;
+    var pre = k.pre ? (L.pre[k.pre] || k.pre) : '';
     var bar = k.bar != null ? '<div class="bar"><i data-w="' + k.bar + '"></i></div>' : '';
     var cmp = k.cmp ? '<div class="bars-cmp">' + k.cmp.map(function (c, i) {
       return '<p><span>' + esc(c[0]) + '</span><span class="bar' + (i === 0 ? ' prev' : '') + '"><i data-w="' + c[1] + '"></i></span><b>' + fmt(c[1], 1) + '%</b></p>';
     }).join('') + '</div>' : '';
     return '<article class="kpi' + (k.wide ? ' wide' : '') + '">' +
-      '<span class="kpi-val" data-val="' + k.val + '" data-dec="' + (k.dec || 0) + '" data-pre="' + esc(k.pre || '') + '" data-suf="' + esc(k.suf || '') + '">' + esc(k.pre || '') + fmt(k.val, k.dec) + esc(k.suf || '') + '</span>' +
-      '<span class="kpi-lbl">' + esc(k.lbl) + '</span>' +
-      '<span class="kpi-det">' + esc(k.det) + '</span>' + bar + cmp +
-      '<span class="kpi-role">' + esc(ROLE_NAME[k.role] || '') + '</span>' +
-      (k.work ? '<button type="button" class="kpi-link" data-work="' + esc(k.work) + '">Lihat karya terkait →</button>' : '') +
+      '<span class="kpi-val" data-val="' + k.val + '" data-dec="' + (k.dec || 0) + '" data-pre="' + esc(pre) + '" data-suf="' + esc(k.suf || '') + '">' + esc(pre) + fmt(k.val, k.dec) + esc(k.suf || '') + '</span>' +
+      '<span class="kpi-lbl">' + esc(lbl) + '</span>' +
+      '<span class="kpi-det">' + esc(det) + '</span>' + bar + cmp +
+      '<span class="kpi-role">' + esc(L.roleName[k.role] || '') + '</span>' +
+      (k.work ? '<button type="button" class="kpi-link" data-work="' + esc(k.work) + '">' + L.link + '</button>' : '') +
       '</article>';
   }
 
@@ -76,9 +106,61 @@ var KPI = [
     if (run) requestAnimationFrame(function () { requestAnimationFrame(animate); });
   }
 
-  tabs.innerHTML = Object.keys(ROLES).map(function (r) {
-    return '<button type="button" data-role="' + r + '" aria-pressed="' + (r === active) + '">' + ROLES[r] + '</button>';
-  }).join('');
+  function drawTabs() {
+    var R = T[lang].roles;
+    tabs.innerHTML = Object.keys(R).map(function (r) {
+      return '<button type="button" data-role="' + r + '" aria-pressed="' + (r === active) + '">' + R[r] + '</button>';
+    }).join('');
+  }
+  drawTabs();
+
+  // Tombol bahasa ID / EN untuk bagian ini
+  var sec = document.getElementById('ringkas'), left = sec && sec.firstElementChild;
+  var saved = null;
+  function q(sel) { return sec.querySelector(sel); }
+  function snap() {
+    saved = {
+      tag: q('.hr-tag').innerHTML, h2: q('h2').textContent,
+      facts: [].map.call(sec.querySelectorAll('.hr-facts div'), function (d) { return [d.querySelector('dt').textContent, d.querySelector('dd').textContent]; }),
+      btns: [q('a[href="#experience"]').textContent, q('#cetak').textContent],
+      head: q('.kpi-head h3').innerHTML, note: q('.note').textContent
+    };
+  }
+  function applyLang() {
+    var E = T.en, en = lang === 'en';
+    sec.setAttribute('lang', en ? 'en' : 'id');
+    q('.hr-tag').innerHTML = en ? esc(E.tag) : saved.tag;
+    q('h2').textContent = en ? E.h2 : saved.h2;
+    [].forEach.call(sec.querySelectorAll('.hr-facts div'), function (d, i) {
+      var f = en ? E.facts[i] : saved.facts[i];
+      if (!f) return;
+      d.querySelector('dt').textContent = f[0]; d.querySelector('dd').textContent = f[1];
+    });
+    q('a[href="#experience"]').textContent = en ? E.btns[0] : saved.btns[0];
+    q('#cetak').textContent = en ? E.btns[1] : saved.btns[1];
+    q('.kpi-head h3').innerHTML = en ? esc(E.head[0]) + ' <small lang="id">' + esc(E.head[1]) + '</small>' : saved.head;
+    q('.note').textContent = en ? E.note : saved.note;
+    sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
+    drawTabs();
+  }
+  var sw = document.createElement('div');
+  sw.className = 'hr-lang';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Bahasa / Language');
+  sw.innerHTML = '<button type="button" data-lang="id" lang="id">ID</button><button type="button" data-lang="en" lang="en">EN</button>';
+  if (left) {
+    snap();
+    left.insertBefore(sw, left.firstChild);
+    sw.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b || b.getAttribute('data-lang') === lang) return;
+      lang = b.getAttribute('data-lang');
+      try { localStorage.setItem('hr-lang', lang); } catch (x) {}
+      applyLang();
+      render(true);
+    });
+    applyLang();
+  }
   tabs.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
