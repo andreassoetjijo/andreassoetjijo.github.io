@@ -12,29 +12,30 @@
     bar   : isi bilah dalam persen (boleh dihapus)
     cmp   : perbandingan dua bilah [[label, persen], [label, persen]] (boleh dihapus)
     wide  : true supaya kartu selebar dua kolom (boleh dihapus)
+    top   : true supaya tampil di tab "Utama" (boleh dihapus)
 */
 var KPI = [
-  { role: "binamarga", val: 87, suf: "%", lbl: "Paket konstruksi selesai tepat waktu", det: "214 dari 245 paket jalan dan jembatan SBSN yang dipantau, 2024", bar: 87 },
-  { role: "binamarga", val: 14.3, pre: "Rp", suf: " T", dec: 1, lbl: "Nilai anggaran paket yang dipantau", det: "Portofolio SBSN 2024, dilaporkan tiap bulan untuk pimpinan" },
-  { role: "binamarga", val: 56.1, suf: "%", dec: 1, lbl: "Realisasi anggaran Q3 2024", det: "Naik 8,7 poin dari 47,4% pada periode yang sama tahun sebelumnya", cmp: [["Q3 2023", 47.4], ["Q3 2024", 56.1]], wide: true },
-  { role: "binamarga", val: 91, suf: "%", lbl: "Paket SBSN 2025 dengan dokumen lengkap", det: "135 dari 148 paket siap per Maret 2025", bar: 91 },
-  { role: "pusdatin", val: 8, lbl: "Gedung Kementerian PU dimodelkan dalam BIM", det: "Autodesk Revit, untuk manajemen aset digital" },
+  { role: "binamarga", val: 87, suf: "%", lbl: "Paket konstruksi selesai tepat waktu", det: "214 dari 245 paket jalan dan jembatan SBSN yang dipantau, 2024", bar: 87, top: true },
+  { role: "binamarga", val: 14.3, pre: "Rp", suf: " T", dec: 1, lbl: "Nilai anggaran paket yang dipantau", det: "Portofolio SBSN 2024, dilaporkan tiap bulan untuk pimpinan", top: true },
+  { role: "binamarga", val: 56.1, suf: "%", dec: 1, lbl: "Realisasi anggaran Q3 2024", det: "Naik 8,7 poin dari 47,4% pada periode yang sama tahun sebelumnya", cmp: [["Q3 2023", 47.4], ["Q3 2024", 56.1]], wide: true, top: true },
+  { role: "binamarga", val: 91, suf: "%", lbl: "Paket SBSN 2025 dengan dokumen lengkap", det: "135 dari 148 paket siap per Maret 2025", bar: 91, top: true },
+  { role: "pusdatin", val: 8, lbl: "Gedung Kementerian PU dimodelkan dalam BIM", det: "Autodesk Revit, untuk manajemen aset digital", top: true },
   { role: "pusdatin", val: 8, lbl: "Artikel terbit", det: "Digitalisasi data infrastruktur, BIM, dan Urban Digital Twin" },
   { role: "pusdatin", val: 11, lbl: "Finalis Lomba BIM 2026 dipandu", det: "Sebagai moderator, termasuk rekap skor akhir juri" },
   { role: "pusdatin", val: 2, lbl: "Lokasi survei drone, TLS, dan LiDAR", det: "Pembangunan UNIPI dan manajemen aset Bendungan Ciawi" },
-  { role: "mapid", val: 91, lbl: "Peserta dibimbing di MAPID Academy", det: "6 batch, Januari 2025 sampai September 2026" },
+  { role: "mapid", val: 91, lbl: "Peserta dibimbing di MAPID Academy", det: "6 batch, Januari 2025 sampai September 2026", top: true },
   { role: "mapid", val: 30, lbl: "Peserta kelas tematik Smart Infrastructure", det: "Sebagai key speaker, April 2025" },
   { role: "magang", val: 34, lbl: "Provinsi dipetakan untuk Proyek Strategis Nasional", det: "Kementerian Dalam Negeri, 2022" },
   { role: "magang", val: 30, suf: "+", lbl: "Rapat pemerintah pusat dan daerah dilaporkan", det: "Kementerian Dalam Negeri, 2022" }
 ];
 
 (function () {
-  var ROLES = { semua: "Semua", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Magang" };
+  var ROLES = { utama: "Utama", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Magang", semua: "Semua (" + KPI.length + ")" };
   var ROLE_NAME = { binamarga: "Project Management Officer, Ditjen Bina Marga", pusdatin: "GIS & BIM, Pusdatin Kementerian PU", mapid: "Trainer & Mentor, MAPID", magang: "Magang, Kementerian Dalam Negeri" };
   var grid = document.getElementById('kpi-grid'), tabs = document.getElementById('kpi-tabs');
   if (!grid || !tabs) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var active = 'semua';
+  var active = 'utama';
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(n, dec) { return n.toFixed(dec || 0).replace('.', ','); }
@@ -68,7 +69,7 @@ var KPI = [
   }
 
   function render(run) {
-    var list = KPI.filter(function (k) { return active === 'semua' || k.role === active; });
+    var list = KPI.filter(function (k) { return active === 'semua' || (active === 'utama' ? k.top : k.role === active); });
     grid.innerHTML = list.map(card).join('');
     if (run) requestAnimationFrame(function () { requestAnimationFrame(animate); });
   }
@@ -88,7 +89,7 @@ var KPI = [
   if ('IntersectionObserver' in window && !still) {
     var seen = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { animate(); seen.disconnect(); }
-    }, { threshold: 0.25 });
+    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
     seen.observe(grid);
   } else { animate(); }
 
