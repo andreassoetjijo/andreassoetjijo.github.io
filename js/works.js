@@ -45,7 +45,7 @@ const WORKS = [
     year: "2025–2026",
     category: "GIS",
     summary: "Pengambilan data drone, Terrestrial Laser Scanning, dan LiDAR untuk mendukung pembangunan UNIPI dan manajemen aset Bendungan Ciawi.",
-    impact: [],
+    impact: ["2 lokasi survei: kampus UNIPI dan Bendungan Ciawi"],
     tags: ["UAV", "TLS", "LiDAR", "Survey"],
     image: "assets/works/drone.jpg",
     link: "",
@@ -110,7 +110,7 @@ const WORKS = [
     year: "2023–2024",
     category: "Planning",
     summary: "Kajian dan rekomendasi reformasi parkir Jakarta dengan studi kasus kawasan Dukuh Atas, untuk mendorong peralihan ke transportasi publik.",
-    impact: [],
+    impact: ["Survei pemetaan parkir kawasan Dukuh Atas dan hitung pejalan kaki di 2 lokasi (Kuningan, Cawang)"],
     tags: ["Transport Planning", "Survey", "Policy"],
     image: "assets/foto/parkir-zona.jpg",
     photos: [
@@ -127,7 +127,7 @@ const WORKS = [
     year: "2023",
     category: "Planning",
     summary: "Perancangan ulang kawasan Kebon Jeruk dengan sistem transportasi terintegrasi: analisis potensi-masalah, masterplan, citra 3D, dan video tapak.",
-    impact: [],
+    impact: ["3 keluaran: masterplan, citra 3D, dan video tapak"],
     tags: ["Urban Design", "Masterplan", "SketchUp"],
     image: "assets/foto/kebonjeruk-transit.jpg",
     photos: [
