@@ -63,7 +63,21 @@
   });
   pick(active);
 
-  // Penampil foto: dibuka dari kartu karya, galeri dokumentasi, dan halaman Pengalaman
+  // Posting LinkedIn: sampul membuka semua slide
+  function slide(p, n) { return 'assets/posting/' + esc(p.code) + '-' + n + '.webp'; }
+  var posts = document.getElementById('posts-grid');
+  if (posts) posts.innerHTML = POSTS.map(function (p, i) {
+    return '<article class="post">' +
+      '<button type="button" class="post-media" data-post="' + i + '" aria-label="Buka ' + p.slides + ' slide: ' + esc(p.title) + '">' +
+        '<img src="' + slide(p, 1) + '" width="1080" height="1080" loading="lazy" alt=""></button>' +
+      '<div><p class="post-date"><span>' + esc(p.date) + '</span><span>' + p.slides + ' slide</span></p>' +
+        '<h3>' + esc(p.title) + '</h3>' +
+        '<p>' + esc(p.summary) + '</p>' +
+        '<a class="card-link" href="assets/posting/Linkedin_' + esc(p.code) + '.pdf" target="_blank" rel="noopener" aria-label="Buka PDF: ' + esc(p.title) + '">Buka PDF →</a>' +
+      '</div></article>';
+  }).join('');
+
+  // Penampil foto: dibuka dari kartu karya, posting LinkedIn, galeri dokumentasi, dan halaman Pengalaman
   (function () {
   var lihat = document.getElementById('lihat'), foto = [], ke = 0;
   if (!lihat) return;
@@ -76,12 +90,15 @@
     lihat.classList.toggle('satu', foto.length < 2);
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-buka],[data-foto]');
+    var b = e.target.closest('[data-buka],[data-foto],[data-post]');
     if (!b) return;
     var n = 0;
     if (b.hasAttribute('data-foto')) {
       foto = Array.prototype.map.call(galeri, function (x) { return [x.querySelector('img').getAttribute('src'), x.getAttribute('data-foto')]; });
       n = Array.prototype.indexOf.call(galeri, b);
+    } else if (b.hasAttribute('data-post')) {
+      var p = POSTS[+b.getAttribute('data-post')];
+      foto = Array.apply(null, Array(p.slides)).map(function (_, i) { return [slide(p, i + 1), p.title + ', slide ' + (i + 1)]; });
     } else {
       var w = WORKS.filter(function (x) { return x.title.indexOf(b.getAttribute('data-buka')) === 0; })[0];
       if (!w || !w.photos) return;
