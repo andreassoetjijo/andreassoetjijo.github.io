@@ -13,16 +13,17 @@
     cmp   : perbandingan dua bilah [[label, persen], [label, persen]] (boleh dihapus)
     wide  : true supaya kartu selebar dua kolom (boleh dihapus)
     top   : true supaya tampil di tab "Utama" (boleh dihapus)
+    work  : awal judul karya terkait di js/works.js, untuk tombol "Lihat karya" (boleh dihapus)
 */
 var KPI = [
-  { role: "binamarga", val: 87, suf: "%", lbl: "Paket konstruksi selesai tepat waktu", det: "214 dari 245 paket jalan dan jembatan SBSN yang dipantau, 2024", bar: 87, top: true },
-  { role: "binamarga", val: 14.3, pre: "Rp", suf: " T", dec: 1, lbl: "Nilai anggaran paket yang dipantau", det: "Portofolio SBSN 2024, dilaporkan tiap bulan untuk pimpinan", top: true },
-  { role: "binamarga", val: 56.1, suf: "%", dec: 1, lbl: "Realisasi anggaran Q3 2024", det: "Naik 8,7 poin dari 47,4% pada periode yang sama tahun sebelumnya", cmp: [["Q3 2023", 47.4], ["Q3 2024", 56.1]], wide: true, top: true },
-  { role: "binamarga", val: 91, suf: "%", lbl: "Paket SBSN 2025 dengan dokumen lengkap", det: "135 dari 148 paket siap per Maret 2025", bar: 91, top: true },
-  { role: "pusdatin", val: 8, lbl: "Gedung Kementerian PU dimodelkan dalam BIM", det: "Autodesk Revit, untuk manajemen aset digital", top: true },
+  { role: "binamarga", val: 87, suf: "%", lbl: "Paket konstruksi selesai tepat waktu", det: "214 dari 245 paket jalan dan jembatan SBSN yang dipantau, 2024", bar: 87, top: true, work: "Monitoring Proyek Jalan" },
+  { role: "binamarga", val: 14.3, pre: "Rp", suf: " T", dec: 1, lbl: "Nilai anggaran paket yang dipantau", det: "Portofolio SBSN 2024, dilaporkan tiap bulan untuk pimpinan", top: true, work: "Monitoring Proyek Jalan" },
+  { role: "binamarga", val: 56.1, suf: "%", dec: 1, lbl: "Realisasi anggaran Q3 2024", det: "Naik 8,7 poin dari 47,4% pada periode yang sama tahun sebelumnya", cmp: [["Q3 2023", 47.4], ["Q3 2024", 56.1]], wide: true, top: true, work: "Monitoring Proyek Jalan" },
+  { role: "binamarga", val: 91, suf: "%", lbl: "Paket SBSN 2025 dengan dokumen lengkap", det: "135 dari 148 paket siap per Maret 2025", bar: 91, top: true, work: "Monitoring Proyek Jalan" },
+  { role: "pusdatin", val: 8, lbl: "Gedung Kementerian PU dimodelkan dalam BIM", det: "Autodesk Revit, untuk manajemen aset digital", top: true, work: "Scan to BIM" },
   { role: "pusdatin", val: 8, lbl: "Artikel terbit", det: "Digitalisasi data infrastruktur, BIM, dan Urban Digital Twin" },
-  { role: "pusdatin", val: 11, lbl: "Finalis Lomba BIM 2026 dipandu", det: "Sebagai moderator, termasuk rekap skor akhir juri" },
-  { role: "pusdatin", val: 2, lbl: "Lokasi survei drone, TLS, dan LiDAR", det: "Pembangunan UNIPI dan manajemen aset Bendungan Ciawi" },
+  { role: "pusdatin", val: 11, lbl: "Finalis Lomba BIM 2026 dipandu", det: "Sebagai moderator, termasuk rekap skor akhir juri", work: "Moderator Lomba BIM" },
+  { role: "pusdatin", val: 2, lbl: "Lokasi survei drone, TLS, dan LiDAR", det: "Pembangunan UNIPI dan manajemen aset Bendungan Ciawi", work: "Survei Drone" },
   { role: "mapid", val: 91, lbl: "Peserta dibimbing di MAPID Academy", det: "6 batch, Januari 2025 sampai September 2026", top: true },
   { role: "mapid", val: 30, lbl: "Peserta kelas tematik Smart Infrastructure", det: "Sebagai key speaker, April 2025" },
   { role: "magang", val: 34, lbl: "Provinsi dipetakan untuk Proyek Strategis Nasional", det: "Kementerian Dalam Negeri, 2022" },
@@ -50,6 +51,7 @@ var KPI = [
       '<span class="kpi-lbl">' + esc(k.lbl) + '</span>' +
       '<span class="kpi-det">' + esc(k.det) + '</span>' + bar + cmp +
       '<span class="kpi-role">' + esc(ROLE_NAME[k.role] || '') + '</span>' +
+      (k.work ? '<button type="button" class="kpi-link" data-work="' + esc(k.work) + '">Lihat karya terkait →</button>' : '') +
       '</article>';
   }
 
@@ -83,6 +85,23 @@ var KPI = [
     active = b.getAttribute('data-role');
     tabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     render(true);
+  });
+
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.kpi-link');
+    if (!b) return;
+    var want = b.getAttribute('data-work');
+    var all = document.querySelector('#filters [data-cat="Semua"]');
+    if (all && !all.classList.contains('on')) all.click();
+    var hit = null;
+    document.querySelectorAll('#works-grid article').forEach(function (a) {
+      var h = a.querySelector('h3');
+      if (!hit && h && h.textContent.indexOf(want) === 0) hit = a;
+    });
+    if (!hit) { location.hash = 'works'; return; }
+    hit.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    hit.classList.add('sorot');
+    setTimeout(function () { hit.classList.remove('sorot'); }, 2400);
   });
 
   render(false);
