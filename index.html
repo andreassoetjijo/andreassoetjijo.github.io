@@ -12,10 +12,10 @@
   <meta property="og:title" content="Andreas Calvin Soetjijo – GIS, BIM &amp; Urban Planning">
   <meta property="og:description" content="Portofolio karya GIS, BIM, dan perencanaan kota untuk kota yang berkelanjutan.">
   <meta property="og:url" content="https://andreassoetjijo.github.io/">
-  <meta property="og:image" content="https://andreassoetjijo.github.io/assets/og-image.png">
+  <meta property="og:image" content="https://andreassoetjijo.github.io/assets/og-image.png?v=lod400-1">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=kota3d-1" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=posting-1">
+  <link rel="stylesheet" href="css/style.css?v=lod400-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,13 +54,29 @@
           <a class="btn line" href="#contact">Hubungi saya</a>
         </div>
       </div>
-      <div id="city" role="group" aria-label="Model 3D kota berkelanjutan dengan atap hijau, panel surya, turbin angin, LRT, jembatan, dan drone">
-        <img src="assets/city.webp" alt="Model kota berkelanjutan" width="1200" height="845">
-        <a class="pin" href="#works" data-cat="BIM" data-at="1.4,4.1,-5.6"><span>Gedung BIM</span></a>
-        <a class="pin" href="#works" data-cat="GIS" data-at="0,6,3" data-follow="drone"><span>Drone &amp; LiDAR</span></a>
-        <a class="pin low" href="#works" data-cat="Planning" data-at="9.4,0.2,0.9"><span>Jalan &amp; jembatan</span></a>
-        <a class="pin low" href="#works" data-cat="Planning" data-at="2.6,1.3,8.4"><span>Transportasi publik</span></a>
-        <p class="hint">Geser untuk memutar kota</p>
+      <div class="city-wrap">
+        <div id="city" role="group" aria-label="Model 3D kota berkelanjutan LOD 4 dan LOD 400: gedung bertingkat, gedung BIM, joglo, tiny home, stasiun LRT, jembatan, dan drone">
+          <img src="assets/city.webp?v=lod400-1" alt="Model kota berkelanjutan dengan komponen bangunan dan ruang dalam yang terlihat" width="1200" height="845">
+          <button type="button" class="pin" data-fokus="bim" data-cat="BIM" data-at="-0.1,4.25,-5.6" data-judul="Gedung BIM" data-ket="Separuh gedung sudah jadi, lengkap dengan ruang kerjanya. Separuh lagi memperlihatkan rangka baja, sambungan baut, tulangan, dan instalasi."><span>Gedung BIM</span></button>
+          <button type="button" class="pin" data-fokus="drone" data-cat="GIS" data-at="0,6,3" data-follow="drone" data-judul="Drone dan LiDAR" data-ket="Drone survei dengan sensor LiDAR, kamera, dan antena posisi."><span>Drone &amp; LiDAR</span></button>
+          <button type="button" class="pin low" data-fokus="joglo" data-at="-5.4,0.05,11.1" data-judul="Joglo mungil" data-ket="Umpak, soko guru, tumpang sari, usuk, reng, dan genteng dimodelkan satu per satu, dengan isi rumah di dalamnya."><span>Joglo</span></button>
+          <button type="button" class="pin" data-fokus="tiny" data-at="-9.75,1,10.3" data-judul="Tiny home" data-ket="Rangka kayu, insulasi, papan, dan dinding logam dipisah per lapis, lengkap dengan loteng, dapur, dan kamar mandi."><span>Tiny home</span></button>
+          <button type="button" class="pin low" data-fokus="stasiun" data-cat="Planning" data-at="2.4,0.6,8.6" data-judul="Stasiun LRT" data-ket="Peron, pintu peron, gerbang tiket, rangka atap baja, dan panel surya di atas atap hijau."><span>Stasiun LRT</span></button>
+          <button type="button" class="pin low" data-fokus="jembatan" data-cat="Planning" data-at="9.4,0.2,0.9" data-judul="Jembatan kabel" data-ket="Kabel dengan angkurnya, gelagar baja, balok melintang, pelat lantai, aspal, dan pagar."><span>Jembatan</span></button>
+          <p class="hint">Geser untuk memutar, pilih label untuk membuka</p>
+        </div>
+        <div id="kupas" class="kupas" role="region" aria-label="Rincian bangunan" hidden>
+          <h2></h2>
+          <p class="kupas-ket"></p>
+          <p class="kupas-lod"><b class="kupas-hitung"></b>, LOD 4 dan LOD 400</p>
+          <label class="kupas-geser">Urai komponen <input type="range" min="0" max="100" value="0"></label>
+          <div class="kupas-aksi">
+            <button type="button" class="kupas-tutup">Kembali ke kota</button>
+            <button type="button" data-kali="1.6" aria-label="Perbesar">+</button>
+            <button type="button" data-kali="0.625" aria-label="Perkecil">−</button>
+            <a class="card-link" href="#works"></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -137,7 +153,7 @@
         <h1>Pengalaman</h1>
         <p>Lima peran, dari Kementerian Dalam Negeri tahun 2022 sampai Kementerian Pekerjaan Umum tahun 2026.</p>
       </div>
-      <img src="assets/line.webp" alt="LRT layang melintasi model kota berkelanjutan" width="1400" height="583">
+      <img src="assets/line.webp?v=lod400-1" alt="LRT layang melintasi model kota berkelanjutan" width="1400" height="583">
     </section>
     <section class="section">
       <ol class="stops">
@@ -263,8 +279,9 @@
 
   <script src="js/works.js?v=foto-1"></script>
   <script src="js/posts.js?v=posting-1"></script>
-  <script src="js/main.js?v=posting-1"></script>
+  <script src="js/main.js?v=lod400-1"></script>
   <script src="js/vendor/three.min.js"></script>
-  <script src="js/city.js?v=kota3d-1"></script>
+  <script src="js/bangunan.js?v=lod400-1"></script>
+  <script src="js/city.js?v=lod400-1"></script>
 </body>
 </html>

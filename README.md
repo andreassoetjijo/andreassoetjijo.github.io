@@ -5,7 +5,8 @@ Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: ht
 ## Isi folder
 - `index.html` : halaman depan (Tentang, Keahlian, Karya, Publikasi, Kontak) dan halaman Pengalaman yang dibuka dari menu
 - `css/style.css` : tampilan (tema kota berkelanjutan)
-- `js/city.js` : model kota 3D di halaman depan, memakai `js/vendor/three.min.js`
+- `js/city.js` : model kota 3D di halaman depan (letak bangunan, cahaya, kamera, label), memakai `js/vendor/three.min.js`
+- `js/bangunan.js` : komponen tiap bangunan dalam satuan meter, mengacu LOD 4 (ruang dalam) dan LOD 400 (komponen terpisah)
 - `js/works.js` : **daftar karya** (bagian yang paling sering diubah)
 - `js/posts.js` : daftar posting LinkedIn; gambar slide dan PDF-nya ada di `assets/posting/`
 - `js/main.js` : kode yang menampilkan kartu karya dan posting (tidak perlu diubah)
