@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=kota3d-1" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=lod400-1">
+  <link rel="stylesheet" href="css/hr.css?v=hr-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,6 +34,7 @@
     <a class="brand" href="#top">Andreas Calvin Soetjijo</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="nav-links" id="menu" aria-label="Menu utama">
+      <a href="#ringkas">Ringkasan</a>
       <a href="#about">Tentang</a>
       <a href="#experience">Pengalaman</a>
       <a href="#skills">Keahlian</a>
@@ -50,8 +52,8 @@
         <h1>Andreas Calvin Soetjijo</h1>
         <p class="lead">Saya menggabungkan data spasial, BIM, dan perencanaan kota untuk membantu infrastruktur dibangun dan dikelola dengan lebih baik.</p>
         <div class="row">
-          <a class="btn" href="#works">Lihat karya</a>
-          <a class="btn line" href="#contact">Hubungi saya</a>
+          <a class="btn" href="#ringkas">Ringkasan untuk HR</a>
+          <a class="btn line" href="#works">Lihat karya</a>
         </div>
       </div>
       <div class="city-wrap">
@@ -80,11 +82,35 @@
       </div>
     </section>
 
-    <section class="stats" aria-label="Ringkasan angka">
-      <div><b>245</b><span>proyek konstruksi dipantau (2024)</span></div>
-      <div><b>8</b><span>gedung dimodelkan dalam BIM</span></div>
-      <div><b>8</b><span>artikel terbit tentang BIM &amp; digitalisasi</span></div>
-      <div><b>90+</b><span>peserta dibimbing di MAPID Academy</span></div>
+    <section id="ringkas" class="hr" aria-labelledby="ringkas-judul">
+      <div>
+        <p class="hr-tag">Sekilas untuk HR <span lang="en">· At a glance</span></p>
+        <h2 id="ringkas-judul">GIS &amp; BIM Analyst dengan latar perencanaan kota dan manajemen proyek infrastruktur</h2>
+        <dl class="hr-facts">
+          <div><dt>Pengalaman kerja penuh waktu</dt><dd>2 tahun 7 bulan di Kementerian PU (Mei 2024 – Des 2026)</dd></div>
+          <div><dt>Peran terakhir</dt><dd>Spatial Data Analysis Assistant (GIS &amp; BIM), Pusdatin Kementerian PU</dd></div>
+          <div><dt>Pendidikan</dt><dd>S1 Perencanaan Wilayah dan Kota, Institut Teknologi Bandung</dd></div>
+          <div><dt>Keahlian utama</dt><dd>ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, survei drone, TLS, dan LiDAR</dd></div>
+          <div><dt>Bahasa</dt><dd>Indonesia, Inggris (fasih)</dd></div>
+          <div><dt>Domisili</dt><dd>Jakarta</dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn sun" href="#experience">Lihat pengalaman lengkap</a>
+          <button type="button" class="btn line" id="cetak">Cetak ringkasan</button>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-head">
+          <h3>KPI terukur <small lang="en">Measured impact</small></h3>
+          <div class="kpi-tabs" id="kpi-tabs" role="group" aria-label="Saring KPI per peran"></div>
+        </div>
+        <div class="kpi-grid" id="kpi-grid" aria-live="polite"></div>
+        <p class="note">Angka diambil dari laporan kinerja dan dokumen kerja masing-masing peran.</p>
+      </div>
+ 
+ 
+ 
+ 
     </section>
 
     <section id="about" class="section split about">
@@ -255,6 +281,7 @@
       <p>Terbuka untuk peluang kerja dan kolaborasi di bidang GIS, BIM, dan perencanaan infrastruktur.</p>
       <div class="row">
         <a class="btn" href="mailto:andreas.soetjijo@gmail.com">andreas.soetjijo@gmail.com</a>
+        <button type="button" class="btn line" id="salin-email" data-email="andreas.soetjijo@gmail.com">Salin email</button>
         <a class="btn line" href="https://www.linkedin.com/in/andreas-soetjijo" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn line" href="https://www.instagram.com/andreas_soetjijo" target="_blank" rel="noopener">Instagram</a>
       </div>
@@ -280,6 +307,7 @@
   <script src="js/works.js?v=foto-1"></script>
   <script src="js/posts.js?v=posting-1"></script>
   <script src="js/main.js?v=lod400-1"></script>
+  <script src="js/hr.js?v=hr-1"></script>
   <script src="js/vendor/three.min.js"></script>
   <script src="js/bangunan.js?v=lod400-2"></script>
   <script src="js/city.js?v=lod400-3"></script>
