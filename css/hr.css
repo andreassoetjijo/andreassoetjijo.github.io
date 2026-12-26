@@ -31,7 +31,11 @@
 .kpi-link { align-self: flex-start; margin-top: 2px; padding: 6px 0; border: 0; background: none; color: var(--sun); font: 600 .95rem "Barlow", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .kpi-link:hover, .kpi-link:focus-visible { color: #fff; }
 .card.sorot { outline: 3px solid var(--sun); outline-offset: 4px; box-shadow: 0 0 0 8px rgba(255, 200, 60, .25); transition: box-shadow .3s; }
-@media print { .kpi-link { display: none !important; } }
+@media print { .kpi-link, .hr-lang { display: none !important; } }
+.hr-lang { float: right; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+.hr-lang button { min-height: 34px; min-width: 46px; border: 0; border-radius: 999px; background: none; color: #fff; font: 600 .92rem "Barlow", sans-serif; cursor: pointer; }
+.hr-lang button:hover { background: rgba(255, 255, 255, .18); }
+.hr-lang button[aria-pressed=true] { background: var(--sun); color: #10301f; }
 @media (max-width: 999px) {
   .hr { grid-template-columns: minmax(0, 1fr); }
 }
