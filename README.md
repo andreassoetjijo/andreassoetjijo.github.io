@@ -6,6 +6,7 @@ Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: ht
 - `index.html` : halaman utama (Tentang, Pengalaman, Keahlian, Karya, Publikasi, Kontak)
 - `css/style.css` : tampilan
 - `js/works.js` : **daftar karya** (bagian yang paling sering diubah)
+- `js/ilustrasi.js` : gambar otomatis untuk kartu karya yang belum punya gambar (tidak perlu diubah)
 - `js/main.js` : kode yang menampilkan kartu karya (tidak perlu diubah)
 - `assets/` : tempat gambar karya dan favicon
 - `sitemap.xml`, `robots.txt` : supaya mudah ditemukan Google
