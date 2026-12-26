@@ -11,7 +11,8 @@
     summary   : 1–2 kalimat tentang karya ini (wajib)
     impact    : daftar capaian berangka (boleh kosong: [])
     tags      : kata kunci pendek, misal ["ArcGIS", "Revit"]
-    image     : path gambar, misal "assets/nama-file.jpg" (boleh "")
+    image     : path gambar, misal "assets/works/nama-file.jpg" (boleh "")
+                Gambar sekarang adalah ilustrasi dari model kota; ganti dengan foto karya asli kapan saja.
     link      : tautan ke artefak/demo/dokumen publik (boleh "")
     linkLabel : teks tombol tautan, misal "Lihat demo" (boleh "")
 */
@@ -23,7 +24,7 @@ const WORKS = [
     summary: "Survei pemindaian laser dan pemodelan BIM gedung-gedung di kawasan Kementerian PU sebagai dasar manajemen aset digital.",
     impact: ["Model BIM untuk 8 gedung Kementerian PU dengan Autodesk Revit"],
     tags: ["Revit", "TLS", "Laser Scanning", "Asset Management"],
-    image: "",
+    image: "assets/works/bim.jpg",
     link: "",
     linkLabel: ""
   },
@@ -34,7 +35,7 @@ const WORKS = [
     summary: "Pengambilan data drone, Terrestrial Laser Scanning, dan LiDAR untuk mendukung pembangunan UNIPI dan manajemen aset Bendungan Ciawi.",
     impact: [],
     tags: ["UAV", "TLS", "LiDAR", "Survey"],
-    image: "",
+    image: "assets/works/drone.jpg",
     link: "",
     linkLabel: ""
   },
@@ -45,7 +46,7 @@ const WORKS = [
     summary: "Purwarupa dashboard web untuk navigasi dalam gedung, tampilan 3D, dan pelaporan kerusakan fasilitas di kawasan Kementerian PU.",
     impact: [],
     tags: ["Web GIS", "Digital Twin", "Facility Management"],
-    image: "",
+    image: "assets/works/routing.jpg",
     link: "",
     linkLabel: ""
   },
@@ -56,7 +57,7 @@ const WORKS = [
     summary: "Presentasi pengelolaan data spasial yang akuntabel dan efisien dengan ArcGIS Enterprise di Pusdatin Kementerian PU.",
     impact: [],
     tags: ["ArcGIS Enterprise", "Esri", "Spatial Data"],
-    image: "",
+    image: "assets/works/map.jpg",
     link: "",
     linkLabel: ""
   },
@@ -67,7 +68,7 @@ const WORKS = [
     summary: "Memandu sesi presentasi finalis dari bidang jalan, bendungan, dan gedung, serta menyusun rekap skor akhir juri.",
     impact: ["11 finalis dipandu dalam satu hari penjurian"],
     tags: ["BIM", "Public Speaking"],
-    image: "",
+    image: "assets/works/hall.jpg",
     link: "",
     linkLabel: ""
   },
@@ -82,7 +83,7 @@ const WORKS = [
       "135 dari 148 paket (91%) dokumen lengkap per Maret 2025"
     ],
     tags: ["Project Monitoring", "PMO", "Reporting"],
-    image: "",
+    image: "assets/works/bridge.jpg",
     link: "",
     linkLabel: ""
   },
@@ -93,7 +94,7 @@ const WORKS = [
     summary: "Kajian dan rekomendasi reformasi parkir Jakarta dengan studi kasus kawasan Dukuh Atas, untuk mendorong peralihan ke transportasi publik.",
     impact: [],
     tags: ["Transport Planning", "Survey", "Policy"],
-    image: "",
+    image: "assets/works/street.jpg",
     link: "",
     linkLabel: ""
   },
@@ -104,7 +105,7 @@ const WORKS = [
     summary: "Perancangan ulang kawasan Kebon Jeruk dengan sistem transportasi terintegrasi: analisis potensi-masalah, masterplan, citra 3D, dan video tapak.",
     impact: [],
     tags: ["Urban Design", "Masterplan", "SketchUp"],
-    image: "",
+    image: "assets/works/kampung.jpg",
     link: "",
     linkLabel: ""
   }
