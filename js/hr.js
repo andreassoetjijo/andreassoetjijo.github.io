@@ -194,6 +194,18 @@ var KPI = [
     seen.observe(grid);
   } else { animate(); }
 
+  // Saat dicetak: tampilkan semua KPI dengan angka akhir, lalu kembalikan tab semula
+  var before = null;
+  window.addEventListener('beforeprint', function () {
+    before = active; active = 'semua'; render(false);
+    grid.querySelectorAll('.bar i').forEach(function (i) { i.style.width = i.getAttribute('data-w') + '%'; });
+  });
+  window.addEventListener('afterprint', function () {
+    if (before === null) return;
+    active = before; before = null; render(false);
+    grid.querySelectorAll('.bar i').forEach(function (i) { i.style.width = i.getAttribute('data-w') + '%'; });
+  });
+
   var copy = document.getElementById('salin-email');
   if (copy) copy.addEventListener('click', function () {
     var mail = copy.getAttribute('data-email');
