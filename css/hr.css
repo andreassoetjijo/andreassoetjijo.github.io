@@ -28,6 +28,10 @@
 .bars-cmp p .bar { margin: 0; }
 .bars-cmp b { color: #fff; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .hr .note { margin-top: 14px; color: #cfe6c4; font-size: .92rem; }
+.kpi-link { align-self: flex-start; margin-top: 2px; padding: 6px 0; border: 0; background: none; color: var(--sun); font: 600 .95rem "Barlow", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kpi-link:hover, .kpi-link:focus-visible { color: #fff; }
+.card.sorot { outline: 3px solid var(--sun); outline-offset: 4px; box-shadow: 0 0 0 8px rgba(255, 200, 60, .25); transition: box-shadow .3s; }
+@media print { .kpi-link { display: none !important; } }
 @media (max-width: 999px) {
   .hr { grid-template-columns: minmax(0, 1fr); }
 }
