@@ -72,13 +72,18 @@
     });
   }
 
-  // Headline di bawah menu, isinya dari js/kabar.js
+  // Headline di bawah menu, isinya dari js/kabar.js: hanya 31 hari terakhir dan yang akan datang
   var bilah = document.querySelector('.nav');
   if (bilah && typeof KABAR !== 'undefined') {
-    var kini = new Date().toISOString().slice(0, 10);
-    var kabar = KABAR.filter(function (k) { return k.teks && (!k.sampai || k.sampai >= kini); }).slice(0, 4);
-    if (kabar.length) bilah.insertAdjacentHTML('afterend', '<nav class="kabar" aria-label="Kabar terbaru">' + kabar.map(function (k) {
-      return '<a href="' + esc(k.link) + '"><b>' + esc(k.jenis) + '</b><span>' + esc(k.teks) + '</span></a>';
+    var hari = new Date(); hari.setHours(0, 0, 0, 0);
+    var bulan = (window.SITE_LANG === 'id' ? 'Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des' : 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ');
+    var kabar = KABAR.map(function (k) {
+      var t = k.tanggal.split('-'), d = new Date(+t[0], t[1] - 1, +t[2]);
+      return { k: k, umur: Math.round((hari - d) / 864e5), tgl: (k.hanyaBulan ? '' : +t[2] + ' ') + bulan[t[1] - 1] + ' ' + t[0] };
+    }).filter(function (x) { return x.umur <= 31; }).sort(function (x, y) { return x.umur - y.umur; }).slice(0, 4);
+    if (kabar.length) bilah.insertAdjacentHTML('afterend', '<nav class="kabar" aria-label="Kabar bulan ini">' + kabar.map(function (x) {
+      return '<a href="' + esc(x.k.link) + '">' + (x.k.gambar ? '<img src="' + esc(x.k.gambar) + '" width="360" height="192" alt="">' : '') +
+        '<span class="kabar-isi"><b>' + (x.umur < 0 ? '<span>Akan datang</span>, ' : '') + x.tgl + '</b><span>' + esc(x.k.teks) + '</span></span></a>';
     }).join('') + '</nav>');
   }
 

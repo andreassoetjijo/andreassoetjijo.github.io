@@ -101,8 +101,20 @@ const WORKS = [
     image: "assets/foto/mapid-kelas-2.jpg",
     photos: [
       ["assets/foto/mapid-kelas-2.jpg", "Materi pemetaan pra, saat, dan pascabencana, MAPID Academy, 29 Juni 2025"],
-      ["assets/foto/mapid-kelas-1.jpg", "Kelas tematik MAPID Academy, 29 Juni 2025. Peserta disamarkan"]
+      ["assets/foto/mapid-kelas-1.jpg", "Kelas tematik MAPID Academy, 29 Juni 2025"]
     ],
+    link: "",
+    linkLabel: ""
+  },
+  {
+    title: "Mentor Karier BluScape Incubation Program",
+    year: "2025",
+    category: "Acara",
+    summary: "Sesi career mentoring lewat Zoom pada 18 Maret 2025, berbagi pengalaman karier, proyek, dan sertifikasi di bidang perencanaan kota.",
+    impact: [],
+    tags: ["Mentoring", "Urban Planning", "BluScape"],
+    image: "assets/foto/bluscape-mentoring.jpg",
+    photos: [["assets/foto/bluscape-mentoring.jpg", "Sampul materi mentoring BluScape, 18 Maret 2025"]],
     link: "",
     linkLabel: ""
   },
