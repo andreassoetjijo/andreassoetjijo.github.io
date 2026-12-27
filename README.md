@@ -5,10 +5,10 @@ Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: ht
 ## Isi folder
 - Satu berkas untuk tiap menu:
   - `index.html` : halaman depan (pembuka, kota 3D, logo organisasi, daftar halaman)
-  - `summary.html` : Ringkasan untuk HR dan KPI terukur
+  - `summary.html` : Ringkasan proyek (dari `js/works.js`), profil singkat, dan KPI terukur
   - `about.html`, `experience.html`, `skills.html` : Tentang, Pengalaman, Keahlian
   - `works.html` : Karya. `works.html?cat=BIM` langsung membuka satu kategori
-  - `publications.html` : Publikasi, posting LinkedIn, dan dokumentasi foto
+  - `publications.html` : Publikasi, 10 artikel Pusdatin, posting LinkedIn, dan dokumentasi foto
   - `contact.html` : Kontak
 - Menu di bilah atas dan kaki halaman ditulis di setiap berkas. Kalau menambah menu, ubah di semua berkas `.html`.
 - `css/style.css` : tampilan (tema kota berkelanjutan)
@@ -16,6 +16,8 @@ Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: ht
 - `js/bangunan.js` : komponen tiap bangunan dalam satuan meter, mengacu LOD 4 (ruang dalam) dan LOD 400 (komponen terpisah)
 - `js/works.js` : **daftar karya** (bagian yang paling sering diubah)
 - `js/posts.js` : daftar posting LinkedIn; gambar slide dan PDF-nya ada di `assets/posting/`
+- `js/articles.js` : daftar artikel; PDF-nya ada di `assets/artikel/`, sampulnya di `assets/artikel/sampul/`
+- `assets/portofolio/` : PDF untuk tombol "Unduh portofolio" (versi Inggris dan Indonesia). Kalau isi website berubah, PDF ini perlu dibuat ulang.
 - `js/hr.js` : angka KPI di halaman Ringkasan, dikelompokkan jadi efisiensi, ketercapaian, dan skala pekerjaan
 - `js/lang-en.js` : terjemahan bahasa Inggris
 - `js/main.js` : kode yang menampilkan kartu karya dan posting (tidak perlu diubah)
