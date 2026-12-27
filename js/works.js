@@ -60,8 +60,8 @@ const WORKS = [
     impact: [],
     tags: ["Web GIS", "Digital Twin", "Facility Management"],
     image: "assets/works/routing.jpg",
-    link: "",
-    linkLabel: ""
+    link: "workshop.html",
+    linkLabel: "Coba purwarupanya"
   },
   {
     title: "GeoInnovation Award 2026 – Spatial Data Management with ArcGIS Enterprise",
@@ -92,6 +92,23 @@ const WORKS = [
     linkLabel: ""
   },
   {
+    title: "Smart Infrastructure: Spatial Analytics, Disaster Risk, and the Future of Digital Twin",
+    year: "2026",
+    category: "Acara",
+    summary: "Pembicara kelas tematik MAPID Academy lewat Zoom, 28–29 Maret 2026. Materinya analisis dampak bencana terhadap infrastruktur dengan GEO MAPID dan SIGI PU, sampai pengenalan digital twin.",
+    impact: ["77 slide materi untuk kelas dua hari", "30 peserta"],
+    tags: ["GEO MAPID", "SIGI PU", "Digital Twin", "Public Speaking"],
+    image: "assets/foto/smart-sampul.jpg",
+    photos: [
+      ["assets/foto/smart-sampul.jpg", "Slide sampul kelas Smart Infrastructure, 28–29 Maret 2026"],
+      ["assets/foto/smart-poster.jpg", "Poster kelas tematik MAPID Academy, 28–29 Maret 2026"],
+      ["assets/foto/smart-geomapid.jpg", "Materi praktik: dashboard editor GEO MAPID"],
+      ["assets/foto/smart-puconnect.jpg", "Materi digital twin: PU Connect"]
+    ],
+    link: "https://www.canva.com/design/DAGzzeeI6cs/ApEvTmS3n3fOHzT2bLCg5w/view",
+    linkLabel: "Buka slide kelas (Canva)"
+  },
+  {
     title: "Pemateri Kebencanaan: Peran Data Spasial dalam Penanggulangan Bencana",
     year: "2025",
     category: "Acara",
@@ -110,7 +127,7 @@ const WORKS = [
     title: "Mentor Karier BluScape Incubation Program",
     year: "2025",
     category: "Acara",
-    summary: "Sesi career mentoring lewat Zoom pada 18 Maret 2025, berbagi pengalaman karier, proyek, dan sertifikasi di bidang perencanaan kota.",
+    summary: "Dua sesi career mentoring lewat Zoom, 18 dan 28 Maret 2025, berbagi pengalaman karier, proyek, dan sertifikasi di bidang perencanaan kota.",
     impact: [],
     tags: ["Mentoring", "Urban Planning", "BluScape"],
     image: "assets/foto/bluscape-mentoring.jpg",
