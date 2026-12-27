@@ -26,8 +26,9 @@
       var impact = (w.impact || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
       var tags = (w.tags || []).map(function (t) { return esc(t); }).join(', ');
       var link = w.link
-        ? '<a class="card-link" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.linkLabel || 'Lihat karya') + ' →</a>'
+        ? '<a class="card-link" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.linkLabel || 'Lihat karya') + '</a>'
         : '';
+      (w.links || []).forEach(function (l) { link += '<br><a class="card-link" href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + esc(l[1]) + '</a>'; });
       return '<article class="card">' +
         media(w, img) +
         '<div class="card-body">' +
@@ -69,6 +70,16 @@
       setTimeout(function () { kartu.classList.remove('sorot'); }, 4000);
       return true;
     });
+  }
+
+  // Headline di bawah menu, isinya dari js/kabar.js
+  var bilah = document.querySelector('.nav');
+  if (bilah && typeof KABAR !== 'undefined') {
+    var kini = new Date().toISOString().slice(0, 10);
+    var kabar = KABAR.filter(function (k) { return k.teks && (!k.sampai || k.sampai >= kini); }).slice(0, 4);
+    if (kabar.length) bilah.insertAdjacentHTML('afterend', '<nav class="kabar" aria-label="Kabar terbaru">' + kabar.map(function (k) {
+      return '<a href="' + esc(k.link) + '"><b>' + esc(k.jenis) + '</b><span>' + esc(k.teks) + '</span></a>';
+    }).join('') + '</nav>');
   }
 
   // Ringkasan proyek: satu baris per karya di js/works.js, dengan capaian pertamanya
@@ -123,10 +134,12 @@
     lihat.classList.toggle('satu', foto.length < 2);
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-buka],[data-foto],[data-post]');
+    var b = e.target.closest('[data-buka],[data-foto],[data-post],[data-lembar]');
     if (!b) return;
     var n = 0;
-    if (b.hasAttribute('data-foto')) {
+    if (b.hasAttribute('data-lembar')) {
+      foto = [[b.getAttribute('data-lembar'), b.getAttribute('data-ket')]];
+    } else if (b.hasAttribute('data-foto')) {
       foto = Array.prototype.map.call(galeri, function (x) { return [x.querySelector('img').getAttribute('src'), x.getAttribute('data-foto')]; });
       n = Array.prototype.indexOf.call(galeri, b);
     } else if (b.hasAttribute('data-post')) {

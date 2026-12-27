@@ -54,7 +54,7 @@ var KPI = [
         ["Full-time experience", "2 years 7 months at the Ministry of Public Works (May 2024 – Dec 2026)"],
         ["Latest role", "Spatial Data Analysis Assistant (GIS & BIM), Pusdatin, Ministry of Public Works"],
         ["Education", "Bachelor's in Urban and Regional Planning, Institut Teknologi Bandung"],
-        ["Core skills", "ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, drone survey, TLS and LiDAR"],
+        ["Core skills", "ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, drone survey, TLS, LiDAR and disaster risk mapping"],
         ["Languages", "Indonesian, English (fluent)"],
         ["Based in", "Jakarta"],
         ["Status", "Open to collaboration in GIS, BIM and infrastructure planning"]

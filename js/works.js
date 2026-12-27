@@ -17,6 +17,7 @@
                 Kalau diisi, gambar kartu bisa dibuka untuk melihat semua fotonya.
     link      : tautan ke artefak/demo/dokumen publik (boleh "")
     linkLabel : teks tombol tautan, misal "Lihat demo" (boleh "")
+    links     : kalau tautannya lebih dari satu, tiap tautan ditulis ["alamat", "teks"] (boleh dihapus)
 */
 const WORKS = [
   {
@@ -91,6 +92,21 @@ const WORKS = [
     linkLabel: ""
   },
   {
+    title: "Pemateri Kebencanaan: Peran Data Spasial dalam Penanggulangan Bencana",
+    year: "2025",
+    category: "Acara",
+    summary: "Materi kelas tematik MAPID Academy tentang peta yang dibutuhkan sebelum, saat, dan setelah bencana, 29 Juni 2025.",
+    impact: ["7 jenis peta dibahas untuk 3 tahap bencana: pra, saat, dan pascabencana"],
+    tags: ["Disaster Mapping", "GIS", "MAPID Academy", "Public Speaking"],
+    image: "assets/foto/mapid-kelas-2.jpg",
+    photos: [
+      ["assets/foto/mapid-kelas-2.jpg", "Materi pemetaan pra, saat, dan pascabencana, MAPID Academy, 29 Juni 2025"],
+      ["assets/foto/mapid-kelas-1.jpg", "Kelas tematik MAPID Academy, 29 Juni 2025. Peserta disamarkan"]
+    ],
+    link: "",
+    linkLabel: ""
+  },
+  {
     title: "Monitoring Proyek Jalan dan Jembatan SBSN",
     year: "2024–2025",
     category: "Planning",
@@ -109,18 +125,30 @@ const WORKS = [
     title: "Jakarta Parking Reform Guideline",
     year: "2023–2024",
     category: "Planning",
-    summary: "Kajian dan rekomendasi reformasi parkir Jakarta dengan studi kasus kawasan Dukuh Atas, untuk mendorong peralihan ke transportasi publik.",
-    impact: ["Survei pemetaan parkir kawasan Dukuh Atas dan hitung pejalan kaki di 2 lokasi (Kuningan, Cawang)"],
-    tags: ["Transport Planning", "Survey", "Policy"],
+    summary: "Pedoman reformasi parkir terbitan ITDP Indonesia (Juli 2024). Sebagai magang, saya membantu penyusunannya dan membuat sendiri laporan hasil survei parkir kawasan Dukuh Atas.",
+    impact: [
+      "Inventarisasi parkir Dukuh Atas: 113 area parkir sempadan, 20 lahan parkir, dan 3 gedung parkir",
+      "19 titik parkir liar di trotoar dipetakan",
+      "Hitung pejalan kaki di 2 lokasi (Kuningan, Cawang)"
+    ],
+    tags: ["Transport Planning", "Parking Survey", "Policy"],
     image: "assets/foto/parkir-zona.jpg",
     photos: [
       ["assets/foto/parkir-zona.jpg", "Peta zona parkir Jakarta"],
       ["assets/foto/parkir-on-street.jpg", "Peta parkir di badan jalan (on-street)"],
       ["assets/foto/parkir-off-street.jpg", "Peta parkir di luar badan jalan (off-street)"],
-      ["assets/foto/parkir-park-and-ride.jpg", "Peta lokasi park and ride dan jalur angkutan rel"]
+      ["assets/foto/parkir-park-and-ride.jpg", "Peta lokasi park and ride dan jalur angkutan rel"],
+      ["assets/foto/survei-off-street.jpg", "Hasil survei: jenis parkir off-street di Dukuh Atas"],
+      ["assets/foto/survei-on-street.jpg", "Hasil survei: parkir on-street di Dukuh Atas"],
+      ["assets/foto/survei-trotoar.jpg", "Hasil survei: parkir liar di trotoar Dukuh Atas"],
+      ["assets/foto/survei-akses.jpg", "Hasil survei: akses fasilitas parkir di Dukuh Atas"]
     ],
     link: "",
-    linkLabel: ""
+    linkLabel: "",
+    links: [
+      ["assets/laporan/2024-survei-parkir-dukuh-atas.pdf", "Buka laporan hasil survei (PDF)"],
+      ["https://itdp-indonesia.org/publication/pedoman-reformasi-parkir-jakarta/executive-summary-jakarta-parking-reform-guidelines/", "Pedoman resmi di situs ITDP"]
+    ]
   },
   {
     title: "Redesain Kawasan Kebon Jeruk, Bandung (Tugas Akhir)",
