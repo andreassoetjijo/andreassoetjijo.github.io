@@ -35,6 +35,7 @@
     [/^Lihat (\d+) gambar$/, function (m) { return 'See ' + m[1] + ' images'; }],
     [/^Buka (\d+) gambar: (.+)$/, function (m) { return 'Open ' + m[1] + ' images: ' + (D[m[2]] || m[2]); }],
     [/^Buka (\d+) slide: (.+)$/, function (m) { return 'Open ' + m[1] + ' slides: ' + m[2]; }],
+    [/^PDF, (\d+) halaman$/, function (m) { return 'PDF, ' + m[1] + ' pages'; }],
     [/^(\d+) slide$/, function (m) { return m[1] + ' slides'; }],
     [/^Buka PDF: (.+)$/, function (m) { return 'Open PDF: ' + m[1]; }],
     [/^([\d.]+) komponen$/, function (m) { return m[1].replace(/\./g, ',') + ' components'; }],

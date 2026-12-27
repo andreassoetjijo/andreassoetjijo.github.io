@@ -71,6 +71,31 @@
     });
   }
 
+  // Ringkasan proyek: satu baris per karya di js/works.js, dengan capaian pertamanya
+  var proyek = document.getElementById('proyek-grid');
+  if (proyek) proyek.innerHTML = WORKS.map(function (w) {
+    var hasil = (w.impact || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+    return '<li><div><h2>' + esc(w.title) + '</h2><p class="proyek-meta"><span>' + esc(w.category) + '</span><span>' + esc(w.year) + '</span></p></div>' +
+      '<div><p>' + esc(w.summary) + '</p>' + (hasil ? '<ul class="impact">' + hasil + '</ul>' : '') +
+      '<a class="card-link" href="works.html?karya=' + encodeURIComponent(w.title) + '">Lihat karya</a></div></li>';
+  }).join('');
+
+  // Artikel: dikelompokkan per tahun, sampul dan judul membuka PDF-nya
+  var artikel = document.getElementById('articles-grid');
+  if (artikel) artikel.innerHTML = ARTICLES.map(function (a) { return a.tahun; }).filter(function (t, i, l) { return l.indexOf(t) === i; }).map(function (t) {
+    return '<h3 class="artikel-tahun">' + t + '</h3><div class="artikel">' + ARTICLES.filter(function (a) { return a.tahun === t; }).map(function (a) {
+      var pdf = 'assets/artikel/' + esc(a.file) + '.pdf';
+      return '<article><a class="artikel-sampul" href="' + pdf + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/artikel/sampul/' + esc(a.file) + '.webp" width="720" height="480" loading="lazy" alt=""></a>' +
+        '<h4><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(a.judul) + '</a></h4>' +
+        '<p>' + esc(a.ringkas) + '</p>' +
+        '<p class="artikel-meta">' + esc(a.penulis || 'Andreas Calvin Soetjijo') + ' <span>(' + a.tahun + ')</span></p>' +
+        '<p class="artikel-meta"><span>PDF, ' + a.hal + ' halaman</span></p></article>';
+    }).join('') + '</div>';
+  }).join('');
+
+  // Berkas yang punya versi Indonesia (data-href-id) dipakai saat situs berbahasa Indonesia
+  if (window.SITE_LANG === 'id') document.querySelectorAll('[data-href-id]').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href-id')); });
+
   // Posting LinkedIn: sampul membuka semua slide
   function slide(p, n) { return 'assets/posting/' + esc(p.code) + '-' + n + '.webp'; }
   var posts = document.getElementById('posts-grid');
@@ -133,12 +158,6 @@
   });
   links.addEventListener('click', function () { links.classList.remove('open'); toggle.setAttribute('aria-expanded', false); });
 
-  var salin = document.getElementById('salin-email');
-  if (salin) salin.addEventListener('click', function () {
-    if (navigator.clipboard) navigator.clipboard.writeText(salin.getAttribute('data-email')).then(function () {
-      salin.textContent = 'Email tersalin'; setTimeout(function () { salin.textContent = 'Salin email'; }, 2000);
-    }, function () {});
-  });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

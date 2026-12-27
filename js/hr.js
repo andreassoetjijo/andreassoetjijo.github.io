@@ -14,6 +14,7 @@
     cmp   : perbandingan dua bilah [[label, persen], [label, persen]] (boleh dihapus)
     wide  : true supaya kartu selebar dua kolom (boleh dihapus)
     top   : true supaya tampil di tab "Utama" (boleh dihapus)
+    page  : alamat halaman lain untuk tombolnya, dipakai kalau bukan karya (boleh dihapus)
     work  : awal judul karya terkait di js/works.js, untuk tombol "Lihat karya" (boleh dihapus)
     en    : terjemahan Inggris [lbl, det] untuk tombol bahasa EN
   Versi Inggris bisa dibuka langsung lewat alamat: https://andreassoetjijo.github.io/summary.html?lang=en
@@ -27,7 +28,7 @@ var KPI = [
   { role: "pusdatin", jenis: "capaian", val: 8, lbl: "Gedung Kementerian PU selesai dimodelkan dalam BIM", det: "Autodesk Revit, untuk manajemen aset digital", top: true, work: "Scan to BIM", en: ["Ministry buildings modelled in BIM", "Autodesk Revit, for digital asset management"] },
   { role: "mapid", jenis: "capaian", val: 91, lbl: "Peserta dibimbing sampai memublikasikan analisisnya", det: "6 batch MAPID Academy, Januari 2025 sampai September 2026", top: true, en: ["Learners mentored until they published their analysis", "6 MAPID Academy cohorts, January 2025 to September 2026"] },
   { role: "binamarga", jenis: "skala", val: 14.3, pre: "Rp", suf: " T", dec: 1, lbl: "Nilai anggaran paket yang dipantau", det: "Portofolio SBSN 2024, dilaporkan tiap bulan untuk pimpinan", top: true, work: "Monitoring Proyek Jalan", en: ["Budget of monitored packages", "SBSN portfolio 2024, reported monthly to leadership"] },
-  { role: "pusdatin", jenis: "skala", val: 8, lbl: "Artikel terbit", det: "Digitalisasi data infrastruktur, BIM, dan Urban Digital Twin", top: true, en: ["Articles published", "On infrastructure data digitalisation, BIM and Urban Digital Twin"] },
+  { role: "pusdatin", jenis: "skala", val: 10, lbl: "Artikel terbit", det: "5 pada 2025 dan 5 pada 2026, tentang BIM, CDE, dan digital twin", top: true, page: "publications.html#articles", en: ["Articles published", "5 in 2025 and 5 in 2026, on BIM, CDE and digital twins"] },
   { role: "pusdatin", jenis: "skala", val: 2, lbl: "Lokasi survei drone, TLS, dan LiDAR", det: "Pembangunan UNIPI dan manajemen aset Bendungan Ciawi", work: "Survei Drone", en: ["Drone, TLS and LiDAR survey sites", "UNIPI campus construction and Ciawi Dam asset management"] },
   { role: "mapid", jenis: "skala", val: 30, lbl: "Peserta kelas tematik Smart Infrastructure", det: "Sebagai key speaker, April 2025", en: ["Participants in the Smart Infrastructure thematic class", "As key speaker, April 2025"] },
   { role: "magang", jenis: "skala", val: 34, lbl: "Provinsi dipetakan untuk Proyek Strategis Nasional", det: "Kementerian Dalam Negeri, 2022", en: ["Provinces mapped for National Strategic Projects", "Ministry of Home Affairs, 2022"] },
@@ -39,15 +40,15 @@ var KPI = [
     id: {
       roles: { utama: "Utama", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Magang", semua: "Semua (" + KPI.length + ")" },
       roleName: { binamarga: "Project Management Officer, Ditjen Bina Marga", pusdatin: "GIS & BIM, Pusdatin Kementerian PU", mapid: "Trainer & Mentor, MAPID", magang: "Magang, Kementerian Dalam Negeri" },
-      link: "Lihat karya terkait →", pre: { "Rp": "Rp" }, suf: {}, dot: ",",
+      link: "Lihat karya terkait →", baca: "Baca artikelnya →", pre: { "Rp": "Rp" }, suf: {}, dot: ",",
       grup: { efisiensi: ["Efisiensi", "Kerja yang jadi lebih cepat atau lebih ringkas"], capaian: ["Ketercapaian", "Hasil yang sudah diselesaikan"], skala: ["Skala pekerjaan", "Besar pekerjaan yang ditangani"] }
     },
     en: {
       roles: { utama: "Highlights", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Internship", semua: "All (" + KPI.length + ")" },
       roleName: { binamarga: "Project Management Officer, Directorate General of Highways", pusdatin: "GIS & BIM, Pusdatin, Ministry of Public Works", mapid: "Trainer & Mentor, MAPID", magang: "Intern, Ministry of Home Affairs" },
-      link: "See related work →", pre: { "Rp": "IDR " }, suf: { " poin": " pts", " hari": " day" }, dot: ".",
+      link: "See related work →", baca: "Read the articles →", pre: { "Rp": "IDR " }, suf: { " poin": " pts", " hari": " day" }, dot: ".",
       grup: { efisiensi: ["Efficiency", "Work that became faster or leaner"], capaian: ["Achievement", "Results that were delivered"], skala: ["Scale of work", "Size of the work handled"] },
-      tag: "For recruiters · At a glance",
+      tag: "Profile at a glance",
       h2: "GIS & BIM Analyst with a background in urban planning and infrastructure project management",
       facts: [
         ["Full-time experience", "2 years 7 months at the Ministry of Public Works (May 2024 – Dec 2026)"],
@@ -86,7 +87,7 @@ var KPI = [
       '<span class="kpi-lbl">' + esc(lbl) + '</span>' +
       '<span class="kpi-det">' + esc(det) + '</span>' + bar + cmp +
       '<span class="kpi-role">' + esc(L.roleName[k.role] || '') + '</span>' +
-      (k.work ? '<a class="kpi-link" href="works.html?karya=' + encodeURIComponent(k.work) + '">' + L.link + '</a>' : '') +
+      (k.work || k.page ? '<a class="kpi-link" href="' + (k.page || 'works.html?karya=' + encodeURIComponent(k.work)) + '">' + (k.page ? L.baca : L.link) + '</a>' : '') +
       '</article>';
   }
 
@@ -129,7 +130,7 @@ var KPI = [
   function q(sel) { return sec.querySelector(sel); }
   function snap() {
     saved = {
-      tag: q('.hr-tag').innerHTML, h2: q('h1').textContent,
+      tag: q('.hr-tag').innerHTML, h2: q('h2').textContent,
       facts: [].map.call(sec.querySelectorAll('.hr-facts div'), function (d) { return [d.querySelector('dt').textContent, d.querySelector('dd').textContent]; }),
       btns: [q('a[href="experience.html"]').textContent, q('#cetak').textContent],
       head: q('.kpi-head h3').innerHTML, note: q('.note').textContent
@@ -139,7 +140,7 @@ var KPI = [
     var E = T.en, en = lang === 'en';
     sec.setAttribute('lang', en ? 'en' : 'id');
     q('.hr-tag').innerHTML = en ? esc(E.tag) : saved.tag;
-    q('h1').textContent = en ? E.h2 : saved.h2;
+    q('h2').textContent = en ? E.h2 : saved.h2;
     [].forEach.call(sec.querySelectorAll('.hr-facts div'), function (d, i) {
       var f = en ? E.facts[i] : saved.facts[i];
       if (!f) return;
