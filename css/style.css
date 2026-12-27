@@ -169,6 +169,8 @@ button.card-media:hover .tag-foto { background: var(--sun); }
 .galeri figcaption { margin-top: 10px; color: var(--mute); font-size: 1rem; line-height: 1.4; }
 .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; max-width: 44em; }
 .strip button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--soft); cursor: pointer; aspect-ratio: 4 / 3; }
+.strip.dua { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.strip.dua button { aspect-ratio: 16 / 9; }
 .strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 #lihat { border: 0; padding: 16px; border-radius: 12px; width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); background: var(--bg); color: var(--ink); }
 #lihat::backdrop { background: rgba(8, 22, 15, .82); }
@@ -186,6 +188,18 @@ button.card-media:hover .tag-foto { background: var(--sun); }
 .post-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .post h3 { font-size: 1.2rem; margin-bottom: 6px; }
 .post-date { display: flex; gap: 12px; margin-top: 12px; color: var(--mute); }
+
+/* Headline di bawah menu */
+.kabar { display: flex; gap: 0 32px; padding: 0 var(--gut); background: var(--deep); color: #fff; }
+.kabar a { flex: 1 1 0; display: block; padding: 9px 0 10px; text-decoration: none; line-height: 1.3; }
+.kabar b { display: block; font-weight: 600; font-size: .85rem; color: var(--sun); }
+.kabar span { display: block; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kabar a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tautan sertifikat di sebelah judul pengalaman */
+.judul { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.cert { min-height: 36px; padding: 0 14px; border: 1px solid currentColor; border-radius: 999px; background: none; color: var(--link); font: 600 .95rem "Barlow", sans-serif; cursor: pointer; }
+.cert:hover { background: var(--deep); border-color: var(--deep); color: #fff; }
 
 /* Artikel */
 .artikel-ket { max-width: 44em; margin-top: 12px; color: var(--mute); }
@@ -242,6 +256,8 @@ button.card-media:hover .tag-foto { background: var(--sun); }
   .nav-links a { font-size: 1.15rem; padding: 12px 13px; }
   .nav-links .hanya-menu { display: block; }
   .pintu, .artikel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kabar { gap: 0 24px; overflow-x: auto; scroll-snap-type: x proximity; }
+  .kabar a { flex: 0 0 auto; max-width: 78vw; scroll-snap-align: center; }
 }
 @media (max-width: 860px) {
   .hero, .line-head { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
@@ -273,6 +289,7 @@ button.card-media:hover .tag-foto { background: var(--sun); }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pintu { grid-template-columns: minmax(0, 1fr); padding-block: 22px 40px; }
   .artikel, .proyek > li, .konteks { grid-template-columns: minmax(0, 1fr); }
+  .cert { min-height: 44px; }
   .lihat-aksi button { padding: 0 12px; }
   .works-grid { grid-template-columns: minmax(0, 1fr); }
   .rows li { grid-template-columns: minmax(0, 1fr); }
@@ -282,3 +299,4 @@ button.card-media:hover .tag-foto { background: var(--sun); }
   .pin span { font-size: .84rem; padding: 7px 9px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .kabar { display: none; } }
