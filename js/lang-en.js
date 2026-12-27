@@ -14,7 +14,7 @@ document.documentElement.lang = SITE_LANG;
 */
 var LANG_EN = {
   "GIS & BIM Analyst · Perencana Wilayah dan Kota (ITB)": "GIS & BIM Analyst · Urban and Regional Planner (ITB)",
-  "Mencari posisi penuh waktu di bidang GIS, BIM, atau perencanaan infrastruktur, dengan pengalaman 2 tahun 7 bulan di Kementerian PU.": "Looking for a full-time role in GIS, BIM or infrastructure planning, with 2 years 7 months at Indonesia's Ministry of Public Works.",
+  "Mau berkolaborasi di bidang GIS, BIM, atau perencanaan infrastruktur? Saya membawa pengalaman 2 tahun 7 bulan di Kementerian PU.": "Want to collaborate on GIS, BIM or infrastructure planning? I bring 2 years 7 months of experience from Indonesia's Ministry of Public Works.",
   "paket jalan & jembatan dipantau": "road & bridge packages monitored", "gedung dimodelkan dalam BIM": "buildings modelled in BIM",
   "peserta dilatih analisis geospasial": "learners trained in geospatial analysis", "artikel diterbitkan": "articles published",
   "Unduh CV (PDF)": "Download CV (PDF)", "Hubungi saya": "Contact me", "Foto Andreas Calvin Soetjijo": "Photo of Andreas Calvin Soetjijo",
@@ -25,6 +25,14 @@ var LANG_EN = {
   "Dinas Lingkungan Hidup DKI Jakarta": "Jakarta Environment Agency", "Surveyor proyek": "Project surveyor",
   "S1 Perencanaan Wilayah dan Kota": "Bachelor, Urban and Regional Planning",
   "Menu": "Menu", "Menu utama": "Main menu",
+  "Beranda": "Home", "Isi website": "What is on this site",
+  "Lima peran, dari 2022 sampai 2026": "Five roles, from 2022 to 2026",
+  "Proyek GIS, BIM, data, dan perencanaan, lengkap dengan gambarnya": "GIS, BIM, data and planning projects, with pictures",
+  "Artikel, posting LinkedIn, dan dokumentasi kegiatan": "Articles, LinkedIn posts and event photos",
+  "GIS, BIM, perencanaan kota, dan manajemen proyek": "GIS, BIM, urban planning and project management",
+  "Satu halaman untuk HR dengan KPI terukur, bisa dicetak": "One printable page for recruiters, with measured results",
+  "Latar belakang dan minat saya": "My background and interests",
+  "Lihat karya terkait": "See related work", "Buka publikasi": "Open publications",
   "Ringkasan": "Summary", "Tentang": "About", "Pengalaman": "Experience", "Keahlian": "Skills",
   "Karya": "Works", "Publikasi": "Publications", "Kontak": "Contact",
   "Saya menggabungkan data spasial, BIM, dan perencanaan kota untuk membantu infrastruktur dibangun dan dikelola dengan lebih baik.": "I combine spatial data, BIM and urban planning to help infrastructure get built and managed better.",
@@ -78,6 +86,8 @@ var LANG_EN = {
   "Presentasi pengelolaan data spasial dengan ArcGIS Enterprise.": "Presentation on spatial data management with ArcGIS Enterprise.",
   "Moderator Lomba BIM 2026": "Moderator, BIM Competition 2026", "Auditorium Kementerian PU, 26 November 2026.": "Ministry of Public Works Auditorium, 26 November 2026.",
   "Posting LinkedIn": "LinkedIn posts",
+  "Des 2026": "Dec 2026",
+  "Sejarah, data, biaya, dan rencana pengaktifan kembali jalur kereta Jawa Barat yang tidak beroperasi.": "The history, data, costs and reactivation plans of West Java's inactive railway lines.",
   "Realisasi anggaran per Juni 2025, anggaran 2026, dan program prioritas tiga direktorat jenderal.": "Budget absorption as of June 2025, the 2026 budget and the priority programmes of three directorates general.",
   "Kondisi jalan nasional per 31 Desember 2024, kendala utama proyek, dan anggaran jalan 2025.": "National road condition as of 31 December 2024, the main project constraints and the 2025 road budget.",
   "Pendanaan, penegakan aturan, dan perencanaan yang dibutuhkan transportasi publik, dengan studi kasus Jakarta.": "The funding, enforcement and planning public transport needs, with Jakarta as the case study.",
@@ -120,7 +130,7 @@ var LANG_EN = {
   "Mengikuti lebih dari": "Attended more than", "30 rapat": "30 meetings", "pemerintah pusat dan daerah serta menyusun laporannya.": "of central and regional government and wrote their reports.",
   "Memetakan sebaran Proyek Strategis Nasional di": "Mapped National Strategic Projects across", "34 provinsi": "34 provinces",
   "Kembali ke halaman depan": "Back to the home page",
-  "Terbuka untuk peluang kerja dan kolaborasi di bidang GIS, BIM, dan perencanaan infrastruktur.": "Open to job opportunities and collaboration in GIS, BIM and infrastructure planning.",
+  "Punya proyek atau ide di bidang GIS, BIM, atau perencanaan infrastruktur? Hubungi saya, mari berkolaborasi.": "Have a project or an idea in GIS, BIM or infrastructure planning? Get in touch and let's collaborate.",
   "Salin email": "Copy email", "Email tersalin": "Email copied", "Kembali ke atas": "Back to top",
   "Sebelumnya": "Previous", "Berikutnya": "Next", "Tutup": "Close", "Penampil foto": "Photo viewer",
   "Model BIM gedung Kementerian PU 1": "BIM model, Ministry of Public Works building 1", "Model BIM gedung Kementerian PU 2": "BIM model, Ministry of Public Works building 2",
@@ -133,8 +143,7 @@ var LANG_EN = {
   "Peta parkir di badan jalan (on-street)": "On-street parking map", "Peta parkir di luar badan jalan (off-street)": "Off-street parking map",
   "Peta lokasi park and ride dan jalur angkutan rel": "Park and ride sites and rail lines map",
   "Gedung transit beratap hijau": "Green-roofed transit building", "Tampilan seluruh kawasan": "View of the whole district",
-  "Masterplan kawasan": "District masterplan", "Stasiun kereta": "Train station", "Terminal bus": "Bus terminal", "Halte bus": "Bus stop",
-  "Pengalaman – Andreas Calvin Soetjijo": "Experience – Andreas Calvin Soetjijo"
+  "Masterplan kawasan": "District masterplan", "Stasiun kereta": "Train station", "Terminal bus": "Bus terminal", "Halte bus": "Bus stop"
 };
 /* Judul kecil di samping judul bagian: di versi Inggris diganti ke bahasa Indonesia */
 var LANG_EN_SMALL = { "About": "Tentang", "Skills": "Keahlian", "Works": "Karya", "Publications & highlights": "Publikasi & kegiatan", "LinkedIn posts": "Posting LinkedIn", "Photos": "Dokumentasi", "Contact": "Kontak" };

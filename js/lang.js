@@ -25,7 +25,10 @@
       if (b && b.getAttribute('data-lang') !== L) window.setSiteLang(b.getAttribute('data-lang'));
     });
   }
-  if (L !== 'en' || typeof LANG_EN === 'undefined') return;
+  function tampil() { document.documentElement.classList.remove('tunggu'); }
+  // Judul tab: Inggris ditulis di <title>, Indonesia di data-judul-id pada <html>
+  if (L === 'id') document.title = document.documentElement.getAttribute('data-judul-id') || document.title;
+  if (L !== 'en' || typeof LANG_EN === 'undefined') return tampil();
 
   var D = LANG_EN, S = window.LANG_EN_SMALL || {};
   var RULES = [
@@ -68,9 +71,7 @@
     while ((n = w.nextNode())) { if (n.nodeType === 3) text(n); else if (!SKIP[n.nodeName]) attrs(n); }
   }
   walk(document.documentElement);
-  if (document.title === 'Pengalaman – Andreas Calvin Soetjijo') document.title = D[document.title];
-  var meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute('content', 'Portfolio of Andreas Calvin Soetjijo: urban and regional planner (ITB) with experience in GIS, BIM, drone/TLS/LiDAR surveys and infrastructure project management at Indonesia\'s Ministry of Public Works.');
+  tampil();
 
   new MutationObserver(function (list) {
     list.forEach(function (m) {

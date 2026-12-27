@@ -15,6 +15,13 @@
 */
 const POSTS = [
   {
+    title: "Reviving the Dormant Rails of West Java",
+    date: "Des 2026",
+    summary: "Sejarah, data, biaya, dan rencana pengaktifan kembali jalur kereta Jawa Barat yang tidak beroperasi.",
+    code: "003",
+    slides: 13
+  },
+  {
     title: "Ministry of Public Works Budget 2025–2026",
     date: "Jul 2025",
     summary: "Realisasi anggaran per Juni 2025, anggaran 2026, dan program prioritas tiga direktorat jenderal.",

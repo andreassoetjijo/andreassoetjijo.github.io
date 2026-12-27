@@ -372,7 +372,7 @@
     var p = ev.target.closest('.pin'); if (!p) return;
     asal = p; var d = p.dataset; judul.textContent = d.judul; ket.textContent = d.ket; panel.hidden = false;
     geser.value = 0; baris.hidden = !URAI[d.fokus]; fokus(d.fokus);
-    hitung.textContent = GRUP[d.fokus].n.toLocaleString('id-ID') + ' komponen'; taut.hidden = !d.cat; if (d.cat) { taut.dataset.cat = d.cat; taut.textContent = 'Lihat karya ' + d.cat; }
+    hitung.textContent = GRUP[d.fokus].n.toLocaleString('id-ID') + ' komponen'; taut.hidden = !d.cat; if (d.cat) { taut.href = 'works.html?cat=' + d.cat; taut.textContent = 'Lihat karya ' + d.cat; }
     panel.querySelector('.kupas-tutup').focus({ preventScroll: true });
     if (innerWidth <= 860) host.scrollIntoView({ block: 'start' });
   });

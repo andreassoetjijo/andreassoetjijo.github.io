@@ -40,28 +40,36 @@
     }).join('');
   }
 
-  var cats = ['Semua'].concat(WORKS.map(function (w) { return w.category; })
-    .filter(function (c, i, a) { return a.indexOf(c) === i; }));
-  filters.innerHTML = cats.map(function (c) {
-    return '<button class="chip' + (c === active ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
-  }).join('');
-  function pick(cat) {
-    active = cat;
-    filters.querySelectorAll('.chip').forEach(function (x) {
-      var on = x.getAttribute('data-cat') === cat;
-      x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+  if (grid && filters) {
+    var cats = ['Semua'].concat(WORKS.map(function (w) { return w.category; })
+      .filter(function (c, i, a) { return a.indexOf(c) === i; }));
+    filters.innerHTML = cats.map(function (c) {
+      return '<button class="chip" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    var pick = function (cat) {
+      active = cat;
+      filters.querySelectorAll('.chip').forEach(function (x) {
+        var on = x.getAttribute('data-cat') === cat;
+        x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+      });
+      render();
+    };
+    filters.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) pick(b.getAttribute('data-cat'));
     });
-    render();
+    // Tautan dari halaman lain: works.html?cat=BIM membuka satu kategori, works.html?karya=awal+judul menyorot satu karya
+    var tanya = new URLSearchParams(location.search), cat = tanya.get('cat'), karya = tanya.get('karya');
+    pick(cats.indexOf(cat) > 0 ? cat : active);
+    if (karya) WORKS.some(function (w, i) {
+      if (w.title.indexOf(karya) !== 0) return false;
+      var kartu = grid.children[i];
+      kartu.classList.add('sorot');
+      addEventListener('load', function () { kartu.scrollIntoView({ block: 'center', behavior: 'instant' }); });
+      setTimeout(function () { kartu.classList.remove('sorot'); }, 4000);
+      return true;
+    });
   }
-  filters.addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (b) pick(b.getAttribute('data-cat'));
-  });
-  // Tautan di panel model kota membuka karya dengan kategori yang sesuai
-  document.querySelectorAll('#kupas .card-link').forEach(function (p) {
-    p.addEventListener('click', function () { pick(p.getAttribute('data-cat')); });
-  });
-  pick(active);
 
   // Posting LinkedIn: sampul membuka semua slide
   function slide(p, n) { return 'assets/posting/' + esc(p.code) + '-' + n + '.webp'; }
@@ -125,22 +133,12 @@
   });
   links.addEventListener('click', function () { links.classList.remove('open'); toggle.setAttribute('aria-expanded', false); });
 
-  // Dua halaman dalam satu berkas: #experience membuka halaman Pengalaman, tautan lain membuka halaman depan
-  var home = document.getElementById('home'), exp = document.getElementById('experience'), title = document.title;
-  function route(first) {
-    var id = location.hash.slice(1), isExp = id === 'experience' || (id === 'contact' && !exp.hidden);
-    home.hidden = isExp; exp.hidden = !isExp;
-    document.title = isExp ? 'Pengalaman – Andreas Calvin Soetjijo' : title;
-    links.querySelectorAll('a').forEach(function (a) {
-      if (isExp && a.hash === '#experience') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-    var to = id && document.getElementById(id);
-    if (id === 'experience' || id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
-    else if (to) to.scrollIntoView({ behavior: 'instant' });
-    else if (!first) window.scrollTo(0, 0);
-  }
-  addEventListener('hashchange', function () { route(false); });
-  route(true);
+  var salin = document.getElementById('salin-email');
+  if (salin) salin.addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(salin.getAttribute('data-email')).then(function () {
+      salin.textContent = 'Email tersalin'; setTimeout(function () { salin.textContent = 'Salin email'; }, 2000);
+    }, function () {});
+  });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
