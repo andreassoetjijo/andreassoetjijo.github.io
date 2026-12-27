@@ -16,6 +16,8 @@ Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: ht
 - `js/bangunan.js` : komponen tiap bangunan dalam satuan meter, mengacu LOD 4 (ruang dalam) dan LOD 400 (komponen terpisah)
 - `js/works.js` : **daftar karya** (bagian yang paling sering diubah)
 - `js/posts.js` : daftar posting LinkedIn; gambar slide dan PDF-nya ada di `assets/posting/`
+- `js/kabar.js` : **headline di bawah menu** (unggahan, artikel, posting, dan kegiatan terbaru atau mendatang)
+- `assets/sertifikat/` : gambar sertifikat di halaman Pengalaman; `assets/laporan/` : laporan PDF
 - `js/articles.js` : daftar artikel; PDF-nya ada di `assets/artikel/`, sampulnya di `assets/artikel/sampul/`
 - `assets/portofolio/` : PDF untuk tombol "Unduh portofolio" (versi Inggris dan Indonesia). Kalau isi website berubah, PDF ini perlu dibuat ulang.
 - `js/hr.js` : angka KPI di halaman Ringkasan, dikelompokkan jadi efisiensi, ketercapaian, dan skala pekerjaan
