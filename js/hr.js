@@ -63,8 +63,8 @@ var KPI = [
   if (!grid || !tabs) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var active = 'utama';
-  var lang = /[?&]lang=en\b/.test(location.search) ? 'en' : 'id';
-  try { if (lang === 'id' && localStorage.getItem('hr-lang') === 'en') lang = 'en'; } catch (e) {}
+  var lang = window.SITE_LANG === 'id' ? 'id' : 'en';
+  // Bahasa mengikuti tombol EN | ID di bilah atas (js/lang-en.js)
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(n, dec) { return n.toFixed(dec || 0).replace('.', T[lang].dot); }
@@ -155,7 +155,7 @@ var KPI = [
       var b = e.target.closest('button');
       if (!b || b.getAttribute('data-lang') === lang) return;
       lang = b.getAttribute('data-lang');
-      try { localStorage.setItem('hr-lang', lang); } catch (x) {}
+      if (window.setSiteLang) { window.setSiteLang(lang); return; }
       applyLang();
       render(true);
     });
@@ -178,7 +178,7 @@ var KPI = [
     var hit = null;
     document.querySelectorAll('#works-grid article').forEach(function (a) {
       var h = a.querySelector('h3');
-      if (!hit && h && h.textContent.indexOf(want) === 0) hit = a;
+      if (!hit && h && (h.getAttribute('data-orig') || h.textContent).indexOf(want) === 0) hit = a;
     });
     if (!hit) { location.hash = 'works'; return; }
     hit.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
