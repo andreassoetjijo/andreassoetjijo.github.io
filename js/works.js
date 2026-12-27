@@ -163,6 +163,31 @@ const WORKS = [
     ]
   },
   {
+    title: "Kajian Evaluasi Proyek Strategis Nasional dengan Perda RTRW dan RDTR",
+    year: "2022",
+    category: "Planning",
+    summary: "Menyandingkan status dan lokasi Proyek Strategis Nasional (PSN) dengan perda tata ruang provinsi serta kabupaten/kota. Dikerjakan saat kerja praktik di Ditjen Bina Pembangunan Daerah, Kementerian Dalam Negeri.",
+    impact: [
+      "82 halaman data PSN dan status tata ruang untuk 34 provinsi",
+      "220 RDTR kabupaten/kota direkap per Agustus 2022",
+      "Hasilnya dipakai di paparan Asistensi RDTR OSS Provinsi"
+    ],
+    tags: ["PSN", "RTRW", "RDTR", "Policy Analysis"],
+    image: "assets/foto/psn-sebaran.jpg",
+    photos: [
+      ["assets/foto/psn-sebaran.jpg", "Sebaran dan jumlah PSN per provinsi"],
+      ["assets/foto/psn-rdtr.jpg", "Sebaran dan jumlah RDTR per provinsi, Agustus 2022"],
+      ["assets/foto/psn-banten.jpg", "Contoh halaman data: PSN di Provinsi Banten"],
+      ["assets/foto/psn-tahap.jpg", "Tahap pengerjaan proyek"]
+    ],
+    link: "",
+    linkLabel: "",
+    links: [
+      ["assets/laporan/2022-data-psn-56-2019.pdf", "Buka data PSN (PDF)"],
+      ["assets/laporan/2022-rekap-kerja-praktik-kemendagri.pdf", "Buka rekap kerja praktik (PDF)"]
+    ]
+  },
+  {
     title: "Redesain Kawasan Kebon Jeruk, Bandung (Tugas Akhir)",
     year: "2023",
     category: "Planning",
