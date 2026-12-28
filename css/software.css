@@ -1,0 +1,33 @@
+/* Halaman Aplikasi (software.html): kartu aplikasi dengan ikon seperti blok gedung kota */
+.app-kepala { padding-bottom: 30px; background: linear-gradient(180deg, #e3f2fa 0%, #eef8e9 70%, var(--bg) 100%); }
+.app-kepala .lead { max-width: 38em; font-size: 1.15rem; color: var(--mute); }
+.app-ringkas { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.app-ringkas li { background: rgba(255, 255, 255, .8); border: 1px solid #fff; border-radius: 14px; padding: 10px 16px; box-shadow: var(--shadow); line-height: 1.25; }
+.app-ringkas b { font: 700 1.6rem/1 "Barlow Semi Condensed", sans-serif; color: var(--deep); margin-right: 4px; }
+
+.app-grup { padding-block: 40px; --tone: var(--mint); --roof: #2f7d5b; }
+.app-grup.gis { --tone: var(--sky); --roof: #3b7fa8; }
+.app-grup.survei { --tone: var(--peach); --roof: #c2703e; }
+.app-grup.kantor { --tone: var(--lilac); --roof: #7a62b0; }
+.app-grup + .app-grup { border-top: 1px solid var(--line); }
+.app-grup h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.app-grup h2::before { content: ""; width: 14px; height: 26px; border-radius: 3px 3px 0 0; background: var(--roof); box-shadow: 18px 8px 0 -2px var(--tone), 9px 4px 0 0 var(--roof); margin-right: 22px; }
+
+.apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.app { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); transition: transform .15s; }
+.app:hover { transform: translateY(-2px); }
+.app h3 { margin: 2px 0 4px; font-size: 1.15rem; line-height: 1.25; }
+.app p { margin: 0; color: var(--mute); line-height: 1.4; font-size: 1rem; }
+.app p.app-pakai { margin-top: 8px; color: var(--ink); font-size: .95rem; padding-left: 10px; border-left: 3px solid var(--tone); }
+.app .card-link { margin-top: 6px; padding: 6px 0; font-size: .98rem; }
+
+/* Ikon: blok gedung dengan atap berwarna dan inisial aplikasi */
+.app-ikon { flex: none; position: relative; display: grid; place-items: center; width: 54px; height: 54px; margin-top: 4px; border-radius: 8px 8px 4px 4px; background: var(--tone); color: var(--roof); border-top: 6px solid var(--roof); font: 700 1.15rem/1 "Barlow Semi Condensed", sans-serif; letter-spacing: .02em; }
+.app-ikon::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--roof) 0 6px, transparent 6px 10px); opacity: .35; }
+.app-sert { display: inline-block; background: var(--sun); color: #2b2a14; font-weight: 600; font-size: .82rem; padding: 1px 8px; border-radius: 999px; margin-right: 4px; }
+
+@media (max-width: 600px) {
+  .apps { grid-template-columns: minmax(0, 1fr); }
+  .app-grup { padding-block: 30px; }
+}
+@media print { .app { box-shadow: none; break-inside: avoid; } .app-kepala { background: none; } }
