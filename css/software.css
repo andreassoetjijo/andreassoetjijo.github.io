@@ -24,6 +24,10 @@
 /* Ikon: blok gedung dengan atap berwarna dan inisial aplikasi */
 .app-ikon { flex: none; position: relative; display: grid; place-items: center; width: 54px; height: 54px; margin-top: 4px; border-radius: 8px 8px 4px 4px; background: var(--tone); color: var(--roof); border-top: 6px solid var(--roof); font: 700 1.15rem/1 "Barlow Semi Condensed", sans-serif; letter-spacing: .02em; }
 .app-ikon::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--roof) 0 6px, transparent 6px 10px); opacity: .35; }
+/* Logo resmi aplikasi: tetap blok gedung dengan atap berwarna, isi logo di atas dinding putih */
+.app-ikon.logo { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.app-ikon.logo img { width: 30px; height: 30px; object-fit: contain; margin-bottom: 6px; }
+.app-ikon.logo::after { opacity: .2; }
 .app-sert { display: inline-block; background: var(--sun); color: #2b2a14; font-weight: 600; font-size: .82rem; padding: 1px 8px; border-radius: 999px; margin-right: 4px; }
 
 @media (max-width: 600px) {
