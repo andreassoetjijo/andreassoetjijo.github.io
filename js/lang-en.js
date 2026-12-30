@@ -635,7 +635,13 @@ var LANG_EN = {
   "Risiko Tsunami Sukabumi": "Sukabumi Tsunami Risk",
   "Drone & LiDAR: UNIPI dan Bendungan Ciawi": "Drone & LiDAR: UNIPI and Ciawi Dam",
   "Scan to BIM Gedung PU": "Scan to BIM, PU Buildings",
-  "Monitoring Jalan & Jembatan SBSN": "SBSN Road & Bridge Monitoring"
+  "Monitoring Jalan & Jembatan SBSN": "SBSN Road & Bridge Monitoring",
+  "Membangun model BIM 3D LOD 300 untuk": "Built 3D BIM models (LOD 300) of",
+  "Kementerian PU seluas total 120.000 m² dengan Autodesk Revit untuk manajemen aset digital.": "of the Ministry of Public Works, 120,000 m² in total, in Autodesk Revit for digital asset management.",
+  "Mendukung pemantauan": "Supported monitoring of",
+  "12 paket Sekolah Rakyat": "12 Sekolah Rakyat packages",
+  "di 4 provinsi dan Multi-Utility Tunnel (MUT) di IKN.": "in 4 provinces and the Multi-Utility Tunnel (MUT) in IKN.",
+  "Ikut mengembangkan Common Data Environment (CDE) untuk koordinasi data proyek.": "Helped develop the Common Data Environment (CDE) for project data coordination."
 };
 /* Judul kecil di samping judul bagian: di versi Inggris diganti ke bahasa Indonesia */
 var LANG_EN_SMALL = { "About": "Tentang", "Skills": "Keahlian", "Software": "Aplikasi", "Works": "Karya", "Publications & highlights": "Publikasi & kegiatan", "LinkedIn posts": "Posting LinkedIn", "Photos": "Dokumentasi", "Articles": "Artikel", "Project summary": "Ringkasan proyek", "Contact": "Kontak" };
