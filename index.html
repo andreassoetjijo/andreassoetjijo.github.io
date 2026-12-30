@@ -21,7 +21,7 @@
     document.documentElement.classList.add('tunggu'); setTimeout(function () { document.documentElement.classList.remove('tunggu'); }, 2500);</script>
   <link rel="stylesheet" href="css/style.css?v=workshop-2">
   <link rel="stylesheet" href="css/hr.css?v=proyek-1">
-  <link rel="stylesheet" href="css/theme.css?v=org-1">
+  <link rel="stylesheet" href="css/theme.css?v=kaki-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +65,16 @@
         </ul>
         <div class="row">
           <a class="btn sun" href="assets/upload-9f8d26a5a9f86c8a.pdf" download="CV_Andreas_Calvin_Soetjijo.pdf">Unduh CV (PDF)</a>
-          <a class="btn sun" href="assets/portofolio/Portfolio_Andreas_Calvin_Soetjijo_EN.pdf" data-href-id="assets/portofolio/Portofolio_Andreas_Calvin_Soetjijo_ID.pdf" download>Unduh portofolio (PDF)</a>
+          <details class="unduh">
+            <summary class="btn sun">Unduh portofolio (PDF)</summary>
+            <div class="unduh-menu">
+              <a href="assets/portofolio/Portfolio_Andreas_Calvin_Soetjijo_EN.pdf?v=foto-1" data-href-id="assets/portofolio/Portofolio_Andreas_Calvin_Soetjijo_ID.pdf?v=foto-1" download>Semua bidang</a>
+              <a href="assets/portofolio/Portfolio_Andreas_Calvin_Soetjijo_BIM_EN.pdf?v=foto-1" data-href-id="assets/portofolio/Portofolio_Andreas_Calvin_Soetjijo_BIM_ID.pdf?v=foto-1" download>BIM</a>
+              <a href="assets/portofolio/Portfolio_Andreas_Calvin_Soetjijo_GIS_Data_EN.pdf?v=foto-1" data-href-id="assets/portofolio/Portofolio_Andreas_Calvin_Soetjijo_GIS_Data_ID.pdf?v=foto-1" download>GIS &amp; Data</a>
+              <a href="assets/portofolio/Portfolio_Andreas_Calvin_Soetjijo_Planning_EN.pdf?v=foto-1" data-href-id="assets/portofolio/Portofolio_Andreas_Calvin_Soetjijo_Planning_ID.pdf?v=foto-1" download>Perencanaan Wilayah &amp; Kota</a>
+              <a href="assets/portofolio/Portfolio_Andreas_Calvin_Soetjijo_Speaking_EN.pdf?v=foto-1" data-href-id="assets/portofolio/Portofolio_Andreas_Calvin_Soetjijo_Speaking_ID.pdf?v=foto-1" download>Pembicara &amp; Acara</a>
+            </div>
+          </details>
           <a class="btn" href="contact.html">Hubungi saya</a>
           <a class="btn line" href="#ringkas">Ringkasan proyek</a>
         </div>
@@ -115,10 +124,11 @@
         <h2 id="ringkas-judul">GIS &amp; BIM Analyst dengan latar perencanaan kota dan manajemen proyek infrastruktur</h2>
         <dl class="hr-facts">
           <div><dt>Pengalaman kerja penuh waktu</dt><dd>2 tahun 7 bulan di Kementerian PU (Mei 2024 – Des 2026)</dd></div>
+          <div><dt>Pengalaman magang</dt><dd>9 bulan: ITDP Indonesia (Nov 2023 – Mei 2024) dan Kementerian Dalam Negeri (Jun – Agu 2022)</dd></div>
           <div><dt>Peran terakhir</dt><dd>Spatial Data Analysis Assistant (GIS &amp; BIM), Pusdatin Kementerian PU</dd></div>
           <div><dt>Pendidikan</dt><dd>S1 Perencanaan Wilayah dan Kota, Institut Teknologi Bandung</dd></div>
-          <div><dt>Keahlian utama</dt><dd>ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, survei drone, TLS, LiDAR, dan pemetaan kebencanaan</dd></div>
-          <div><dt>Bahasa</dt><dd>Indonesia, Inggris (fasih)</dd></div>
+          <div><dt>Keahlian utama</dt><dd>ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, survei drone, TLS, LiDAR, pemetaan kebencanaan, site selection, dan data cleansing</dd></div>
+          <div><dt>Bahasa</dt><dd>Indonesia, Inggris (fasih), Mandarin, Jerman (sedang belajar)</dd></div>
           <div><dt>Domisili</dt><dd>Jakarta</dd></div>
           <div><dt>Status</dt><dd>Terbuka untuk kolaborasi di bidang GIS, BIM, dan perencanaan infrastruktur</dd></div>
         </dl>
@@ -167,16 +177,21 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Andreas Calvin Soetjijo</span>
-    <span class="footer-kontak"><a href="mailto:andreas.soetjijo@gmail.com">andreas.soetjijo@gmail.com</a> <a href="https://www.linkedin.com/in/andreas-soetjijo" target="_blank" rel="noopener">LinkedIn</a></span>
-    <a href="#top">Kembali ke atas</a>
+    <div class="kaki-kontak">
+      <a href="tel:+6287786562030"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>(+62) 877-8656-2030</span></a>
+      <a href="mailto:andreas.soetjijo@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg><span>andreas.soetjijo@gmail.com</span></a>
+    </div>
+    <div class="kaki-kanan">
+      <div class="kaki-sosmed"><a href="https://www.linkedin.com/in/andreas-soetjijo" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v7M7 7v.1M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg></a><a href="https://www.instagram.com/andreas_soetjijo" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.2"/><path d="M16 8v.1"/></svg></a><a href="https://medium.com/@andreas.calvin" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V7l6 8 6-8v10"/></svg></a></div>
+      <p>© 2027 - Andreas Calvin Soetjijo, S.T.</p>
+    </div>
   </footer>
 
   <script src="js/works.js?v=mapid-1"></script>
-  <script src="js/lang-en.js?v=mapid-1"></script>
+  <script src="js/lang-en.js?v=kaki-1"></script>
   <script src="js/kabar.js?v=kabar-2"></script>
-  <script src="js/main.js?v=saring-1"></script>
-  <script src="js/hr.js?v=menu-2"></script>
+  <script src="js/main.js?v=kaki-1"></script>
+  <script src="js/hr.js?v=kaki-1"></script>
   <script src="js/lang.js?v=kuliah-1"></script>
   <script src="js/vendor/three.min.js"></script>
   <script src="js/bangunan.js?v=lod400-2"></script>
