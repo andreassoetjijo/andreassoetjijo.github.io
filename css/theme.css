@@ -135,3 +135,25 @@ body { background: var(--bg); }
 .lagi[open] summary .tutup { display: inline; }
 .lagi[open] > ul { margin-top: 14px; }
 @media (max-width: 600px) { .stop ul.angka { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Menu: ikon beranda di depan nama */
+.brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand-home { width: 22px; height: 22px; flex: none; color: var(--deep); }
+/* Judul bagian yang dulu jadi judul halaman */
+h2.judul-bagian { font-size: clamp(2rem, 4vw, 2.8rem); }
+/* Karya & Publikasi */
+.tab-halaman { display: flex; justify-content: center; gap: 8px; padding: 26px var(--gut) 0; }
+.tab-halaman button { min-height: 48px; padding: 0 28px; border-radius: 999px; border: 2px solid var(--deep); background: #fff; color: var(--deep); font: 600 1.1rem "Barlow", sans-serif; cursor: pointer; }
+.tab-halaman button[aria-pressed=true] { background: var(--deep); color: #fff; }
+.urut { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-weight: 600; color: var(--mute); }
+.works-grid .grup { grid-column: 1 / -1; margin: 0 0 -20px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+/* Kotak pesan */
+.pesan { margin: 0 0 16px; }
+.pesan label { display: block; font-weight: 600; margin-bottom: 8px; }
+.pesan textarea { width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font: 400 1.05rem/1.5 "Barlow", sans-serif; resize: vertical; margin-bottom: 12px; }
+.pesan .btn { display: inline-flex; align-items: center; gap: 8px; }
+.pesan .btn svg { width: 22px; height: 22px; }
+.pesan-info { color: #a33a1f; font-weight: 600; margin: -4px 0 12px; }
+@media (max-width: 600px) { .tab-halaman button { flex: 1; padding: 0 10px; } }
+@media print { #home .hero, #home .orgs, #home .pintu, #home #about { display: none !important; } }
+@media (max-width: 440px) { .nav { gap: 8px; padding-inline: 12px; } .brand { font-size: 1rem; gap: 6px; } .brand-home { width: 19px; height: 19px; } .nav-lang button { min-width: 34px; } .nav-toggle { padding: 0 10px; } }
