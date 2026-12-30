@@ -119,3 +119,19 @@ body { background: var(--bg); }
   .proof b { font-size: 1.6rem; }
 }
 @media print { .orgs, .nav-lang { display: none !important; } }
+
+/* Pengalaman: ringkasan berbentuk kotak angka + label pekerjaan, rincian dibuka lewat "Lihat selengkapnya" */
+.stop ul.angka { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stop ul.angka li { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); line-height: 1.25; font-size: .95rem; }
+.stop ul.angka b { display: block; font: 700 2rem/1 "Barlow Semi Condensed", sans-serif; color: var(--deep); margin-bottom: 6px; }
+.stop ul.kerja { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.stop ul.kerja li { margin: 0; background: var(--mint); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .93rem; }
+.lagi { margin-top: 14px; }
+.lagi summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 999px; color: var(--link); font-weight: 600; cursor: pointer; list-style: none; }
+.lagi summary::-webkit-details-marker { display: none; }
+.lagi summary::after { content: "\25BE"; }
+.lagi[open] summary::after { content: "\25B4"; }
+.lagi summary .tutup, .lagi[open] summary .buka { display: none; }
+.lagi[open] summary .tutup { display: inline; }
+.lagi[open] > ul { margin-top: 14px; }
+@media (max-width: 600px) { .stop ul.angka { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
