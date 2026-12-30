@@ -205,9 +205,16 @@ const WORKS = [
       "135 dari 148 paket (91%) dokumen lengkap per Maret 2025"
     ],
     tags: ["Project Monitoring", "PMO", "Reporting"],
-    image: "assets/works/bridge.jpg",
-    link: "",
-    linkLabel: ""
+    image: "assets/foto/binamarga-1.jpg",
+    photos: [
+      ["assets/foto/binamarga-1.jpg", "Pemantauan lapangan proyek jalan"],
+      ["assets/foto/binamarga-2.jpg", "Kunjungan lapangan bersama tim"],
+      ["assets/foto/binamarga-3.jpg", "Rapat koordinasi di Kementerian PU, April 2025"],
+      ["assets/foto/binamarga-4.jpg", "Bersama tim di Direktorat Jenderal Bina Marga"],
+      ["assets/foto/binamarga-5.jpg", "Di kantor Direktorat Jenderal Bina Marga"]
+    ],
+    link: "https://lnkd.in/p/gvTPUhQh",
+    linkLabel: "Baca post LinkedIn"
   },
   {
     title: "Jakarta Parking Reform Guideline",
@@ -287,24 +294,6 @@ const WORKS = [
     linkLabel: "Baca post LinkedIn"
   },
   {
-    title: "Monitoring Proyek Jalan dan Jembatan, Ditjen Bina Marga",
-    year: "2025",
-    category: "Planning",
-    summary: "Satu tahun sebagai Project Management Assistant di Subdirektorat Anggaran: memantau dan mengevaluasi proyek jalan dan jembatan, terutama yang dibiayai SBSN.",
-    impact: [],
-    tags: ["Project Management", "Budgeting", "SBSN"],
-    image: "assets/foto/binamarga-1.jpg",
-    photos: [
-      ["assets/foto/binamarga-1.jpg", "Pemantauan lapangan proyek jalan"],
-      ["assets/foto/binamarga-2.jpg", "Kunjungan lapangan bersama tim"],
-      ["assets/foto/binamarga-3.jpg", "Rapat koordinasi di Kementerian PU, April 2025"],
-      ["assets/foto/binamarga-4.jpg", "Bersama tim di Direktorat Jenderal Bina Marga"],
-      ["assets/foto/binamarga-5.jpg", "Di kantor Direktorat Jenderal Bina Marga"]
-    ],
-    link: "https://lnkd.in/p/gvTPUhQh",
-    linkLabel: "Baca post LinkedIn"
-  },
-  {
     title: "Redesain Kawasan Kebon Jeruk, Bandung (Tugas Akhir)",
     year: "2023",
     category: "Planning",
@@ -323,5 +312,65 @@ const WORKS = [
     link: "",
     linkLabel: "",
     links: [["kebon-jeruk-video.html", "Tonton video tapak"], ["assets/laporan/kebonjeruk-paparan-ta.pdf", "Buka paparan tugas akhir (PDF)"]]
+  },
+  {
+    title: "Setupatok Hills: Perancangan Taman Wisata",
+    year: "2022",
+    category: "Planning",
+    summary: "Perancangan kawasan rekreasi dan olahraga berbasis edukasi di utara Waduk Setupatok. Tugas kelompok 6 orang, mata kuliah Perancangan Kota ITB.",
+    impact: ["Tapak seluas 3,05 hektare", "10 zona dan fasilitas dirancang"],
+    tags: ["Urban Design", "Site Plan", "3D"],
+    image: "assets/foto/setupatok-kawasan.jpg",
+    photos: [["assets/foto/setupatok-kawasan.jpg", "Visualisasi 3D kawasan Setupatok Hills"]],
+    link: "",
+    linkLabel: ""
+  },
+  {
+    title: "Exquisite Residence: Rencana Tapak Perumahan",
+    year: "2021",
+    category: "Planning",
+    summary: "Rencana tapak perumahan menengah di Serang, lengkap dengan hierarki jalan dan sarana lingkungan. Studio Perencanaan Tapak Perumahan ITB.",
+    impact: ["Struktur 1 pusat, 3 subpusat, 9 pusat lingkungan", "3 tipe rumah, skala peta 1:1.000"],
+    tags: ["Site Plan", "Housing", "AutoCAD"],
+    image: "assets/foto/exquisite-tapak.jpg",
+    photos: [["assets/foto/exquisite-tapak.jpg", "Peta rencana tapak Exquisite Residence, Serang"]],
+    link: "",
+    linkLabel: ""
+  },
+  {
+    title: "Kajian Risiko Tsunami Kabupaten Sukabumi",
+    year: "2021",
+    category: "Planning",
+    summary: "Analisis bahaya, kerentanan, kapasitas, dan jalur evakuasi tsunami di Palabuhanratu dan Simpenan. Tugas kelompok ITB.",
+    impact: ["2 kecamatan dianalisis", "Waktu tiba 24 menit, genangan 3,7 meter", "Usulan 74 rambu evakuasi dan 39 rambu TEA"],
+    tags: ["Disaster Risk", "GIS", "Evacuation"],
+    image: "assets/foto/tsunami-evakuasi.jpg",
+    photos: [["assets/foto/tsunami-evakuasi.jpg", "Peta jalur evakuasi tsunami"], ["assets/foto/tsunami-risiko.jpg", "Peta risiko bencana tsunami"], ["assets/foto/tsunami-genangan.jpg", "Peta zona kerendaman tsunami"]],
+    link: "",
+    linkLabel: ""
+  },
+  {
+    title: "Konsolidasi Lahan Kelurahan Ciroyom, Bandung",
+    year: "2021",
+    category: "Planning",
+    summary: "Penataan permukiman padat lewat konsolidasi lahan dan rumah susun, termasuk perhitungan pembiayaan. Tugas kelompok 6 orang, Pengembangan Lahan ITB.",
+    impact: ["Lahan 5,22 hektare ditata", "600 unit rumah susun direncanakan", "STUP 62%"],
+    tags: ["Land Consolidation", "Housing", "Feasibility"],
+    image: "assets/foto/ciroyom-rancangan.jpg",
+    photos: [["assets/foto/ciroyom-rancangan.jpg", "Rancangan konsolidasi lahan Ciroyom"], ["assets/foto/ciroyom-delineasi.jpg", "Delineasi wilayah konsolidasi"]],
+    link: "",
+    linkLabel: ""
+  },
+  {
+    title: "Pariwisata Pesisir Berkelanjutan di Pantai Ancol",
+    year: "2021",
+    category: "Planning",
+    summary: "Kajian pengembangan wisata pantai Ancol dalam menghadapi kenaikan muka air laut, dengan analisis SWOT dan rekomendasi. Tugas kelompok 5 orang, ITB.",
+    impact: ["Kajian atas ±6,5 km garis pantai", "4 rekomendasi pengembangan"],
+    tags: ["Tourism", "Coastal", "SWOT"],
+    image: "assets/foto/ancol-sampul.jpg",
+    photos: [["assets/foto/ancol-sampul.jpg", "Sampul paparan pariwisata pesisir Pantai Ancol"]],
+    link: "",
+    linkLabel: ""
   }
 ];
