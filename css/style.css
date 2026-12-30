@@ -195,6 +195,10 @@ button.card-media:hover .tag-foto { background: var(--sun); }
 .uji h2 { margin: 0 0 10px; }
 .uji .note { margin: 8px 0 0; }
 .uji-layar { display: block; width: 100%; height: min(820px, 86vh); border: 1px solid var(--line, #ccc); border-radius: 12px; background: #fff; }
+.uji-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+.uji-kartu { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; justify-items: start; min-width: 0; }
+.uji-kartu h2, .uji-kartu p { margin: 0; }
+@media (max-width: 999px) { .uji-grid { grid-template-columns: minmax(0, 1fr); } }
 .kabar { display: flex; gap: 0 20px; padding: 0 var(--gut); background: var(--deep); color: #fff; }
 .kabar a { flex: 1 1 0; min-width: 0; max-width: 26em; display: flex; align-items: center; min-height: 64px; text-decoration: none; line-height: 1.25; }
 .kabar img { flex: none; width: 120px; height: 64px; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 52%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 52%, transparent); }
