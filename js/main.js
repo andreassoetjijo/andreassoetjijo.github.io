@@ -1,7 +1,7 @@
 (function () {
   var grid = document.getElementById('works-grid');
   var filters = document.getElementById('filters');
-  var active = 'Semua';
+  var active = 'Semua', urut = 'tahun';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -16,10 +16,17 @@
     return '<div class="card-media">' + img + (ilustrasi ? '<span class="tag-foto">Ilustrasi</span>' : '') + '</div>';
   }
 
+  function akhir(w) { return +String(w.year).match(/\d{4}(?!.*\d{4})/)[0]; }
+
   function render() {
     grid.classList.toggle('all', active === 'Semua');
     var list = WORKS.filter(function (w) { return active === 'Semua' || w.category === active; });
+    var kunci = urut === 'tahun' ? akhir : function (w) { return w.category; };
+    list.sort(function (a, b) { return urut === 'tahun' ? akhir(b) - akhir(a) : a.category.localeCompare(b.category) || akhir(b) - akhir(a); });
+    var lalu;
     grid.innerHTML = list.map(function (w) {
+      var k = kunci(w), judul = k === lalu ? '' : '<h2 class="grup">' + esc(k) + '</h2>';
+      lalu = k;
       var img = w.image
         ? '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy">'
         : '<div class="placeholder">' + esc(w.category) + '</div>';
@@ -29,7 +36,7 @@
         ? '<a class="card-link" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.linkLabel || 'Lihat karya') + '</a>'
         : '';
       (w.links || []).forEach(function (l) { link += '<br><a class="card-link" href="' + esc(l[0]) + '" target="_blank" rel="noopener">' + esc(l[1]) + '</a>'; });
-      return '<article class="card">' +
+      return judul + '<article class="card" data-judul="' + esc(w.title) + '">' +
         media(w, img) +
         '<div class="card-body">' +
           '<div class="card-meta"><span>' + esc(w.category) + '</span><span>' + esc(w.year) + '</span></div>' +
@@ -61,10 +68,19 @@
     });
     // Tautan dari halaman lain: works.html?cat=BIM membuka satu kategori, works.html?karya=awal+judul menyorot satu karya
     var tanya = new URLSearchParams(location.search), cat = tanya.get('cat'), karya = tanya.get('karya');
+    var tombolUrut = document.querySelectorAll('[data-urut]');
+    var urutkan = function (u) {
+      urut = u;
+      tombolUrut.forEach(function (x) { var on = x.getAttribute('data-urut') === u; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      render();
+    };
+    tombolUrut.forEach(function (x) { x.addEventListener('click', function () { urutkan(x.getAttribute('data-urut')); }); });
     pick(cats.indexOf(cat) > 0 ? cat : active);
-    if (karya) WORKS.some(function (w, i) {
+    urutkan(tanya.get('urut') === 'bidang' ? 'bidang' : 'tahun');
+    if (karya) WORKS.some(function (w) {
       if (w.title.indexOf(karya) !== 0) return false;
-      var kartu = grid.children[i];
+      var kartu = Array.prototype.filter.call(grid.querySelectorAll('.card'), function (c) { return c.getAttribute('data-judul').indexOf(karya) === 0 || c.getAttribute('data-judul') === (window.LANG_EN || {})[w.title]; })[0];
+      if (!kartu) return false;
       kartu.classList.add('sorot');
       addEventListener('load', function () { kartu.scrollIntoView({ block: 'center', behavior: 'instant' }); });
       setTimeout(function () { kartu.classList.remove('sorot'); }, 4000);
@@ -105,7 +121,6 @@
         '<h4><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(a.judul) + '</a></h4>' +
         '<p>' + esc(a.ringkas) + '</p>' +
         '<p class="artikel-meta">' + esc(a.penulis || 'Andreas Calvin Soetjijo') + ' <span>(' + a.tahun + ')</span></p>' +
-        '<p class="artikel-meta"><a href="https://klop.pu.go.id/knowledge/' + {"2026-scan-to-bim":"Scan-to-BIM-Kementerian-PU","2026-pu-connect":"PU-Connect-Kementerian-Pekerjaan-Umum","2026-bim-library":"Pustaka-BIM-d377b9","2026-cde-pu":"Common-Data-Environment-Kementerian-Pekerjaan-Umum","2026-facility-management":"Facility-Management-Gedung-Pusdatin","2025-regulasi-bim":"Regulasi-BIM","2025-dashboard-bim":"Dashboard-BIM","2025-bim-fase-pengelolaan":"BIM-Fase-Pengelolaan","2025-bim-fase-pelaksanaan":"Fase-Pelaksanaan-BIM","2025-bim-fase-perencanaan":"BIM-Fase-Perencanaan"}[a.file] + '" target="_blank" rel="noopener">' + (window.SITE_LANG === 'id' ? 'Versi resmi di KLOP PU' : 'Official version on KLOP PU') + '</a></p>' +
         '<p class="artikel-meta"><span>PDF, ' + a.hal + ' halaman</span></p></article>';
     }).join('') + '</div>';
   }).join('');
@@ -168,6 +183,42 @@
     if (e.key === 'ArrowRight') tampil(ke + 1);
   });
   })();
+
+  // Halaman Karya & Publikasi: dua tombol untuk berganti isi
+  var tab = document.querySelectorAll('[data-tab]');
+  if (tab.length) {
+    var buka = function (nama) {
+      tab.forEach(function (b) {
+        var on = b.getAttribute('data-tab') === nama;
+        b.setAttribute('aria-pressed', on);
+        document.getElementById('tab-' + b.getAttribute('data-tab')).hidden = !on;
+      });
+    };
+    tab.forEach(function (b) { b.addEventListener('click', function () { buka(b.getAttribute('data-tab')); history.replaceState(null, '', b.getAttribute('data-tab') === 'publikasi' ? '?tab=publikasi' : location.pathname); }); });
+    var diHash = /^#(highlights|articles|posts|photos)$/.test(location.hash);
+    if (diHash || new URLSearchParams(location.search).get('tab') === 'publikasi') {
+      buka('publikasi');
+      if (diHash) addEventListener('load', function () { document.querySelector(location.hash).scrollIntoView(); });
+    }
+  }
+
+  // Beranda: daftar proyek ikut dibuka saat dicetak
+  var semua = document.getElementById('semua-proyek');
+  if (semua) addEventListener('beforeprint', function () { semua.open = true; });
+
+  // Kontak: isi kotak pesan ikut terbawa ke WhatsApp atau email
+  var isi = document.getElementById('isi-pesan');
+  if (isi) ['wa', 'email'].forEach(function (cara) {
+    document.getElementById('kirim-' + cara).addEventListener('click', function (e) {
+      var teks = isi.value.trim(), info = document.getElementById('pesan-info');
+      info.hidden = !!teks;
+      if (!teks) { e.preventDefault(); isi.focus(); return; }
+      var en = window.SITE_LANG !== 'id';
+      this.href = cara === 'wa'
+        ? 'https://wa.me/6287786562030?text=' + encodeURIComponent(teks)
+        : 'mailto:andreas.soetjijo@gmail.com?subject=' + encodeURIComponent(en ? 'Message from your website' : 'Pesan dari website') + '&body=' + encodeURIComponent(teks);
+    });
+  });
 
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');

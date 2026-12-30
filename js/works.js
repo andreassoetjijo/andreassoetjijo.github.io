@@ -42,15 +42,27 @@ const WORKS = [
     linkLabel: ""
   },
   {
-    title: "Survei Drone, TLS & LiDAR – UNIPI dan Bendungan Ciawi",
+    title: "Survei & Monitoring Drone, TLS & LiDAR – UNIPI dan Bendungan Ciawi",
     year: "2025–2026",
     category: "GIS",
-    summary: "Pengambilan data drone, Terrestrial Laser Scanning, dan LiDAR untuk mendukung pembangunan UNIPI dan manajemen aset Bendungan Ciawi.",
-    impact: ["2 lokasi survei: kampus UNIPI dan Bendungan Ciawi"],
-    tags: ["UAV", "TLS", "LiDAR", "Survey"],
-    image: "assets/works/drone.jpg",
-    link: "",
-    linkLabel: ""
+    summary: "Pengambilan data drone, Terrestrial Laser Scanning, dan LiDAR untuk pembangunan UNIPI dan manajemen aset Bendungan Ciawi, termasuk monitoring dan evaluasi proyek gedung UNIPI oleh Direktorat Jenderal Prasarana Strategis dengan drone DJI Mavic 3 Pro.",
+    impact: ["2 lokasi survei: kampus UNIPI dan Bendungan Ciawi", "Menghasilkan SOP pemantauan real-time dengan drone"],
+    tags: ["UAV", "TLS", "LiDAR", "Survey", "Monitoring", "SOP"],
+    image: "assets/foto/drone-1.jpg",
+    photos: [
+      ["assets/foto/drone-1.jpg", "Tim monitoring dan drone di proyek gedung UNIPI"],
+      ["assets/foto/drone-2.jpg", "Pengoperasian drone di lapangan"],
+      ["assets/foto/drone-3.jpg", "Peninjauan progres gedung"],
+      ["assets/foto/drone-4.jpg", "Tim monitoring di lokasi proyek"],
+      ["assets/foto/drone-5.jpg", "Menyimak hasil rekaman drone"],
+      ["assets/foto/drone-6.jpg", "Rekaman drone ditayangkan di ruang rapat"],
+      ["assets/foto/drone-7.jpg", "Rapat monitoring dan evaluasi"],
+      ["assets/foto/drone-8.jpg", "Diskusi hasil monitoring"],
+      ["assets/foto/drone-9.jpg", "Paparan proyek di ruang rapat"],
+      ["assets/foto/drone-10.jpg", "Rapat di kantor proyek"]
+    ],
+    link: "https://lnkd.in/p/gVRzvwcV",
+    linkLabel: "Baca post LinkedIn"
   },
   {
     title: "Dashboard Routing & Facility Management Kawasan Kementerian PU",
@@ -111,6 +123,21 @@ const WORKS = [
       ["assets/foto/isf-12.jpg", "Area pameran ISF 2026"]
     ],
     link: "https://lnkd.in/p/g2AiUfJY",
+    linkLabel: "Baca post LinkedIn"
+  },
+  {
+    title: "Malam Apresiasi APLUS 2024",
+    year: "2024",
+    category: "Acara",
+    summary: "Menghadiri Appreciation Night APLUS di Hotel Mulia, Jakarta, bersama para arsitek mitra, membahas material bangunan berkelanjutan untuk pembangunan kota.",
+    impact: [],
+    tags: ["Material Bangunan", "Arsitektur", "Keberlanjutan"],
+    image: "assets/foto/aplus-1.jpg",
+    photos: [
+      ["assets/foto/aplus-1.jpg", "Berfoto di depan dinding APLUS, Hotel Mulia Jakarta"],
+      ["assets/foto/aplus-2.jpg", "Bersama peserta di Gala Dinner APLUS"]
+    ],
+    link: "https://lnkd.in/p/gYweUc3t",
     linkLabel: "Baca post LinkedIn"
   },
   {
@@ -269,29 +296,6 @@ const WORKS = [
       ["assets/laporan/2022-data-psn-56-2019.pdf", "Buka data PSN (PDF)"],
       ["assets/laporan/2022-rekap-kerja-praktik-kemendagri.pdf", "Buka rekap kerja praktik (PDF)"]
     ]
-  },
-  {
-    title: "Monitoring Proyek dengan Drone, UNIPI",
-    year: "2025",
-    category: "Acara",
-    summary: "Monitoring dan evaluasi Direktorat Jenderal Prasarana Strategis memakai drone DJI Mavic 3 Pro pada proyek gedung UNIPI.",
-    impact: ["Menghasilkan SOP pemantauan real-time dengan drone"],
-    tags: ["Drone", "Monitoring", "SOP"],
-    image: "assets/foto/drone-1.jpg",
-    photos: [
-      ["assets/foto/drone-1.jpg", "Tim monitoring dan drone di proyek gedung UNIPI"],
-      ["assets/foto/drone-2.jpg", "Pengoperasian drone di lapangan"],
-      ["assets/foto/drone-3.jpg", "Peninjauan progres gedung"],
-      ["assets/foto/drone-4.jpg", "Tim monitoring di lokasi proyek"],
-      ["assets/foto/drone-5.jpg", "Menyimak hasil rekaman drone"],
-      ["assets/foto/drone-6.jpg", "Rekaman drone ditayangkan di ruang rapat"],
-      ["assets/foto/drone-7.jpg", "Rapat monitoring dan evaluasi"],
-      ["assets/foto/drone-8.jpg", "Diskusi hasil monitoring"],
-      ["assets/foto/drone-9.jpg", "Paparan proyek di ruang rapat"],
-      ["assets/foto/drone-10.jpg", "Rapat di kantor proyek"]
-    ],
-    link: "https://lnkd.in/p/gVRzvwcV",
-    linkLabel: "Baca post LinkedIn"
   },
   {
     title: "Redesain Kawasan Kebon Jeruk, Bandung (Tugas Akhir)",

@@ -13,6 +13,16 @@ document.documentElement.lang = SITE_LANG;
   Kalau menambah karya baru di js/works.js, tambahkan juga terjemahan judul, ringkasan, dan capaiannya di sini.
 */
 var LANG_EN = {
+  "Pengolahan point cloud hasil pemindaian laser dan foto untuk pemodelan BIM.": "Processing laser-scan and photo point clouds for BIM modelling.",
+  "Survei & Monitoring Drone, TLS & LiDAR – UNIPI dan Bendungan Ciawi": "Drone, TLS & LiDAR Survey and Monitoring – UNIPI and Ciawi Dam",
+  "Pengambilan data drone, Terrestrial Laser Scanning, dan LiDAR untuk pembangunan UNIPI dan manajemen aset Bendungan Ciawi, termasuk monitoring dan evaluasi proyek gedung UNIPI oleh Direktorat Jenderal Prasarana Strategis dengan drone DJI Mavic 3 Pro.": "Drone, Terrestrial Laser Scanning and LiDAR data capture for UNIPI campus construction and Ciawi Dam asset management, including monitoring and evaluation of the UNIPI building project by the Directorate General of Strategic Infrastructure with a DJI Mavic 3 Pro drone.",
+  "Malam Apresiasi APLUS 2024": "APLUS Appreciation Night 2024",
+  "Menghadiri Appreciation Night APLUS di Hotel Mulia, Jakarta, bersama para arsitek mitra, membahas material bangunan berkelanjutan untuk pembangunan kota.": "Attended the APLUS Appreciation Night at Hotel Mulia, Jakarta, with partner architects, on sustainable building materials for urban development.",
+  "Material Bangunan": "Building Materials",
+  "Arsitektur": "Architecture",
+  "Keberlanjutan": "Sustainability",
+  "Berfoto di depan dinding APLUS, Hotel Mulia Jakarta": "In front of the APLUS wall at Hotel Mulia Jakarta",
+  "Bersama peserta di Gala Dinner APLUS": "With fellow guests at the APLUS Gala Dinner",
   "GIS & BIM Analyst · Perencana Wilayah dan Kota (ITB)": "GIS & BIM Analyst · Urban and Regional Planner (ITB)",
   "Mau berkolaborasi di bidang GIS, BIM, atau perencanaan infrastruktur? Saya membawa pengalaman 2 tahun 7 bulan di Kementerian PU.": "Want to collaborate on GIS, BIM or infrastructure planning? I bring 2 years 7 months of experience from Indonesia's Ministry of Public Works.",
   "paket jalan & jembatan dipantau": "road & bridge packages monitored", "gedung dimodelkan dalam BIM": "buildings modelled in BIM",
@@ -401,7 +411,22 @@ var LANG_EN = {
   "Kajian pengembangan wisata pantai Ancol dalam menghadapi kenaikan muka air laut, dengan analisis SWOT dan rekomendasi. Tugas kelompok 5 orang, ITB.": "A study of tourism development at Ancol Beach under sea-level rise, with SWOT analysis and recommendations. A five-person ITB group project.",
   "Kajian atas ±6,5 km garis pantai": "About 6.5 km of coastline studied",
   "4 rekomendasi pengembangan": "4 development recommendations",
-  "Sampul paparan pariwisata pesisir Pantai Ancol": "Cover of the Ancol coastal tourism presentation"
+  "Sampul paparan pariwisata pesisir Pantai Ancol": "Cover of the Ancol coastal tourism presentation",
+  "Keahlian & Aplikasi": "Skills & Software",
+  "Karya & Publikasi": "Works & Publications",
+  "Pilih isi halaman": "Choose page content",
+  "Urutkan karya": "Sort works",
+  "Urutkan": "Sort by",
+  "Tahun": "Year",
+  "Bidang": "Field",
+  "Tulis pesan Anda": "Write your message",
+  "Halo Andreas, saya ingin...": "Hi Andreas, I would like to...",
+  "Tulis pesannya dulu.": "Write your message first.",
+  "Kirim WhatsApp": "Send WhatsApp",
+  "Kirim email": "Send email",
+  "GIS, BIM, perencanaan kota, dan aplikasi yang saya pakai": "GIS, BIM, urban planning, and the software I use",
+  "Proyek lengkap dengan gambarnya, artikel, posting LinkedIn, dan dokumentasi": "Projects with pictures, articles, LinkedIn posts, and photos",
+  "Kirim pesan lewat WhatsApp atau email": "Send a message by WhatsApp or email"
 };
 /* Judul kecil di samping judul bagian: di versi Inggris diganti ke bahasa Indonesia */
 var LANG_EN_SMALL = { "About": "Tentang", "Skills": "Keahlian", "Software": "Aplikasi", "Works": "Karya", "Publications & highlights": "Publikasi & kegiatan", "LinkedIn posts": "Posting LinkedIn", "Photos": "Dokumentasi", "Articles": "Artikel", "Project summary": "Ringkasan proyek", "Contact": "Kontak" };
