@@ -1,0 +1,22 @@
+/* Halaman Pengalaman: baris ringkas dan pratinjau foto */
+.xp-baris { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 14px; margin-top: 14px; }
+.stop .xp-baris ul.angka { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; max-width: none; }
+.stop .xp-baris ul.angka li { flex: 1 1 0; width: 8.6em; min-width: 7.4em; padding: 12px; }
+.stop .xp-baris ul.kerja { flex: 1 1 12em; margin: 0; max-width: none; align-content: center; gap: 6px; }
+.stop .xp-baris ul.angka li.xp-more { padding: 0; display: flex; }
+.xp-more button { flex: 1; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 16px; background: none; color: var(--link); font: 600 .98rem "Barlow", sans-serif; cursor: pointer; }
+.xp-more button:hover { background: var(--mint); }
+.xp-more button::after { content: " \25BE"; }
+.xp-more button[aria-expanded=true]::after { content: " \25B4"; }
+.xp-more .tutup, .xp-more button[aria-expanded=true] .buka { display: none; }
+.xp-more button[aria-expanded=true] .tutup { display: inline; }
+.xp .lagi { margin-top: 0; }
+.xp .lagi > summary { display: none; }
+.xp-foto { display: block; position: relative; width: 100%; max-width: 22em; aspect-ratio: 16 / 9; margin-top: 12px; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: var(--shadow); cursor: pointer; }
+.xp-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1); transition: opacity 1.2s ease, transform 5s ease-out; }
+.xp-foto img.utuh { object-fit: contain; }
+.xp-foto img.aktif { opacity: 1; transform: scale(1.07); }
+.xp-foto img.utuh.aktif { transform: scale(1.03); }
+@media (max-width: 600px) { .stop .xp-baris ul.angka li { width: auto; flex: 1 1 40%; } }
+@media (prefers-reduced-motion: reduce) { .xp-foto img { transition: none; transform: none !important; } }
+@media print { .xp-foto, .xp-more { display: none !important; } }
