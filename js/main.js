@@ -105,6 +105,7 @@
         '<h4><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(a.judul) + '</a></h4>' +
         '<p>' + esc(a.ringkas) + '</p>' +
         '<p class="artikel-meta">' + esc(a.penulis || 'Andreas Calvin Soetjijo') + ' <span>(' + a.tahun + ')</span></p>' +
+        '<p class="artikel-meta"><a href="https://klop.pu.go.id/knowledge/' + {"2026-scan-to-bim":"Scan-to-BIM-Kementerian-PU","2026-pu-connect":"PU-Connect-Kementerian-Pekerjaan-Umum","2026-bim-library":"Pustaka-BIM-d377b9","2026-cde-pu":"Common-Data-Environment-Kementerian-Pekerjaan-Umum","2026-facility-management":"Facility-Management-Gedung-Pusdatin","2025-regulasi-bim":"Regulasi-BIM","2025-dashboard-bim":"Dashboard-BIM","2025-bim-fase-pengelolaan":"BIM-Fase-Pengelolaan","2025-bim-fase-pelaksanaan":"Fase-Pelaksanaan-BIM","2025-bim-fase-perencanaan":"BIM-Fase-Perencanaan"}[a.file] + '" target="_blank" rel="noopener">' + (window.SITE_LANG === 'id' ? 'Versi resmi di KLOP PU' : 'Official version on KLOP PU') + '</a></p>' +
         '<p class="artikel-meta"><span>PDF, ' + a.hal + ' halaman</span></p></article>';
     }).join('') + '</div>';
   }).join('');
