@@ -90,7 +90,7 @@ body { background: var(--bg); }
 .contact h2 small { color: var(--mute); }
 .contact .btn { background: var(--deep); }
 .contact .btn.line { color: var(--ink); }
-.footer { background: #2f5d47; }
+.footer { background: #000; }
 .line-head { background: linear-gradient(180deg, #e3f2fa, #eef8e9); }
 .stops::before { background: #9fd1b5; }
 .stop::before { border-color: var(--deep); }
@@ -176,3 +176,25 @@ h2.judul-bagian { font-size: clamp(2rem, 4vw, 2.8rem); }
 /* Tulisan Medium */
 .posts.medium .post-media { aspect-ratio: 4 / 3; }
 .posts.medium h3 { margin-top: 8px; }
+
+/* Unduh portofolio: pilih semua atau per bidang */
+.unduh { position: relative; }
+.unduh summary { cursor: pointer; list-style: none; gap: 10px; }
+.unduh summary::-webkit-details-marker { display: none; }
+.unduh summary::after { content: "▾"; }
+.unduh[open] summary::after { content: "▴"; }
+.unduh-menu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: 88vw; display: grid; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+.unduh-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: #10301f; font-weight: 600; text-decoration: none; }
+.unduh-menu a:hover, .unduh-menu a:focus-visible { background: #ffd65c; }
+.hero:has(.unduh[open]) { overflow-x: clip; overflow-y: visible; position: relative; z-index: 6; }
+.footer { align-items: center; }
+.footer a { color: #fff; text-decoration: none; }
+.kaki-kontak { display: grid; gap: 6px; }
+.kaki-kontak a { display: flex; align-items: center; gap: 16px; min-height: 44px; overflow-wrap: anywhere; }
+.kaki-kontak svg { width: 28px; height: 28px; flex: none; }
+.kaki-kanan { display: grid; gap: 14px; justify-items: end; margin-left: auto; }
+.kaki-kanan p { margin: 0; }
+.kaki-sosmed { display: flex; gap: 14px; }
+.kaki-sosmed a { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid #fff; border-radius: 50%; }
+.kaki-sosmed svg { width: 24px; height: 24px; }
+.kaki-sosmed a:hover, .kaki-sosmed a:focus-visible { background: #fff; color: #000; }
