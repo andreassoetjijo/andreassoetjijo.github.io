@@ -1,7 +1,17 @@
 (function () {
   var grid = document.getElementById('works-grid');
-  var filters = document.getElementById('filters');
-  var active = 'Semua', urut = 'tahun';
+  var urut = 'tahun';
+  // Saringan bersama untuk karya dan publikasi: perusahaan, tahun, bidang
+  var ORG = { pu: 'Kementerian PU', mapid: 'MAPID', itdp: 'ITDP Indonesia', kemendagri: 'Kementerian Dalam Negeri', dlh: 'Dinas LH DKI Jakarta', itb: 'Institut Teknologi Bandung', lain: 'Lainnya' };
+  var saring = { org: '', tahun: '', bidang: '' };
+  function cocok(org, tahun, bidang) {
+    return (!saring.org || saring.org === org) && (!saring.tahun || tahunDi(tahun).indexOf(saring.tahun) >= 0) && (!saring.bidang || saring.bidang === bidang);
+  }
+  function tahunDi(s) {
+    var t = String(s).match(/\d{4}/g) || [];
+    if (/\d{4}\s*[–-]\s*\d{4}/.test(s)) { var h = []; for (var y = +t[0]; y <= +t[t.length - 1]; y++) h.push(String(y)); return h; }
+    return t;
+  }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -19,8 +29,8 @@
   function akhir(w) { return +String(w.year).match(/\d{4}(?!.*\d{4})/)[0]; }
 
   function render() {
-    grid.classList.toggle('all', active === 'Semua');
-    var list = WORKS.filter(function (w) { return active === 'Semua' || w.category === active; });
+    grid.classList.toggle('all', !saring.org && !saring.tahun && !saring.bidang);
+    var list = WORKS.filter(function (w) { return cocok(w.org, w.year, w.category); });
     var kunci = urut === 'tahun' ? akhir : function (w) { return w.category; };
     list.sort(function (a, b) { return urut === 'tahun' ? akhir(b) - akhir(a) : a.category.localeCompare(b.category) || akhir(b) - akhir(a); });
     var lalu;
@@ -48,26 +58,10 @@
     }).join('');
   }
 
-  if (grid && filters) {
-    var cats = ['Semua'].concat(WORKS.map(function (w) { return w.category; })
-      .filter(function (c, i, a) { return a.indexOf(c) === i; }));
-    filters.innerHTML = cats.map(function (c) {
-      return '<button class="chip" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
-    }).join('');
-    var pick = function (cat) {
-      active = cat;
-      filters.querySelectorAll('.chip').forEach(function (x) {
-        var on = x.getAttribute('data-cat') === cat;
-        x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
-      });
-      render();
-    };
-    filters.addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (b) pick(b.getAttribute('data-cat'));
-    });
-    // Tautan dari halaman lain: works.html?cat=BIM membuka satu kategori, works.html?karya=awal+judul menyorot satu karya
-    var tanya = new URLSearchParams(location.search), cat = tanya.get('cat'), karya = tanya.get('karya');
+  if (grid) {
+    // Tautan dari halaman lain: ?org=pu, ?tahun=2026, ?bidang=GIS (atau ?cat=BIM), dan ?karya=awal+judul menyorot satu karya
+    var tanya = new URLSearchParams(location.search), karya = tanya.get('karya');
+    saring = { org: tanya.get('org') || '', tahun: tanya.get('tahun') || '', bidang: tanya.get('bidang') || tanya.get('cat') || '' };
     var tombolUrut = document.querySelectorAll('[data-urut]');
     var urutkan = function (u) {
       urut = u;
@@ -75,7 +69,25 @@
       render();
     };
     tombolUrut.forEach(function (x) { x.addEventListener('click', function () { urutkan(x.getAttribute('data-urut')); }); });
-    pick(cats.indexOf(cat) > 0 ? cat : active);
+    var pilihan = {
+      org: Object.keys(ORG).filter(function (o) { return WORKS.some(function (w) { return w.org === o; }); }).map(function (o) { return [o, ORG[o]]; }),
+      tahun: WORKS.reduce(function (l, w) { return l.concat(tahunDi(w.year)); }, []).concat(typeof ARTICLES !== 'undefined' ? ARTICLES.map(function (a) { return String(a.tahun); }) : [])
+        .filter(function (t, i, l) { return l.indexOf(t) === i; }).sort().reverse().map(function (t) { return [t, t]; }),
+      bidang: WORKS.map(function (w) { return w.category; }).filter(function (c, i, l) { return l.indexOf(c) === i; }).map(function (c) { return [c, c]; })
+    };
+    Object.keys(pilihan).forEach(function (k) {
+      var s = document.getElementById('s-' + k);
+      if (!s) return;
+      s.insertAdjacentHTML('beforeend', pilihan[k].map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join(''));
+      s.value = saring[k];
+      if (s.value !== saring[k]) saring[k] = s.value = '';
+      s.addEventListener('change', function () { saring[k] = s.value; terapkan(); });
+    });
+    var hapus = document.getElementById('s-reset');
+    if (hapus) hapus.addEventListener('click', function () {
+      Object.keys(saring).forEach(function (k) { saring[k] = ''; var s = document.getElementById('s-' + k); if (s) s.value = ''; });
+      terapkan();
+    });
     urutkan(tanya.get('urut') === 'bidang' ? 'bidang' : 'tahun');
     if (karya) WORKS.some(function (w) {
       if (w.title.indexOf(karya) !== 0) return false;
@@ -87,6 +99,30 @@
       return true;
     });
   }
+
+  function terapkan() {
+    render(); gambarArtikel(); gambarPost();
+    document.querySelectorAll('#highlights li[data-org], #photos figure[data-org]').forEach(function (el) {
+      el.hidden = !cocok(el.getAttribute('data-org'), el.getAttribute('data-tahun'), el.getAttribute('data-bidang'));
+    });
+    ['highlights', 'photos'].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) s.hidden = !s.querySelector('[data-org]:not([hidden])');
+    });
+    cekKosong();
+  }
+  function cekKosong() {
+    var info = document.getElementById('s-kosong');
+    if (!info) return;
+    var pub = document.getElementById('tab-publikasi');
+    info.hidden = pub.hidden ? !!grid.querySelector('.card') : !!pub.querySelector('section:not([hidden])');
+  }
+
+  // Jumlah karya di kartu perusahaan (beranda)
+  document.querySelectorAll('[data-org-n]').forEach(function (el) {
+    var n = WORKS.filter(function (w) { return w.org === el.getAttribute('data-org-n'); }).length;
+    el.textContent = window.SITE_LANG === 'id' ? 'Lihat ' + n + ' karya →' : 'See ' + n + (n === 1 ? ' work →' : ' works →');
+  });
 
   // Headline di bawah menu, isinya dari js/kabar.js: hanya 31 hari terakhir dan yang akan datang
   var bilah = document.querySelector('.nav');
@@ -114,8 +150,12 @@
 
   // Artikel: dikelompokkan per tahun, sampul dan judul membuka PDF-nya
   var artikel = document.getElementById('articles-grid');
-  if (artikel) artikel.innerHTML = ARTICLES.map(function (a) { return a.tahun; }).filter(function (t, i, l) { return l.indexOf(t) === i; }).map(function (t) {
-    return '<h3 class="artikel-tahun">' + t + '</h3><div class="artikel">' + ARTICLES.filter(function (a) { return a.tahun === t; }).map(function (a) {
+  function gambarArtikel() {
+    if (!artikel) return;
+    var daftar = ARTICLES.filter(function (a) { return cocok('pu', a.tahun, /pu-connect/.test(a.file) ? 'Data' : 'BIM'); });
+    artikel.closest('section').hidden = !daftar.length;
+    artikel.innerHTML = daftar.map(function (a) { return a.tahun; }).filter(function (t, i, l) { return l.indexOf(t) === i; }).map(function (t) {
+    return '<h3 class="artikel-tahun">' + t + '</h3><div class="artikel">' + daftar.filter(function (a) { return a.tahun === t; }).map(function (a) {
       var pdf = 'assets/artikel/' + esc(a.file) + '.pdf';
       return '<article><a class="artikel-sampul" href="' + pdf + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/artikel/sampul/' + esc(a.file) + '.webp" width="720" height="480" loading="lazy" alt=""></a>' +
         '<h4><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(a.judul) + '</a></h4>' +
@@ -125,6 +165,8 @@
         '<p class="artikel-meta"><span>PDF, ' + a.hal + ' halaman</span></p></article>';
     }).join('') + '</div>';
   }).join('');
+  }
+  gambarArtikel();
 
   // Berkas yang punya versi Indonesia (data-href-id) dipakai saat situs berbahasa Indonesia
   if (window.SITE_LANG === 'id') document.querySelectorAll('[data-href-id]').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href-id')); });
@@ -132,7 +174,12 @@
   // Posting LinkedIn: sampul membuka semua slide
   function slide(p, n) { return 'assets/posting/' + esc(p.code) + '-' + n + '.webp'; }
   var posts = document.getElementById('posts-grid');
-  if (posts) posts.innerHTML = POSTS.map(function (p, i) {
+  function gambarPost() {
+    if (!posts) return;
+    var ada = 0;
+    posts.innerHTML = POSTS.map(function (p, i) {
+    if (!cocok('lain', p.date, p.bidang)) return '';
+    ada++;
     return '<article class="post">' +
       '<button type="button" class="post-media" data-post="' + i + '" aria-label="Buka ' + p.slides + ' slide: ' + esc(p.title) + '">' +
         '<img src="' + slide(p, 1) + '" width="1080" height="1080" loading="lazy" alt=""></button>' +
@@ -142,6 +189,10 @@
         '<a class="card-link" href="assets/posting/Linkedin_' + esc(p.code) + '.pdf" target="_blank" rel="noopener" aria-label="Buka PDF: ' + esc(p.title) + '">Buka PDF →</a>' +
       '</div></article>';
   }).join('');
+    posts.closest('section').hidden = !ada;
+  }
+  gambarPost();
+  if (grid) terapkan();
 
   // Penampil foto: dibuka dari kartu karya, posting LinkedIn, galeri dokumentasi, dan halaman Pengalaman
   (function () {
@@ -162,8 +213,9 @@
     if (b.hasAttribute('data-lembar')) {
       foto = [[b.getAttribute('data-lembar'), b.getAttribute('data-ket')]];
     } else if (b.hasAttribute('data-foto')) {
-      foto = Array.prototype.map.call(galeri, function (x) { return [x.querySelector('img').getAttribute('src'), x.getAttribute('data-foto')]; });
-      n = Array.prototype.indexOf.call(galeri, b);
+      var tampak = Array.prototype.filter.call(galeri, function (x) { return !x.closest('[hidden]'); });
+      foto = tampak.map(function (x) { return [x.querySelector('img').getAttribute('src'), x.getAttribute('data-foto')]; });
+      n = tampak.indexOf(b);
     } else if (b.hasAttribute('data-post')) {
       var p = POSTS[+b.getAttribute('data-post')];
       foto = Array.apply(null, Array(p.slides)).map(function (_, i) { return [slide(p, i + 1), p.title + ', slide ' + (i + 1)]; });
@@ -194,6 +246,7 @@
         b.setAttribute('aria-pressed', on);
         document.getElementById('tab-' + b.getAttribute('data-tab')).hidden = !on;
       });
+      cekKosong();
     };
     tab.forEach(function (b) { b.addEventListener('click', function () { buka(b.getAttribute('data-tab')); history.replaceState(null, '', b.getAttribute('data-tab') === 'publikasi' ? '?tab=publikasi' : location.pathname); }); });
     var diHash = /^#(highlights|articles|posts|photos)$/.test(location.hash);

@@ -19,6 +19,7 @@ const POSTS = [
     date: "Des 2026",
     summary: "Sejarah, data, biaya, dan rencana pengaktifan kembali jalur kereta Jawa Barat yang tidak beroperasi.",
     code: "003",
+    bidang: "Planning",
     slides: 13
   },
   {
@@ -26,6 +27,7 @@ const POSTS = [
     date: "Jul 2025",
     summary: "Realisasi anggaran per Juni 2025, anggaran 2026, dan program prioritas tiga direktorat jenderal.",
     code: "006",
+    bidang: "Planning",
     slides: 7
   },
   {
@@ -33,6 +35,7 @@ const POSTS = [
     date: "Apr 2025",
     summary: "Kondisi jalan nasional per 31 Desember 2024, kendala utama proyek, dan anggaran jalan 2025.",
     code: "005",
+    bidang: "Planning",
     slides: 8
   },
   {
@@ -40,6 +43,7 @@ const POSTS = [
     date: "Apr 2025",
     summary: "Pendanaan, penegakan aturan, dan perencanaan yang dibutuhkan transportasi publik, dengan studi kasus Jakarta.",
     code: "004",
+    bidang: "Planning",
     slides: 11
   },
   {
@@ -47,6 +51,7 @@ const POSTS = [
     date: "Mar 2025",
     summary: "Pemilihan lokasi dengan AI dan data spasial, memakai OpenStreetMap dan GEO MAPID.",
     code: "002",
+    bidang: "GIS",
     slides: 9
   },
   {
@@ -54,6 +59,7 @@ const POSTS = [
     date: "Feb 2025",
     summary: "Tata ruang rumah Jawa, material lokal, dan bata interlock dari pameran Nava Sajiva.",
     code: "001",
+    bidang: "Planning",
     slides: 11
   }
 ];

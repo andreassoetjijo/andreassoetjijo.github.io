@@ -22,6 +22,7 @@
 const WORKS = [
   {
     title: "Scan to BIM Gedung Kementerian PU",
+    org: "pu",
     year: "2025–2026",
     category: "BIM",
     summary: "Survei pemindaian laser dan pemodelan BIM gedung-gedung di kawasan Kementerian PU sebagai dasar manajemen aset digital.",
@@ -43,6 +44,7 @@ const WORKS = [
   },
   {
     title: "Survei & Monitoring Drone, TLS & LiDAR – UNIPI dan Bendungan Ciawi",
+    org: "pu",
     year: "2025–2026",
     category: "GIS",
     summary: "Pengambilan data drone, Terrestrial Laser Scanning, dan LiDAR untuk pembangunan UNIPI dan manajemen aset Bendungan Ciawi, termasuk monitoring dan evaluasi proyek gedung UNIPI oleh Direktorat Jenderal Prasarana Strategis dengan drone DJI Mavic 3 Pro.",
@@ -66,6 +68,7 @@ const WORKS = [
   },
   {
     title: "Dashboard Routing & Facility Management Kawasan Kementerian PU",
+    org: "pu",
     year: "2026",
     category: "Data",
     summary: "Purwarupa dashboard web untuk navigasi dalam gedung, tampilan 3D, dan pelaporan kerusakan fasilitas di kawasan Kementerian PU.",
@@ -85,6 +88,7 @@ const WORKS = [
   },
   {
     title: "GeoInnovation Award 2026 – Spatial Data Management with ArcGIS Enterprise",
+    org: "pu",
     year: "2026",
     category: "GIS",
     summary: "Presentasi pengelolaan data spasial yang akuntabel dan efisien dengan ArcGIS Enterprise di Pusdatin Kementerian PU.",
@@ -102,6 +106,7 @@ const WORKS = [
   },
   {
     title: "ISF 2026: Masa Depan Infrastruktur Berkelanjutan",
+    org: "lain",
     year: "2026",
     category: "Acara",
     summary: "Hadir di hari kedua Indonesia International Sustainability Forum, 7 Oktober 2026, terutama sesi Kemenko Infrastruktur tentang tanggul laut Pantura, solusi berbasis alam, dan sistem air terpadu.",
@@ -127,6 +132,7 @@ const WORKS = [
   },
   {
     title: "Malam Apresiasi APLUS 2024",
+    org: "lain",
     year: "2024",
     category: "Acara",
     summary: "Menghadiri Appreciation Night APLUS di Hotel Mulia, Jakarta, bersama para arsitek mitra, membahas material bangunan berkelanjutan untuk pembangunan kota.",
@@ -142,6 +148,7 @@ const WORKS = [
   },
   {
     title: "BricsCAD Solution Event",
+    org: "pu",
     year: "2026",
     category: "Acara",
     summary: "Mewakili Pusdatin Kementerian PU pada acara BricsCAD dari ACA Pacific di Satrio Tower, 15 April 2026: TIN surface, alignment, grading, cut and fill, dan konversi point cloud ke model 3D.",
@@ -160,6 +167,7 @@ const WORKS = [
   },
   {
     title: "Moderator Lomba BIM 2026 Kementerian PU",
+    org: "pu",
     year: "2026",
     category: "Acara",
     summary: "Memandu sesi presentasi finalis dari bidang jalan, bendungan, dan gedung, serta menyusun rekap skor akhir juri.",
@@ -179,6 +187,7 @@ const WORKS = [
   },
   {
     title: "Smart Infrastructure: Spatial Analytics, Disaster Risk, and the Future of Digital Twin",
+    org: "mapid",
     year: "2026",
     category: "Acara",
     summary: "Pembicara kelas tematik MAPID Academy lewat Zoom, 28–29 Maret 2026. Materinya analisis dampak bencana terhadap infrastruktur dengan GEO MAPID dan SIGI PU, sampai pengenalan digital twin.",
@@ -196,6 +205,7 @@ const WORKS = [
   },
   {
     title: "Pemateri Kebencanaan: Peran Data Spasial dalam Penanggulangan Bencana",
+    org: "mapid",
     year: "2025",
     category: "Acara",
     summary: "Materi kelas tematik MAPID Academy tentang peta yang dibutuhkan sebelum, saat, dan setelah bencana, 29 Juni 2025.",
@@ -211,6 +221,7 @@ const WORKS = [
   },
   {
     title: "Mentor Karier BluScape Incubation Program",
+    org: "lain",
     year: "2025",
     category: "Acara",
     summary: "Dua sesi career mentoring lewat Zoom, 18 dan 28 Maret 2025, berbagi pengalaman karier, proyek, dan sertifikasi di bidang perencanaan kota.",
@@ -223,6 +234,7 @@ const WORKS = [
   },
   {
     title: "Monitoring Proyek Jalan dan Jembatan SBSN",
+    org: "pu",
     year: "2024–2025",
     category: "Planning",
     summary: "Pemantauan realisasi keuangan dan progres fisik paket pembangunan jalan dan jembatan yang dibiayai SBSN.",
@@ -245,6 +257,7 @@ const WORKS = [
   },
   {
     title: "Jakarta Parking Reform Guideline",
+    org: "itdp",
     year: "2023–2024",
     category: "Planning",
     summary: "Pedoman reformasi parkir terbitan ITDP Indonesia (Juli 2024). Sebagai magang, saya membantu penyusunannya dan membuat sendiri laporan hasil survei parkir kawasan Dukuh Atas.",
@@ -274,6 +287,7 @@ const WORKS = [
   },
   {
     title: "Kajian Evaluasi Proyek Strategis Nasional dengan Perda RTRW dan RDTR",
+    org: "kemendagri",
     year: "2022",
     category: "Planning",
     summary: "Menyandingkan status dan lokasi Proyek Strategis Nasional (PSN) dengan perda tata ruang provinsi serta kabupaten/kota. Dikerjakan saat kerja praktik di Ditjen Bina Pembangunan Daerah, Kementerian Dalam Negeri.",
@@ -299,6 +313,7 @@ const WORKS = [
   },
   {
     title: "Redesain Kawasan Kebon Jeruk, Bandung (Tugas Akhir)",
+    org: "itb",
     year: "2023",
     category: "Planning",
     summary: "Perancangan ulang kawasan Kebon Jeruk dengan sistem transportasi terintegrasi: analisis potensi-masalah, masterplan, citra 3D, dan video tapak.",
@@ -319,6 +334,7 @@ const WORKS = [
   },
   {
     title: "Setupatok Hills: Perancangan Taman Wisata",
+    org: "itb",
     year: "2022",
     category: "Planning",
     summary: "Perancangan kawasan rekreasi dan olahraga berbasis edukasi di utara Waduk Setupatok. Tugas kelompok 6 orang, mata kuliah Perancangan Kota ITB.",
@@ -331,6 +347,7 @@ const WORKS = [
   },
   {
     title: "Exquisite Residence: Rencana Tapak Perumahan",
+    org: "itb",
     year: "2021",
     category: "Planning",
     summary: "Rencana tapak perumahan menengah di Serang, lengkap dengan hierarki jalan dan sarana lingkungan. Studio Perencanaan Tapak Perumahan ITB.",
@@ -343,6 +360,7 @@ const WORKS = [
   },
   {
     title: "Kajian Risiko Tsunami Kabupaten Sukabumi",
+    org: "itb",
     year: "2021",
     category: "Planning",
     summary: "Analisis bahaya, kerentanan, kapasitas, dan jalur evakuasi tsunami di Palabuhanratu dan Simpenan. Tugas kelompok ITB.",
@@ -355,6 +373,7 @@ const WORKS = [
   },
   {
     title: "Konsolidasi Lahan Kelurahan Ciroyom, Bandung",
+    org: "itb",
     year: "2021",
     category: "Planning",
     summary: "Penataan permukiman padat lewat konsolidasi lahan dan rumah susun, termasuk perhitungan pembiayaan. Tugas kelompok 6 orang, Pengembangan Lahan ITB.",
@@ -367,6 +386,7 @@ const WORKS = [
   },
   {
     title: "Pariwisata Pesisir Berkelanjutan di Pantai Ancol",
+    org: "itb",
     year: "2021",
     category: "Planning",
     summary: "Kajian pengembangan wisata pantai Ancol dalam menghadapi kenaikan muka air laut, dengan analisis SWOT dan rekomendasi. Tugas kelompok 5 orang, ITB.",

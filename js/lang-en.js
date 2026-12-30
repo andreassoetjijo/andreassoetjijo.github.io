@@ -13,6 +13,16 @@ document.documentElement.lang = SITE_LANG;
   Kalau menambah karya baru di js/works.js, tambahkan juga terjemahan judul, ringkasan, dan capaiannya di sini.
 */
 var LANG_EN = {
+  "Perusahaan": "Company",
+  "Semua perusahaan": "All companies",
+  "Semua tahun": "All years",
+  "Semua bidang": "All fields",
+  "Hapus saringan": "Clear filters",
+  "Belum ada isi untuk pilihan ini.": "Nothing here for this selection yet.",
+  "Lainnya": "Other",
+  "Saring karya dan publikasi": "Filter works and publications",
+  "Kementerian PU": "Ministry of Public Works",
+  "Dinas LH DKI Jakarta": "Jakarta Environment Agency",
   "Pengolahan point cloud hasil pemindaian laser dan foto untuk pemodelan BIM.": "Processing laser-scan and photo point clouds for BIM modelling.",
   "Survei & Monitoring Drone, TLS & LiDAR – UNIPI dan Bendungan Ciawi": "Drone, TLS & LiDAR Survey and Monitoring – UNIPI and Ciawi Dam",
   "Pengambilan data drone, Terrestrial Laser Scanning, dan LiDAR untuk pembangunan UNIPI dan manajemen aset Bendungan Ciawi, termasuk monitoring dan evaluasi proyek gedung UNIPI oleh Direktorat Jenderal Prasarana Strategis dengan drone DJI Mavic 3 Pro.": "Drone, Terrestrial Laser Scanning and LiDAR data capture for UNIPI campus construction and Ciawi Dam asset management, including monitoring and evaluation of the UNIPI building project by the Directorate General of Strategic Infrastructure with a DJI Mavic 3 Pro drone.",
