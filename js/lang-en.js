@@ -14,6 +14,8 @@ document.documentElement.lang = SITE_LANG;
 */
 var LANG_EN = {
   "Anggota": "Member",
+  "Anggota · Pokja Standar & Interoperabilitas": "Member · Standards & Interoperability Working Group",
+  "Kunjungi situs →": "Visit website →",
   "Indonesia Digital Twin Community (IDTC)": "Indonesia Digital Twin Community (IDTC)",
   "Okt 2023": "Oct 2023",
   "Dinas Lingkungan Hidup Provinsi DKI Jakarta": "Jakarta Provincial Environment Agency",
