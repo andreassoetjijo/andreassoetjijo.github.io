@@ -362,7 +362,7 @@
   canvas.addEventListener('pointermove', function (ev) {
     if (!seret) return;
     if (jalan) { diri.arah = seret.a - (ev.clientX - seret.x) * 0.005; diri.dongak = Math.max(-0.7, Math.min(0.9, seret.d - (ev.clientY - seret.y) * 0.004)); }
-    else turn = seret.t + (ev.clientX - seret.x) * 0.006;
+    else turn = seret.t - (ev.clientX - seret.x) * 0.006;
     if (!on) gambar();
   });
   ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { seret = null; }); });
