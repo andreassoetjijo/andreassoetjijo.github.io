@@ -21,7 +21,7 @@
     document.documentElement.classList.add('tunggu'); setTimeout(function () { document.documentElement.classList.remove('tunggu'); }, 2500);</script>
   <link rel="stylesheet" href="css/style.css?v=workshop-2">
   <link rel="stylesheet" href="css/hr.css?v=proyek-1">
-  <link rel="stylesheet" href="css/theme.css?v=sert-1">
+  <link rel="stylesheet" href="css/theme.css?v=distrik-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -80,16 +80,41 @@
         </div>
       </div>
       <div class="city-wrap">
-        <div id="city" role="group" aria-label="Model 3D kota berkelanjutan LOD 4 dan LOD 400: gedung bertingkat, gedung BIM, joglo, tiny home, stasiun LRT, jembatan, dan drone">
+        <div id="city" role="group" aria-label="Model 3D kota berkelanjutan LOD 4 dan LOD 400: gedung bertingkat, gedung BIM, joglo, tiny home, stasiun LRT, jembatan, drone, dan satu petak untuk tiap karya">
           <img src="assets/city.webp?v=lod400-1" alt="Model kota berkelanjutan dengan komponen bangunan dan ruang dalam yang terlihat" width="1200" height="845">
-          <button type="button" class="pin" data-fokus="bim" data-cat="BIM" data-at="-0.1,4.25,-5.6" data-judul="Gedung BIM" data-ket="Separuh gedung sudah jadi, lengkap dengan ruang kerjanya. Separuh lagi memperlihatkan rangka baja, sambungan baut, tulangan, dan instalasi."><span>Gedung BIM</span></button>
-          <button type="button" class="pin" data-fokus="drone" data-cat="GIS" data-at="0,6,3" data-follow="drone" data-judul="Drone dan LiDAR" data-ket="Drone survei dengan sensor LiDAR, kamera, dan antena posisi."><span>Drone &amp; LiDAR</span></button>
+          <button type="button" class="pin" data-fokus="bim" data-cat="BIM" data-karya="Scan to BIM" data-at="-0.1,4.25,-5.6" data-judul="Gedung BIM" data-ket="Separuh gedung sudah jadi, lengkap dengan ruang kerjanya. Separuh lagi memperlihatkan rangka baja, sambungan baut, tulangan, dan instalasi."><span>Gedung BIM</span></button>
+          <button type="button" class="pin" data-fokus="drone" data-cat="GIS" data-karya="Survei &amp; Monitoring" data-at="0,6,3" data-follow="drone" data-judul="Drone dan LiDAR" data-ket="Drone survei dengan sensor LiDAR, kamera, dan antena posisi."><span>Drone &amp; LiDAR</span></button>
           <button type="button" class="pin low" data-fokus="joglo" data-at="-5.4,0.05,11.1" data-judul="Joglo mungil" data-ket="Umpak, soko guru, tumpang sari, usuk, reng, dan genteng dimodelkan satu per satu, dengan isi rumah di dalamnya."><span>Joglo</span></button>
           <button type="button" class="pin" data-fokus="tiny" data-at="-9.75,1,10.3" data-judul="Tiny home" data-ket="Rangka kayu, insulasi, papan, dan dinding logam dipisah per lapis, lengkap dengan loteng, dapur, dan kamar mandi."><span>Tiny home</span></button>
           <button type="button" class="pin low" data-fokus="stasiun" data-cat="Planning" data-at="2.4,0.6,8.6" data-judul="Stasiun LRT" data-ket="Peron, pintu peron, gerbang tiket, rangka atap baja, dan panel surya di atas atap hijau."><span>Stasiun LRT</span></button>
-          <button type="button" class="pin low" data-fokus="jembatan" data-cat="Planning" data-at="9.4,0.2,0.9" data-judul="Jembatan kabel" data-ket="Kabel dengan angkurnya, gelagar baja, balok melintang, pelat lantai, aspal, dan pagar."><span>Jembatan</span></button>
+          <button type="button" class="pin low" data-fokus="jembatan" data-cat="Planning" data-karya="Monitoring Proyek" data-at="9.4,0.2,0.9" data-judul="Jembatan kabel" data-ket="Mewakili monitoring proyek jalan dan jembatan SBSN. Kabel dengan angkurnya, gelagar baja, balok melintang, pelat lantai, aspal, dan pagar."><span>Jembatan</span></button>
+          <button type="button" class="pin no" data-fokus="p0" data-at="-10.2,0.9,14.5" data-karya="Dashboard Routing" data-judul="Dashboard Routing &amp; FM" data-ket="Purwarupa dashboard web untuk navigasi dalam gedung, tampilan 3D, dan pelaporan kerusakan fasilitas di kawasan Kementerian PU."><span><i>1</i><em>Routing &amp; FM</em></span></button>
+          <button type="button" class="pin no" data-fokus="p1" data-at="-6.0,0.9,14.5" data-karya="GeoInnovation" data-judul="GeoInnovation Award 2026" data-ket="Panggung presentasi pengelolaan data spasial dengan ArcGIS Enterprise di Pusdatin Kementerian PU."><span><i>2</i><em>GeoInnovation 2026</em></span></button>
+          <button type="button" class="pin no" data-fokus="p2" data-at="-0.2,0.9,14.5" data-karya="ISF 2026" data-judul="ISF 2026" data-ket="Paviliun forum keberlanjutan: tanggul laut Pantura, solusi berbasis alam, dan sistem air terpadu."><span><i>3</i><em>ISF 2026</em></span></button>
+          <button type="button" class="pin no" data-fokus="p3" data-at="3.55,0.9,14.5" data-karya="Malam Apresiasi" data-judul="Malam Apresiasi APLUS 2024" data-ket="Malam apresiasi bersama arsitek mitra, membahas material bangunan berkelanjutan."><span><i>4</i><em>APLUS 2024</em></span></button>
+          <button type="button" class="pin no" data-fokus="p4" data-at="10.75,0.9,14.5" data-karya="BricsCAD" data-judul="BricsCAD Solution Event" data-ket="Studio CAD dengan permukaan TIN: alignment, grading, cut and fill, dan point cloud ke model 3D."><span><i>5</i><em>BricsCAD</em></span></button>
+          <button type="button" class="pin no" data-fokus="p5" data-at="-10.2,0.9,18.2" data-karya="Moderator Lomba" data-judul="Moderator Lomba BIM 2026" data-ket="Auditorium final lomba: presentasi finalis, meja juri, dan rekap skor."><span><i>6</i><em>Lomba BIM 2026</em></span></button>
+          <button type="button" class="pin no" data-fokus="p6" data-at="-6.0,0.9,18.2" data-karya="Smart Infrastructure" data-judul="Kelas Smart Infrastructure" data-ket="Kelas tematik MAPID Academy dengan 30 peserta: analisis dampak bencana dan pengenalan digital twin."><span><i>7</i><em>Smart Infrastructure</em></span></button>
+          <button type="button" class="pin no" data-fokus="p7" data-at="-0.2,0.9,18.2" data-karya="Pemateri Kebencanaan" data-judul="Pemateri Kebencanaan" data-ket="Posko dengan peta kerja, 10 peserta, titik kumpul, dan rute evakuasi."><span><i>8</i><em>Kebencanaan</em></span></button>
+          <button type="button" class="pin no" data-fokus="p8" data-at="3.55,0.9,18.2" data-karya="Mentor Karier" data-judul="Mentor Karier BluScape" data-ket="Ruang mentoring karier untuk peserta program inkubasi BluScape."><span><i>9</i><em>BluScape</em></span></button>
+          <button type="button" class="pin no" data-fokus="p9" data-at="10.75,0.9,18.2" data-karya="Jakarta Parking" data-judul="Jakarta Parking Reform" data-ket="Petak parkir, meteran, rambu, dan jalur sepeda dari pedoman reformasi parkir ITDP serta survei Dukuh Atas."><span><i>10</i><em>Reformasi parkir</em></span></button>
+          <button type="button" class="pin no" data-fokus="p10" data-at="-10.2,0.9,21.9" data-karya="Survei Sampah" data-judul="Survei Sampah &amp; Limbah B3" data-ket="Fasilitas pemilahan, drum limbah B3, truk, dan meja sampling di Jakarta Utara."><span><i>11</i><em>Sampah &amp; B3</em></span></button>
+          <button type="button" class="pin no" data-fokus="p11" data-at="-6.0,0.9,21.9" data-karya="Kajian Evaluasi" data-judul="Kajian PSN dan Tata Ruang" data-ket="Gedung Kementerian Dalam Negeri dengan papan pola ruang untuk menyandingkan lokasi Proyek Strategis Nasional."><span><i>12</i><em>PSN &amp; RTRW</em></span></button>
+          <button type="button" class="pin no" data-fokus="p12" data-at="-0.2,0.9,21.9" data-karya="Redesain Kawasan" data-judul="Redesain Kebon Jeruk" data-ket="Ruko, plaza, halte, bus, dan jalur sepeda: kawasan dengan transportasi terintegrasi."><span><i>13</i><em>Kebon Jeruk</em></span></button>
+          <button type="button" class="pin no" data-fokus="p13" data-at="3.55,0.9,21.9" data-karya="Setupatok" data-judul="Setupatok Hills" data-ket="Taman wisata edukasi di tepi waduk: bukit, dermaga, perahu, pendopo, dan lapangan."><span><i>14</i><em>Setupatok Hills</em></span></button>
+          <button type="button" class="pin no" data-fokus="p14" data-at="10.75,0.9,21.9" data-karya="Exquisite" data-judul="Exquisite Residence" data-ket="Rencana tapak perumahan menengah: hierarki jalan, kavling rumah, dan taman lingkungan."><span><i>15</i><em>Exquisite Residence</em></span></button>
+          <button type="button" class="pin no" data-fokus="p15" data-at="-10.2,0.9,25.6" data-karya="Kajian Risiko" data-judul="Kajian Risiko Tsunami" data-ket="Pantai dengan zona bahaya, menara evakuasi, tangga, dan jalur menuju tempat aman."><span><i>16</i><em>Tsunami Sukabumi</em></span></button>
+          <button type="button" class="pin no" data-fokus="p16" data-at="-6.0,0.9,25.6" data-karya="Konsolidasi Lahan" data-judul="Konsolidasi Lahan Ciroyom" data-ket="Rumah susun dan permukiman yang ditata ulang lewat konsolidasi lahan."><span><i>17</i><em>Ciroyom</em></span></button>
+          <button type="button" class="pin no" data-fokus="p17" data-at="-0.2,0.9,25.6" data-karya="Pariwisata Pesisir" data-judul="Wisata Pesisir Ancol" data-ket="Pantai dengan tanggul, dermaga, perahu, dan payung: wisata pesisir menghadapi kenaikan muka air laut."><span><i>18</i><em>Pantai Ancol</em></span></button>
+          <button type="button" class="pin no" data-fokus="p18" data-at="3.55,0.9,25.6" data-karya="Survei &amp; Monitoring" data-judul="Survei Bendungan Ciawi" data-ket="Tubuh bendungan urugan, pelimpah, jalan puncak, dan titik pemindaian laser."><span><i>19</i><em>Bendungan Ciawi</em></span></button>
+          <button type="button" class="pin no" data-fokus="p19" data-at="10.75,0.9,25.6" data-taut="works.html?tab=publikasi" data-judul="Artikel Pusdatin &amp; Medium" data-ket="Perpustakaan berisi 10 artikel yang saya kerjakan di Pusdatin, ditambah tulisan di Medium."><span><i>20</i><em>Artikel</em></span></button>
+          <button type="button" class="pin no" data-fokus="p20" data-at="-0.2,0.9,29.3" data-karya="Site Selection" data-judul="Site Selection 15 Kota" data-ket="Peta grid dengan 5 kelas kesesuaian dan titik terpilih untuk gerai minuman specialty dan pastry, dianalisis dengan GEO MAPID."><span><i>21</i><em>Site Selection</em></span></button>
           <p class="hint">Geser untuk memutar, pilih label untuk membuka</p>
         </div>
+        <details id="daftar-kota" class="daftar-kota" hidden>
+          <summary>Semua karya di kota</summary>
+          <ul><li><button type="button" data-pilih="bim"><i>★</i><span>Scan to BIM</span></button></li><li><button type="button" data-pilih="drone"><i>★</i><span>Drone, TLS &amp; LiDAR</span></button></li><li><button type="button" data-pilih="jembatan"><i>★</i><span>Proyek jalan &amp; jembatan</span></button></li><li><button type="button" data-pilih="p0"><i>1</i><span>Routing &amp; FM</span></button></li><li><button type="button" data-pilih="p1"><i>2</i><span>GeoInnovation 2026</span></button></li><li><button type="button" data-pilih="p2"><i>3</i><span>ISF 2026</span></button></li><li><button type="button" data-pilih="p3"><i>4</i><span>APLUS 2024</span></button></li><li><button type="button" data-pilih="p4"><i>5</i><span>BricsCAD</span></button></li><li><button type="button" data-pilih="p5"><i>6</i><span>Lomba BIM 2026</span></button></li><li><button type="button" data-pilih="p6"><i>7</i><span>Smart Infrastructure</span></button></li><li><button type="button" data-pilih="p7"><i>8</i><span>Kebencanaan</span></button></li><li><button type="button" data-pilih="p8"><i>9</i><span>BluScape</span></button></li><li><button type="button" data-pilih="p9"><i>10</i><span>Reformasi parkir</span></button></li><li><button type="button" data-pilih="p10"><i>11</i><span>Sampah &amp; B3</span></button></li><li><button type="button" data-pilih="p11"><i>12</i><span>PSN &amp; RTRW</span></button></li><li><button type="button" data-pilih="p12"><i>13</i><span>Kebon Jeruk</span></button></li><li><button type="button" data-pilih="p13"><i>14</i><span>Setupatok Hills</span></button></li><li><button type="button" data-pilih="p14"><i>15</i><span>Exquisite Residence</span></button></li><li><button type="button" data-pilih="p15"><i>16</i><span>Tsunami Sukabumi</span></button></li><li><button type="button" data-pilih="p16"><i>17</i><span>Ciroyom</span></button></li><li><button type="button" data-pilih="p17"><i>18</i><span>Pantai Ancol</span></button></li><li><button type="button" data-pilih="p18"><i>19</i><span>Bendungan Ciawi</span></button></li><li><button type="button" data-pilih="p19"><i>20</i><span>Artikel</span></button></li><li><button type="button" data-pilih="p20"><i>21</i><span>Site Selection</span></button></li></ul>
+        </details>
         <div id="kupas" class="kupas" role="region" aria-label="Rincian bangunan" hidden>
           <h2></h2>
           <p class="kupas-ket"></p>
@@ -188,13 +213,14 @@
   </footer>
 
   <script src="js/works.js?v=site-1"></script>
-  <script src="js/lang-en.js?v=site-1"></script>
+  <script src="js/lang-en.js?v=distrik-1"></script>
   <script src="js/kabar.js?v=kabar-2"></script>
   <script src="js/main.js?v=sert-1"></script>
   <script src="js/hr.js?v=kaki-1"></script>
   <script src="js/lang.js?v=kuliah-1"></script>
   <script src="js/vendor/three.min.js"></script>
   <script src="js/bangunan.js?v=lod400-2"></script>
-  <script src="js/city.js?v=lod400-4"></script>
+  <script src="js/distrik.js?v=1"></script>
+  <script src="js/city.js?v=distrik-1"></script>
 </body>
 </html>
