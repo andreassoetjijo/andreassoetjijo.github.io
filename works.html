@@ -18,39 +18,94 @@
     document.documentElement.classList.add('tunggu'); setTimeout(function () { document.documentElement.classList.remove('tunggu'); }, 2500);</script>
   <link rel="stylesheet" href="css/style.css?v=workshop-2">
   <link rel="stylesheet" href="css/hr.css?v=proyek-1">
-  <link rel="stylesheet" href="css/theme.css?v=pastel-3">
+  <link rel="stylesheet" href="css/theme.css?v=menu-1">
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="index.html">Andreas Calvin Soetjijo</a>
+    <a class="brand" href="index.html"><svg class="brand-home" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Andreas Calvin Soetjijo</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="nav-links" id="menu" aria-label="Menu utama">
-      <a class="hanya-menu" href="index.html">Beranda</a>
-      <a href="summary.html">Ringkasan</a>
-      <a href="about.html">Tentang</a>
+      <a href="index.html">Tentang</a>
       <a href="experience.html">Pengalaman</a>
-      <a href="skills.html">Keahlian</a>
-      <a href="software.html">Aplikasi</a>
-      <a href="works.html" aria-current="page">Karya</a>
-      <a href="publications.html">Publikasi</a>
+      <a href="skills.html">Keahlian &amp; Aplikasi</a>
+      <a href="works.html" aria-current="page">Karya &amp; Publikasi</a>
       <a href="workshop.html">Workshop</a>
       <a href="contact.html">Kontak</a>
     </nav>
   </header>
 
   <main id="works">
+    <div class="tab-halaman" role="group" aria-label="Pilih isi halaman">
+      <button type="button" data-tab="karya" aria-pressed="true">Karya</button>
+      <button type="button" data-tab="publikasi" aria-pressed="false">Publikasi</button>
+    </div>
+    <div id="tab-karya">
     <section id="works" class="section">
       <div class="works-head">
         <h1>Karya <small lang="en">Works</small></h1>
         <div class="filters" id="filters" role="group" aria-label="Saring karya"></div>
       </div>
+      <div class="urut" role="group" aria-label="Urutkan karya"><span>Urutkan</span><button type="button" class="chip" data-urut="tahun">Tahun</button><button type="button" class="chip" data-urut="bidang">Bidang</button></div>
       <div class="works-grid" id="works-grid"></div>
       <p class="note">Gambar bertanda Ilustrasi berasal dari model kota ini. Gambar lainnya asli dari proyek dan kegiatan.</p>
       <div class="row lanjut">
-        <a class="btn" href="publications.html">Buka publikasi</a>
+        <a class="btn" href="works.html?tab=publikasi">Buka publikasi</a>
         <a class="btn line" href="index.html">Kembali ke halaman depan</a>
       </div>
     </section>
+    </div>
+    <div id="tab-publikasi" hidden>
+    <section id="highlights" class="section split soft">
+      <h2 class="judul-bagian">Publikasi &amp; kegiatan <small lang="en">Publications &amp; highlights</small></h2>
+      <ul class="rows">
+        <li><h3>10 artikel</h3><div><p>Tentang digitalisasi data infrastruktur, BIM, dan Urban Digital Twin (Pusdatin Kementerian PU, 2025–2026).</p><a class="card-link" href="#articles">Baca artikelnya</a></div></li>
+        <li><h3>Jakarta Parking Reform Guidelines</h3><div><p>Terbitan ITDP Indonesia, Juli 2024. Membantu penyusunan dan membuat laporan hasil survei Dukuh Atas.</p><a class="card-link" href="assets/laporan/2024-survei-parkir-dukuh-atas.pdf" target="_blank" rel="noopener">Buka laporan hasil survei (PDF)</a><br><a class="card-link" href="https://itdp-indonesia.org/publication/pedoman-reformasi-parkir-jakarta/executive-summary-jakarta-parking-reform-guidelines/" target="_blank" rel="noopener">Pedoman resmi di situs ITDP</a></div></li>
+        <li><h3>GeoInnovation Award 2026</h3><p>Presentasi pengelolaan data spasial dengan ArcGIS Enterprise.</p></li>
+        <li><h3>Moderator Lomba BIM 2026</h3><div><p>Auditorium Kementerian PU, 26 November 2026.</p><a class="card-link" href="works.html?karya=Moderator%20Lomba%20BIM">Lihat karya terkait</a></div></li>
+        <li><h3>Pemateri Kebencanaan MAPID Academy</h3><div><p>Peran data spasial dalam penanggulangan bencana, 29 Juni 2025.</p><a class="card-link" href="works.html?karya=Pemateri%20Kebencanaan">Lihat karya terkait</a></div></li>
+        <li><h3>Career Mentor BluScape</h3><div><p>Dua sesi mentoring karier BluScape Incubation Program, 18 dan 28 Maret 2025.</p><a class="card-link" href="works.html?karya=Mentor%20Karier%20BluScape">Lihat karya terkait</a></div></li>
+        <li><h3>Key Speaker MAPID Thematic Class</h3><div><p>Smart Infrastructure dan digital twin, 28–29 Maret 2026.</p><a class="card-link" href="works.html?karya=Smart%20Infrastructure">Lihat karya terkait</a></div></li>
+      </ul>
+    </section>
+
+    <section id="articles" class="section">
+      <h2>Artikel <small lang="en">Articles</small></h2>
+      <p class="artikel-ket">Ditulis untuk Pusat Data dan Teknologi Informasi (Pusdatin), Kementerian Pekerjaan Umum, sebagai bagian dari Tim Digitalisasi Infrastruktur.</p>
+      <div id="articles-grid"></div>
+      <p class="note">Data pribadi, nilai kontrak, dan alamat CCTV pada tangkapan layar ditutup di versi website.</p>
+    </section>
+
+    <section id="posts" class="section">
+      <h2>Posting LinkedIn <small lang="en">LinkedIn posts</small></h2>
+      <div class="posts" id="posts-grid"></div>
+    </section>
+
+    <section id="photos" class="section">
+      <h2>Dokumentasi <small lang="en">Photos</small></h2>
+      <div class="galeri">
+        <figure><button type="button" data-foto="Indonesia International Sustainability Forum 2026, sesi utama"><img src="assets/foto/isf-1.jpg" width="1280" height="720" loading="lazy" alt="Indonesia International Sustainability Forum 2026, sesi utama"></button><figcaption>Indonesia International Sustainability Forum 2026, sesi utama</figcaption></figure>
+        <figure><button type="button" data-foto="Paparan: air sebagai inti ketahanan"><img src="assets/foto/isf-2.jpg" width="1280" height="720" loading="lazy" alt="Paparan: air sebagai inti ketahanan"></button><figcaption>Paparan: air sebagai inti ketahanan</figcaption></figure>
+        <figure><button type="button" data-foto="BricsCAD Solution Event di Satrio Tower, 15 April 2026"><img src="assets/foto/bricscad-1.jpg" width="1200" height="1200" loading="lazy" alt="BricsCAD Solution Event di Satrio Tower, 15 April 2026"></button><figcaption>BricsCAD Solution Event di Satrio Tower, 15 April 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Pemaparan BricsCAD oleh ACA Pacific"><img src="assets/foto/bricscad-2.jpg" width="1200" height="1200" loading="lazy" alt="Pemaparan BricsCAD oleh ACA Pacific"></button><figcaption>Pemaparan BricsCAD oleh ACA Pacific</figcaption></figure>
+        <figure><button type="button" data-foto="Tim monitoring dan drone di proyek gedung UNIPI"><img src="assets/foto/drone-1.jpg" width="1280" height="960" loading="lazy" alt="Tim monitoring dan drone di proyek gedung UNIPI"></button><figcaption>Tim monitoring dan drone di proyek gedung UNIPI</figcaption></figure>
+        <figure><button type="button" data-foto="Pengoperasian drone di lapangan"><img src="assets/foto/drone-2.jpg" width="800" height="600" loading="lazy" alt="Pengoperasian drone di lapangan"></button><figcaption>Pengoperasian drone di lapangan</figcaption></figure>
+        <figure><button type="button" data-foto="Pemantauan lapangan proyek jalan"><img src="assets/foto/binamarga-1.jpg" width="1280" height="720" loading="lazy" alt="Pemantauan lapangan proyek jalan"></button><figcaption>Pemantauan lapangan proyek jalan</figcaption></figure>
+        <figure><button type="button" data-foto="Kunjungan lapangan bersama tim"><img src="assets/foto/binamarga-2.jpg" width="800" height="450" loading="lazy" alt="Kunjungan lapangan bersama tim"></button><figcaption>Kunjungan lapangan bersama tim</figcaption></figure>
+        <figure><button type="button" data-foto="Foto bersama di Lomba BIM PU 2026, 26 November 2026"><img src="assets/foto/lomba-bim-1.jpg" width="1280" height="720" loading="lazy" alt="Foto bersama di Lomba BIM PU 2026, 26 November 2026"></button><figcaption>Foto bersama di Lomba BIM PU 2026, 26 November 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Sesi presentasi finalis Lomba BIM 2026"><img src="assets/foto/lomba-bim-2.jpg" width="1280" height="720" loading="lazy" alt="Sesi presentasi finalis Lomba BIM 2026"></button><figcaption>Sesi presentasi finalis Lomba BIM 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Juri menyimak paparan finalis Lomba BIM 2026"><img src="assets/foto/lomba-bim-3.jpg" width="1280" height="720" loading="lazy" alt="Juri menyimak paparan finalis Lomba BIM 2026"></button><figcaption>Juri menyimak paparan finalis Lomba BIM 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Persiapan paparan finalis Lomba BIM 2026"><img src="assets/foto/lomba-bim-4.jpg" width="1280" height="720" loading="lazy" alt="Persiapan paparan finalis Lomba BIM 2026"></button><figcaption>Persiapan paparan finalis Lomba BIM 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Diskusi saat sesi Lomba BIM 2026"><img src="assets/foto/lomba-bim-5.jpg" width="800" height="449" loading="lazy" alt="Diskusi saat sesi Lomba BIM 2026"></button><figcaption>Diskusi saat sesi Lomba BIM 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Foto bersama tim penyelenggara Lomba BIM PU 2026"><img src="assets/foto/lomba-bim-6.jpg" width="800" height="533" loading="lazy" alt="Foto bersama tim penyelenggara Lomba BIM PU 2026"></button><figcaption>Foto bersama tim penyelenggara Lomba BIM PU 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Trimble Transform Indonesia 2026 di Jakarta, sebagai peserta, 7 Desember 2026"><img src="assets/foto/trimble-andreas.jpg" width="1245" height="825" loading="lazy" alt="Trimble Transform Indonesia 2026 di Jakarta, sebagai peserta, 7 Desember 2026"></button><figcaption>Trimble Transform Indonesia 2026 di Jakarta, sebagai peserta, 7 Desember 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Experience Center di GeoInnovation 2026, 3 Desember 2026"><img src="assets/foto/geo-experience-center.jpg" width="901" height="676" loading="lazy" alt="Experience Center di GeoInnovation 2026, 3 Desember 2026"></button><figcaption>Experience Center di GeoInnovation 2026, 3 Desember 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Drone survei yang dipamerkan di Trimble Transform Indonesia 2026"><img src="assets/foto/trimble-drone.jpg" width="901" height="676" loading="lazy" alt="Drone survei yang dipamerkan di Trimble Transform Indonesia 2026"></button><figcaption>Drone survei yang dipamerkan di Trimble Transform Indonesia 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Sesi alur kerja fabrikasi di Trimble Transform Indonesia 2026"><img src="assets/foto/trimble-sesi.jpg" width="1190" height="860" loading="lazy" alt="Sesi alur kerja fabrikasi di Trimble Transform Indonesia 2026"></button><figcaption>Sesi alur kerja fabrikasi di Trimble Transform Indonesia 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Demo digital twin di GeoInnovation 2026"><img src="assets/foto/geo-digital-twin.jpg" width="901" height="676" loading="lazy" alt="Demo digital twin di GeoInnovation 2026"></button><figcaption>Demo digital twin di GeoInnovation 2026</figcaption></figure>
+        <figure><button type="button" data-foto="Latihan Oriented Imagery di ArcGIS Pro, GeoInnovation 2026"><img src="assets/foto/geo-arcgis-pro.jpg" width="1200" height="566" loading="lazy" alt="Latihan Oriented Imagery di ArcGIS Pro, GeoInnovation 2026"></button><figcaption>Latihan Oriented Imagery di ArcGIS Pro, GeoInnovation 2026</figcaption></figure>
+      </div>
+    </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -70,10 +125,12 @@
     </div>
   </dialog>
 
-  <script src="js/works.js?v=gabung-1"></script>
-  <script src="js/lang-en.js?v=en-15"></script>
+  <script src="js/works.js?v=menu-2"></script>
+  <script src="js/posts.js?v=posting-2"></script>
+  <script src="js/articles.js?v=artikel-2"></script>
+  <script src="js/lang-en.js?v=menu-2"></script>
   <script src="js/kabar.js?v=kabar-2"></script>
-  <script src="js/main.js?v=kabar-2"></script>
+  <script src="js/main.js?v=menu-2"></script>
   <script src="js/lang.js?v=kuliah-1"></script>
 </body>
 </html>
