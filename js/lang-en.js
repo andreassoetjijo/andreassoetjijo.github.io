@@ -14,6 +14,10 @@ document.documentElement.lang = SITE_LANG;
 */
 var LANG_EN = {
   "Anggota": "Member",
+  "Organisasi": "Organization",
+  "Komunitas yang saya ikuti": "Communities I belong to",
+  "Berlaku hingga 21 Oktober 2027": "Valid until 21 October 2027",
+  "Kartu anggota IDTC Andreas Calvin Soetjijo": "IDTC member card of Andreas Calvin Soetjijo",
   "Anggota · Pokja Standar & Interoperabilitas": "Member · Standards & Interoperability Working Group",
   "Kunjungi situs →": "Visit website →",
   "Indonesia Digital Twin Community (IDTC)": "Indonesia Digital Twin Community (IDTC)",
