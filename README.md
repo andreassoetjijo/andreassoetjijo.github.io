@@ -24,6 +24,7 @@ Website statis (HTML, CSS, JavaScript biasa), di-host gratis di GitHub Pages: ht
 - `js/lang-en.js` : terjemahan bahasa Inggris
 - `js/main.js` : kode yang menampilkan kartu karya dan posting (tidak perlu diubah)
 - `assets/` : gambar; foto asli ada di `assets/foto/`, ilustrasi karya ada di `assets/works/`, logo organisasi ada di `assets/logo/`
+- `organization.html` : menu Organisasi (IDTC dan kartu anggota)
 - `workshop.html` : menu Workshop; purwarupanya ada di `workshop/digital-twin/index.html`
 - `software.html` : menu Aplikasi (software yang dipakai, sesuai CV); gayanya di `css/software.css`
 - `sitemap.xml`, `robots.txt` : supaya mudah ditemukan Google
