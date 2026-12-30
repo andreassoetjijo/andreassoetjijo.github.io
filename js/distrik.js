@@ -177,19 +177,24 @@
       k.lapis(2); [-7, -1].forEach(function (x) { [2.6, 6.6].forEach(function (z) { k.box(JT, x, 0.29, z, 0.2, 2.7, 0.2); }); }); k.box(H, -4, 0.29, 2.6, 6, 2.6, 0.14); k.lapis(3); k.box(HJ, -4, 2.99, 4.6, 6.6, 0.18, 4.6); k.box(P, -4, 3.17, 4.6, 6.6, 0.1, 1.4);
       k.lapis(1); k.box(JT, -4, 0.29, 4.4, 4.6, 1, 0.8); k.box(KY, -4, 1.29, 4.4, 4.8, 0.08, 0.95); [-5.6, -4.8, -4].forEach(function (x) { k.cyl(P, x, 1.37, 4.4, 0.22, 0.3); k.bola([KY, MR, KN][Math.round((x + 5.6) / 0.8)], x + 0.35, 1.45, 4.55, 0.24); }); orang(k, -3.6, 3.5, 0); orang(k, -3.6, 5.6, PI);
       [[2.6, 4], [6, 5.2]].forEach(function (p) { meja(k, p[0], p[1], 1.6, 1); kursi(k, p[0], p[1] + 0.9, BR, true); kursi(k, p[0] - 1.3, p[1], OR, false); }); pohon(k, 8, 8, 0.5); pohon(k, 1, 8, 0.5); }
+    ,
+    // 21: analisis lokasi gerai F&B Bandung: resto, lingkaran radius area tangkapan, dan kompetitor
+    function (k) { alas(k); k.lapis(0); [[8, 0x8cc455], [5.4, KN], [2.8, OR]].forEach(function (r, i) { k.cyl(r[1], 0, 0.29, 0, r[0] * 2, 0.04 + i * 0.03, 'r'); }); k.box(AS, 0, 0.29, 2.4, 18, 0.14, 1.3); k.box(AS, -2.6, 0.29, 0, 1.3, 0.145, 19);
+      k.lapis(1); rumah(k, 0.6, -0.8, 3, 2.6, H, MR, 0.4); papan(k, 0.6, 1.3, HJ); [[-6.4, -5.6], [4.6, -6], [6.4, 0], [-6, 5.4], [3.4, 6.2]].forEach(function (p, i) { rumah(k, p[0], p[1], 1.5, 1.7, P, [BR, UG, BR][i % 3]); k.cyl(GL, p[0], 3.1, p[1], 0.08, 0.9); k.bola(BR, p[0], 4.2, p[1], 0.6); });
+      [[-1, -3.4], [3, -2], [-4.6, -1.4], [2, 4.4], [-4, 3.6]].forEach(function (p) { orang(k, p[0], p[1], undefined, 0.42); }); k.at(3.4, 0.43, 2.4, 0, 0.9, function () { B.mobil(k, KN); }); [[-8, -8], [8, -8], [8, 8], [-8, 8]].forEach(function (p) { pohon(k, p[0], p[1], 0.55); }); }
   ];
 
   // lima kolom (menghindari jalan dan sungai), empat baris
   var KOLOM = [-10.2, -6.0, -0.2, 3.55, 10.75], BARIS = [14.5, 18.2, 21.9, 25.6, 29.3];
-  function letak(i) { return i === 20 ? letak21() : [KOLOM[i % 5], BARIS[Math.floor(i / 5)]]; }
-  // petak ke-21 di tengah baris terakhir
-  function letak21() { return [KOLOM[2], BARIS[4]]; }
+  function letak(i) { return i >= 20 ? letak21(i) : [KOLOM[i % 5], BARIS[Math.floor(i / 5)]]; }
+  // petak ke-21 dan ke-22 di baris terakhir
+  function letak21(i) { return [KOLOM[i === 20 ? 2 : 3], BARIS[4]]; }
   window.DISTRIK = {
     jumlah: PETAK.length, letak: letak,
     bangun: function (k, U) {
       PETAK.forEach(function (fn, i) { var p = letak(i); k.grup('p' + i); k.at(p[0], 0, p[1], 0, U, function () { fn(k); }); });
       k.grup('kota');
-      [0, 1, 3, 4].forEach(function (c) { for (var n = 0; n < 6; n++) k.at(KOLOM[c] - 1.2 + (n % 3) * 1.2, 0, BARIS[4] - 0.7 + Math.floor(n / 3) * 1.4, 0, U, function () { B.pohon(k, 0, 0, 0, 0.8 + k.rnd() * 0.5); }); });
+      [0, 1, 4].forEach(function (c) { for (var n = 0; n < 6; n++) k.at(KOLOM[c] - 1.2 + (n % 3) * 1.2, 0, BARIS[4] - 0.7 + Math.floor(n / 3) * 1.4, 0, U, function () { B.pohon(k, 0, 0, 0, 0.8 + k.rnd() * 0.5); }); });
     }
   };
 })();

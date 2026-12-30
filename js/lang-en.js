@@ -608,7 +608,10 @@ var LANG_EN = {
   "Perpustakaan berisi 10 artikel yang saya kerjakan di Pusdatin, ditambah tulisan di Medium.": "A library with the 10 articles I worked on at Pusdatin, plus my Medium writing.",
   "Semua karya di kota": "All works in the city",
   "Proyek jalan & jembatan": "Road & bridge projects",
-  "Mewakili monitoring proyek jalan dan jembatan SBSN. Kabel dengan angkurnya, gelagar baja, balok melintang, pelat lantai, aspal, dan pagar.": "Stands for the SBSN road and bridge project monitoring. Cables with their anchors, steel girders, cross beams, deck slab, asphalt and railings."
+  "Mewakili monitoring proyek jalan dan jembatan SBSN. Kabel dengan angkurnya, gelagar baja, balok melintang, pelat lantai, aspal, dan pagar.": "Stands for the SBSN road and bridge project monitoring. Cables with their anchors, steel girders, cross beams, deck slab, asphalt and railings.",
+  "Analisis Lokasi F&B Bandung": "Bandung F&B Location Analysis",
+  "F&B Bandung": "Bandung F&B",
+  "Gerai dengan lingkaran area tangkapan, kompetitor, dan akses jalan: laporan analisis lokasi grup F&B di Kota Bandung.": "Outlet with catchment rings, competitors and road access: a location analysis report for an F&B group in Bandung."
 };
 /* Judul kecil di samping judul bagian: di versi Inggris diganti ke bahasa Indonesia */
 var LANG_EN_SMALL = { "About": "Tentang", "Skills": "Keahlian", "Software": "Aplikasi", "Works": "Karya", "Publications & highlights": "Publikasi & kegiatan", "LinkedIn posts": "Posting LinkedIn", "Photos": "Dokumentasi", "Articles": "Artikel", "Project summary": "Ringkasan proyek", "Contact": "Kontak" };
