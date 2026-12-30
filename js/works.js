@@ -21,6 +21,22 @@
 */
 const WORKS = [
   {
+    title: "Site Selection Gerai Minuman Specialty & Pastry di 15 Kota",
+    org: "mapid",
+    year: "2026",
+    category: "GIS",
+    summary: "Analisis pemilihan lokasi untuk gerai minuman specialty dan pastry berharga terjangkau yang nyaman untuk bekerja atau belajar, memakai GEO MAPID, 6–11 November 2026.",
+    impact: ["15 kota dianalisis dalam 6 hari", "75 titik rekomendasi (5 per kota)", "Tiap titik dinilai dari kondisi area, penggunaan lahan, infrastruktur sekitar, dan risiko bencana"],
+    tags: ["GEO MAPID", "Site Selection", "Spatial Analysis"],
+    image: "assets/foto/site-selection-jaksel.jpg",
+    photos: [
+      ["assets/foto/site-selection-jaksel.jpg", "Contoh hasil klasifikasi grid: Jakarta Selatan, 276 grid dalam 5 kelas kesesuaian"],
+      ["assets/foto/site-selection-sampul.jpg", "Sampul laporan GEO MAPID Assisted"]
+    ],
+    link: "",
+    linkLabel: ""
+  },
+  {
     title: "Scan to BIM Gedung Kementerian PU",
     org: "pu",
     year: "2025–2026",
