@@ -286,6 +286,21 @@ const WORKS = [
     ]
   },
   {
+    title: "Survei Sampah & Limbah B3 Jakarta Utara",
+    org: "dlh",
+    year: "2023",
+    category: "Planning",
+    summary: "Survei lapangan untuk Dinas Lingkungan Hidup DKI Jakarta: sampling sampah dan limbah B3, survei warga, serta evaluasi fasilitas pengelolaan sampah di Jakarta Utara.",
+    impact: ["10 hari survei lapangan, 16–25 Oktober 2023", "Responden dari kawasan berpendapatan rendah, menengah, dan tinggi"],
+    tags: ["Survei Lapangan", "Sampling", "Limbah B3"],
+    image: "assets/foto/dlh-1.jpg",
+    photos: [
+      ["assets/foto/dlh-1.jpg", "Tim survei di Rumah Maggot RW 17, Pegangsaan Dua, Kelapa Gading, Oktober 2023"]
+    ],
+    link: "",
+    linkLabel: ""
+  },
+  {
     title: "Kajian Evaluasi Proyek Strategis Nasional dengan Perda RTRW dan RDTR",
     org: "kemendagri",
     year: "2022",

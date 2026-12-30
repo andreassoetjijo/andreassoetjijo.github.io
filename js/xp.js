@@ -7,6 +7,7 @@
     'Sep 2024 – Sep 2026': [['mapid-kelas-2', 'Pemateri kebencanaan MAPID Academy'], ['smart-sampul', 'Kelas Smart Infrastructure', 1], ['mapid-kelas-1', 'Kelas tematik MAPID Academy'], ['smart-puconnect', 'Materi digital twin', 1]],
     'Mar 2025': [['bluscape-mentoring', 'Mentoring karier BluScape', 1]],
     'Nov 2023 – Mei 2024': [['parkir-zona', 'Peta zona parkir Jakarta', 1], ['survei-off-street', 'Survei parkir off-street Dukuh Atas', 1], ['parkir-on-street', 'Peta parkir on-street Jakarta', 1], ['survei-akses', 'Survei akses parkir Dukuh Atas', 1]],
+    'Okt 2023': [['dlh-1', 'Foto bersama di Rumah Maggot RW 17 Pegangsaan Dua']],
     'Jun – Agu 2022': [['psn-sebaran', 'Sebaran PSN per provinsi', 1], ['psn-banten', 'PSN di Provinsi Banten', 1], ['psn-rdtr', 'Sebaran RDTR per provinsi', 1], ['psn-tahap', 'Tahap pengerjaan proyek', 1]]
   };
   var diam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
