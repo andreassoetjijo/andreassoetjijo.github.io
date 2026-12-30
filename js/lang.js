@@ -32,7 +32,7 @@
 
   var D = LANG_EN, S = window.LANG_EN_SMALL || {};
   var RULES = [
-    [/^Lihat (\d+) gambar$/, function (m) { return 'See ' + m[1] + ' images'; }],
+    [/^Lihat (\d+) gambar$/, function (m) { return 'See ' + m[1] + (m[1] === '1' ? ' image' : ' images'); }],
     [/^Buka (\d+) gambar: (.+)$/, function (m) { return 'Open ' + m[1] + ' images: ' + (D[m[2]] || m[2]); }],
     [/^Buka (\d+) slide: (.+)$/, function (m) { return 'Open ' + m[1] + ' slides: ' + m[2]; }],
     [/^PDF, (\d+) halaman$/, function (m) { return 'PDF, ' + m[1] + ' pages'; }],
