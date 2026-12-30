@@ -59,7 +59,15 @@ const WORKS = [
     summary: "Purwarupa dashboard web untuk navigasi dalam gedung, tampilan 3D, dan pelaporan kerusakan fasilitas di kawasan Kementerian PU.",
     impact: [],
     tags: ["Web GIS", "Digital Twin", "Facility Management"],
-    image: "assets/works/routing.jpg",
+    image: "assets/foto/routing-1.jpg",
+    photos: [
+      ["assets/foto/routing-1.jpg", "Menu utama dashboard Routing & Facility Management"],
+      ["assets/foto/routing-2.jpg", "Tampilan 3D luar gedung kawasan"],
+      ["assets/foto/routing-3.jpg", "Routing indoor dalam tampilan 3D"],
+      ["assets/foto/routing-4.jpg", "Modul Facility Management: daftar dan kondisi aset"],
+      ["assets/foto/routing-5.jpg", "Modul laporan kerusakan fasilitas"],
+      ["assets/foto/routing-6.jpg", "Simulasi hunian gedung pada malam hari"]
+    ],
     link: "workshop.html",
     linkLabel: "Coba purwarupanya"
   },
@@ -79,6 +87,49 @@ const WORKS = [
     ],
     link: "",
     linkLabel: ""
+  },
+  {
+    title: "ISF 2026: Masa Depan Infrastruktur Berkelanjutan",
+    year: "2026",
+    category: "Acara",
+    summary: "Hadir di hari kedua Indonesia International Sustainability Forum, 7 Oktober 2026, terutama sesi Kemenko Infrastruktur tentang tanggul laut Pantura, solusi berbasis alam, dan sistem air terpadu.",
+    impact: ["Rencana perlindungan pesisir 575 km dipaparkan di sesi ini"],
+    tags: ["Sustainability", "Infrastructure", "AI"],
+    image: "assets/foto/isf-1.jpg",
+    photos: [
+      ["assets/foto/isf-1.jpg", "Indonesia International Sustainability Forum 2026, sesi utama"],
+      ["assets/foto/isf-2.jpg", "Paparan: air sebagai inti ketahanan"],
+      ["assets/foto/isf-3.jpg", "Paparan: keberlanjutan dalam membangun kota dan infrastruktur"],
+      ["assets/foto/isf-4.jpg", "Paparan: investasi yang memberi nilai jangka panjang"],
+      ["assets/foto/isf-5.jpg", "Peta perlindungan pesisir Pantura Jawa"],
+      ["assets/foto/isf-6.jpg", "Rencana tanggul laut Pantura Jawa sepanjang 575 km"],
+      ["assets/foto/isf-7.jpg", "Paparan ketahanan air"],
+      ["assets/foto/isf-8.jpg", "Paparan infrastruktur dan ketahanan jangka panjang"],
+      ["assets/foto/isf-9.jpg", "Kampanye Ayo Muliakan Sungai"],
+      ["assets/foto/isf-10.jpg", "Maket kota di area ISF 2026"],
+      ["assets/foto/isf-11.jpg", "Robot humanoid di ISF 2026"],
+      ["assets/foto/isf-12.jpg", "Area pameran ISF 2026"]
+    ],
+    link: "https://lnkd.in/p/g2AiUfJY",
+    linkLabel: "Baca post LinkedIn"
+  },
+  {
+    title: "BricsCAD Solution Event",
+    year: "2026",
+    category: "Acara",
+    summary: "Mewakili Pusdatin Kementerian PU pada acara BricsCAD dari ACA Pacific di Satrio Tower, 15 April 2026: TIN surface, alignment, grading, cut and fill, dan konversi point cloud ke model 3D.",
+    impact: [],
+    tags: ["BricsCAD", "BIM", "Civil Survey"],
+    image: "assets/foto/bricscad-1.jpg",
+    photos: [
+      ["assets/foto/bricscad-1.jpg", "BricsCAD Solution Event di Satrio Tower, 15 April 2026"],
+      ["assets/foto/bricscad-2.jpg", "Pemaparan BricsCAD oleh ACA Pacific"],
+      ["assets/foto/bricscad-3.jpg", "Peserta BricsCAD Solution Event"],
+      ["assets/foto/bricscad-4.jpg", "Demo pengolahan data di BricsCAD"],
+      ["assets/foto/bricscad-5.jpg", "Materi BricsCAD dari ACA Pacific"]
+    ],
+    link: "https://lnkd.in/p/grFTwrqV",
+    linkLabel: "Baca post LinkedIn"
   },
   {
     title: "Moderator Lomba BIM 2026 Kementerian PU",
@@ -213,6 +264,47 @@ const WORKS = [
     ]
   },
   {
+    title: "Monitoring Proyek dengan Drone, UNIPI",
+    year: "2025",
+    category: "Acara",
+    summary: "Monitoring dan evaluasi Direktorat Jenderal Prasarana Strategis memakai drone DJI Mavic 3 Pro pada proyek gedung UNIPI.",
+    impact: ["Menghasilkan SOP pemantauan real-time dengan drone"],
+    tags: ["Drone", "Monitoring", "SOP"],
+    image: "assets/foto/drone-1.jpg",
+    photos: [
+      ["assets/foto/drone-1.jpg", "Tim monitoring dan drone di proyek gedung UNIPI"],
+      ["assets/foto/drone-2.jpg", "Pengoperasian drone di lapangan"],
+      ["assets/foto/drone-3.jpg", "Peninjauan progres gedung"],
+      ["assets/foto/drone-4.jpg", "Tim monitoring di lokasi proyek"],
+      ["assets/foto/drone-5.jpg", "Menyimak hasil rekaman drone"],
+      ["assets/foto/drone-6.jpg", "Rekaman drone ditayangkan di ruang rapat"],
+      ["assets/foto/drone-7.jpg", "Rapat monitoring dan evaluasi"],
+      ["assets/foto/drone-8.jpg", "Diskusi hasil monitoring"],
+      ["assets/foto/drone-9.jpg", "Paparan proyek di ruang rapat"],
+      ["assets/foto/drone-10.jpg", "Rapat di kantor proyek"]
+    ],
+    link: "https://lnkd.in/p/gVRzvwcV",
+    linkLabel: "Baca post LinkedIn"
+  },
+  {
+    title: "Monitoring Proyek Jalan dan Jembatan, Ditjen Bina Marga",
+    year: "2025",
+    category: "Planning",
+    summary: "Satu tahun sebagai Project Management Assistant di Subdirektorat Anggaran: memantau dan mengevaluasi proyek jalan dan jembatan, terutama yang dibiayai SBSN.",
+    impact: [],
+    tags: ["Project Management", "Budgeting", "SBSN"],
+    image: "assets/foto/binamarga-1.jpg",
+    photos: [
+      ["assets/foto/binamarga-1.jpg", "Pemantauan lapangan proyek jalan"],
+      ["assets/foto/binamarga-2.jpg", "Kunjungan lapangan bersama tim"],
+      ["assets/foto/binamarga-3.jpg", "Rapat koordinasi di Kementerian PU, April 2025"],
+      ["assets/foto/binamarga-4.jpg", "Bersama tim di Direktorat Jenderal Bina Marga"],
+      ["assets/foto/binamarga-5.jpg", "Di kantor Direktorat Jenderal Bina Marga"]
+    ],
+    link: "https://lnkd.in/p/gvTPUhQh",
+    linkLabel: "Baca post LinkedIn"
+  },
+  {
     title: "Redesain Kawasan Kebon Jeruk, Bandung (Tugas Akhir)",
     year: "2023",
     category: "Planning",
@@ -229,66 +321,7 @@ const WORKS = [
       ["assets/foto/kebonjeruk-halte.jpg", "Halte bus"]
     ],
     link: "",
-    linkLabel: ""
-  },
-  {
-    title: "Setupatok Hills: Perancangan Taman Wisata",
-    year: "2022",
-    category: "Planning",
-    summary: "Perancangan kawasan rekreasi dan olahraga berbasis edukasi di utara Waduk Setupatok. Tugas kelompok 6 orang, mata kuliah Perancangan Kota ITB.",
-    impact: ["Tapak seluas 3,05 hektare", "10 zona dan fasilitas dirancang"],
-    tags: ["Urban Design", "Site Plan", "3D"],
-    image: "assets/foto/setupatok-kawasan.jpg",
-    photos: [["assets/foto/setupatok-kawasan.jpg", "Visualisasi 3D kawasan Setupatok Hills"]],
-    link: "",
-    linkLabel: ""
-  },
-  {
-    title: "Exquisite Residence: Rencana Tapak Perumahan",
-    year: "2021",
-    category: "Planning",
-    summary: "Rencana tapak perumahan menengah di Serang, lengkap dengan hierarki jalan dan sarana lingkungan. Studio Perencanaan Tapak Perumahan ITB.",
-    impact: ["Struktur 1 pusat, 3 subpusat, 9 pusat lingkungan", "3 tipe rumah, skala peta 1:1.000"],
-    tags: ["Site Plan", "Housing", "AutoCAD"],
-    image: "assets/foto/exquisite-tapak.jpg",
-    photos: [["assets/foto/exquisite-tapak.jpg", "Peta rencana tapak Exquisite Residence, Serang"]],
-    link: "",
-    linkLabel: ""
-  },
-  {
-    title: "Kajian Risiko Tsunami Kabupaten Sukabumi",
-    year: "2021",
-    category: "Planning",
-    summary: "Analisis bahaya, kerentanan, kapasitas, dan jalur evakuasi tsunami di Palabuhanratu dan Simpenan. Tugas kelompok ITB.",
-    impact: ["2 kecamatan dianalisis", "Waktu tiba 24 menit, genangan 3,7 meter", "Usulan 74 rambu evakuasi dan 39 rambu TEA"],
-    tags: ["Disaster Risk", "GIS", "Evacuation"],
-    image: "assets/foto/tsunami-evakuasi.jpg",
-    photos: [["assets/foto/tsunami-evakuasi.jpg", "Peta jalur evakuasi tsunami"], ["assets/foto/tsunami-risiko.jpg", "Peta risiko bencana tsunami"], ["assets/foto/tsunami-genangan.jpg", "Peta zona kerendaman tsunami"]],
-    link: "",
-    linkLabel: ""
-  },
-  {
-    title: "Konsolidasi Lahan Kelurahan Ciroyom, Bandung",
-    year: "2021",
-    category: "Planning",
-    summary: "Penataan permukiman padat lewat konsolidasi lahan dan rumah susun, termasuk perhitungan pembiayaan. Tugas kelompok 6 orang, Pengembangan Lahan ITB.",
-    impact: ["Lahan 5,22 hektare ditata", "600 unit rumah susun direncanakan", "STUP 62%"],
-    tags: ["Land Consolidation", "Housing", "Feasibility"],
-    image: "assets/foto/ciroyom-rancangan.jpg",
-    photos: [["assets/foto/ciroyom-rancangan.jpg", "Rancangan konsolidasi lahan Ciroyom"], ["assets/foto/ciroyom-delineasi.jpg", "Delineasi wilayah konsolidasi"]],
-    link: "",
-    linkLabel: ""
-  },
-  {
-    title: "Pariwisata Pesisir Berkelanjutan di Pantai Ancol",
-    year: "2021",
-    category: "Planning",
-    summary: "Kajian pengembangan wisata pantai Ancol dalam menghadapi kenaikan muka air laut, dengan analisis SWOT dan rekomendasi. Tugas kelompok 5 orang, ITB.",
-    impact: ["Kajian atas ±6,5 km garis pantai", "4 rekomendasi pengembangan"],
-    tags: ["Tourism", "Coastal", "SWOT"],
-    image: "assets/foto/ancol-sampul.jpg",
-    photos: [["assets/foto/ancol-sampul.jpg", "Sampul paparan pariwisata pesisir Pantai Ancol"]],
-    link: "",
-    linkLabel: ""
+    linkLabel: "",
+    links: [["kebon-jeruk-video.html", "Tonton video tapak"], ["assets/laporan/kebonjeruk-paparan-ta.pdf", "Buka paparan tugas akhir (PDF)"]]
   }
 ];
