@@ -30,6 +30,7 @@ var LANG_EN = {
   "Menilai kesiapan Alun-alun Bandung sebagai kawasan TOD dari regulasi, rute transportasi, pedestrian, dan parkir.": "Is Bandung’s city square ready to be a TOD area? Regulation, transit routes, walkways and parking.",
   "Pejalan kaki, parkir, dan kemacetan di Jalan Braga serta uji coba bebas kendaraan.": "Pedestrians, parking and congestion on Braga Street, and the vehicle-free trial.",
   "Perkembangan bus kota dan penataan transportasi terpadu di Cekungan Bandung.": "How city buses and integrated transport planning have developed in the Bandung Basin.",
+  "Semua bidang": "All fields", "GIS & Data": "GIS & Data", "Perencanaan Wilayah & Kota": "Urban & Regional Planning", "Pembicara & Acara": "Speaking & Events",
   "Organisasi": "Organization",
   "Komunitas yang saya ikuti": "Communities I belong to",
   "Berlaku hingga 21 Oktober 2027": "Valid until 21 October 2027",
@@ -218,7 +219,7 @@ var LANG_EN = {
   "Di luar pekerjaan utama, saya aktif sebagai trainer dan mentor di MAPID Academy, membagikan ilmu analisis geospasial kepada peserta dari berbagai latar belakang. Saya tertarik pada Urban Digital Twin, smart infrastructure, dan pembangunan kota yang berkelanjutan.": "Alongside my main work, I am a trainer and mentor at MAPID Academy, teaching geospatial analysis to learners from many backgrounds. I am interested in Urban Digital Twins, smart infrastructure and sustainable urban development.",
   "Andreas Calvin Soetjijo berbicara dengan mikrofon di acara GeoInnovation 2026": "Andreas Calvin Soetjijo speaking at GeoInnovation 2026",
   "Buka halaman pengalaman": "Open the experience page",
-  "ArcGIS / ArcMap, ArcGIS Enterprise, MAPID, digitasi, site selection, pemetaan tematik.": "ArcGIS / ArcMap, ArcGIS Enterprise, MAPID, digitising, site selection, thematic mapping.",
+  "ArcGIS / ArcMap, ArcGIS Enterprise, MAPID, digitasi, pemetaan tematik.": "ArcGIS / ArcMap, ArcGIS Enterprise, MAPID, digitising, thematic mapping.",
   "Rencana tata ruang, urban design, perencanaan transportasi, AutoCAD, SketchUp.": "Spatial planning, urban design, transport planning, AutoCAD, SketchUp.",
   "Monitoring proyek, pelaporan kinerja, koordinasi pemangku kepentingan dan vendor.": "Project monitoring, performance reporting, stakeholder and vendor coordination.",
   "Saring karya": "Filter works", "Semua": "All", "Acara": "Events", "Ilustrasi": "Illustration",
@@ -478,7 +479,9 @@ var LANG_EN = {
   "Kirim email": "Send email",
   "GIS, BIM, perencanaan kota, dan aplikasi yang saya pakai": "GIS, BIM, urban planning, and the software I use",
   "Proyek lengkap dengan gambarnya, artikel, posting LinkedIn, dan dokumentasi": "Projects with pictures, articles, LinkedIn posts, and photos",
-  "Kirim pesan lewat WhatsApp atau email": "Send a message by WhatsApp or email"
+  "Kirim pesan lewat WhatsApp atau email": "Send a message by WhatsApp or email",
+  "Analisis pemilihan lokasi berbasis data spasial dan overlay peta.": "Choosing locations using spatial data and map overlays.",
+  "Membersihkan dan merapikan data sebelum dianalisis dan dipetakan.": "Cleaning and tidying data before analysis and mapping."
 };
 /* Judul kecil di samping judul bagian: di versi Inggris diganti ke bahasa Indonesia */
 var LANG_EN_SMALL = { "About": "Tentang", "Skills": "Keahlian", "Software": "Aplikasi", "Works": "Karya", "Publications & highlights": "Publikasi & kegiatan", "LinkedIn posts": "Posting LinkedIn", "Photos": "Dokumentasi", "Articles": "Artikel", "Project summary": "Ringkasan proyek", "Contact": "Kontak" };

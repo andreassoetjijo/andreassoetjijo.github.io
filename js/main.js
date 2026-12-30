@@ -283,5 +283,15 @@
   links.addEventListener('click', function () { links.classList.remove('open'); toggle.setAttribute('aria-expanded', false); });
 
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  var thn = document.getElementById('year'); if (thn) thn.textContent = new Date().getFullYear();
 })();
+
+// Tutup pilihan unduhan saat klik di luar, memilih, atau menekan Escape
+['click', 'keydown'].forEach(function (jenis) {
+  document.addEventListener(jenis, function (e) {
+    if (jenis === 'keydown' && e.key !== 'Escape') return;
+    document.querySelectorAll('.unduh[open]').forEach(function (d) {
+      if (jenis === 'keydown' || !d.contains(e.target) || e.target.closest('a')) d.open = false;
+    });
+  });
+});

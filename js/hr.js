@@ -52,10 +52,11 @@ var KPI = [
       h2: "GIS & BIM Analyst with a background in urban planning and infrastructure project management",
       facts: [
         ["Full-time experience", "2 years 7 months at the Ministry of Public Works (May 2024 – Dec 2026)"],
+        ["Internship experience", "9 months: ITDP Indonesia (Nov 2023 – May 2024) and the Ministry of Home Affairs (Jun – Aug 2022)"],
         ["Latest role", "Spatial Data Analysis Assistant (GIS & BIM), Pusdatin, Ministry of Public Works"],
         ["Education", "Bachelor's in Urban and Regional Planning, Institut Teknologi Bandung"],
-        ["Core skills", "ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, drone survey, TLS, LiDAR and disaster risk mapping"],
-        ["Languages", "Indonesian, English (fluent)"],
+        ["Core skills", "ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, drone survey, TLS, LiDAR, disaster risk mapping, site selection and data cleansing"],
+        ["Languages", "Indonesian, English (fluent), Mandarin, German (learning)"],
         ["Based in", "Jakarta"],
         ["Status", "Open to collaboration in GIS, BIM and infrastructure planning"]
       ],
