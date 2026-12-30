@@ -315,7 +315,7 @@
   function ukur() { W = host.clientWidth || 1; H = host.clientHeight || 1; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, jalan ? 1.5 : 2)); renderer.setSize(W, H, false); mata.aspect = W / H; mata.updateProjectionMatrix(); gambar(); }
 
   /* ---------- mode jalan kaki ---------- */
-  var diri = { x: 6.4, z: 34, arah: 0, dongak: 0 }, tekan = {}, hud = document.getElementById('jalan-hud'), ajak = document.getElementById('jalan-ajak'), dalam = -1;
+  var diri = { x: 5.4, z: 40, arah: 0, dongak: 0 }, tekan = {}, hud = document.getElementById('jalan-hud'), ajak = document.getElementById('jalan-ajak'), dalam = -1;
   function tawar(i) {
     var t = TEMPAT[i]; ajak.querySelector('h3').textContent = t[1]; ajak.querySelector('a').href = tautan(t); ajak.hidden = false; tekan = {};
   }
@@ -348,7 +348,7 @@
   });
   var mulaiBtn = document.getElementById('mulai-jalan');
   function masuk() {
-    if (pilih >= 0) tutup(); jalan = true; dalam = -1; diri.x = 6.4; diri.z = 34; diri.arah = 0; diri.dongak = 0; tekan = {};
+    if (pilih >= 0) tutup(); jalan = true; dalam = -1; diri.x = 5.4; diri.z = 40; diri.arah = 0; diri.dongak = 0; tekan = {};
     host.classList.add('jalan'); document.body.classList.add('sedang-jalan'); hud.hidden = false; ajak.hidden = true;
     scene.background = new T.Color(0xcfeaf5); scene.fog = new T.Fog(0xcfeaf5, 90, 330); ukur(); lanjut(); hud.querySelector('.jalan-keluar').focus({ preventScroll: true });
   }
