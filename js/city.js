@@ -52,6 +52,13 @@
   [[0x2b7a9b, -4.15, -0.42, 0.17], [0x2b7a9b, 1.15, -0.4, 0.17]].forEach(function (p, i) { pipaTepi(p[0], p[1], p[2], p[3], i); });
   [[0xc9744c, -1.75, -0.52, 0.26, 0], [0xffc526, -1.4, -0.36, 0.1, 0], [0xf08a4b, -4.5, -0.34, 0.08, 0], [0x6b5b95, -4.62, -0.34, 0.08, 0], [0xc9744c, -1.3, -0.52, 0.26, 1], [0xffc526, 1.45, -0.36, 0.1, 1], [0xf08a4b, -1.62, -0.34, 0.08, 1]].forEach(function (p) { pipaTepi(p[0], p[1], p[2], p[3], p[4]); });
 
+  /* ---------- perluasan selatan: distrik karya ---------- */
+  [[TIMBER, -1.4, 0.3, 25.4], [0xf1efe6, -1.1, 0.24, 25], [0xcfc7b4, -0.86, 0.16, 25], [0xb99b74, -0.7, 0.22, 25], [0xa07f57, -0.48, 0.24, 25], [0x86653f, -0.24, 0.1, 25], [LAWN, -0.14, 0.14, 25]].forEach(function (l) { put(l[0], 0, l[1], 22, l[3], l[2], l[3] - 6); });
+  put(0x52b7d3, 7.2, -0.01, 22, 3.2, 0.035, 19); [5.55, 8.85].forEach(function (x) { put(0xb9bfb4, x, 0, 22, 0.1, 0.09, 19); });
+  put(0x8d9793, -3, -0.02, 22, 1.66, 0.05, 19); rata(ROAD, -3, 0, 22, 1.5, 0.042, 19); B.deret(12.8, 31.2, 0.62, function (z) { rata(WHITE, -3, 0.042, z, 0.035, 0.012, 0.32); });
+  [16.35, 20.05, 23.75, 27.45].forEach(function (z) { rata(PATH, -8.1, 0, z, 8.4, 0.045, 0.22); rata(PATH, 1.65, 0, z, 7.6, 0.045, 0.22); });
+  if (window.DISTRIK) window.DISTRIK.bangun(k, U);
+
   /* ---------- sungai dan tepiannya ---------- */
   var KIRI = [[4.6, -12.5], [5.6, -6], [4.2, -3], [5.2, 0], [6.2, 4], [4.4, 8], [5.6, 12.5]], river = new T.Shape();
   river.moveTo(4.6, -12.5); river.bezierCurveTo(5.6, -6, 4.2, -3, 5.2, 0); river.bezierCurveTo(6.2, 4, 4.4, 8, 5.6, 12.5);
@@ -230,9 +237,11 @@
   for (var fl = 0; fl < 6; fl++) { URAI.bim[fl] = [0, fl * 3.4, 0, 0.1, 0.9]; URAI.bim[10 + fl] = [0, fl * 3.4, 6.5, 0.2, 1]; } URAI.bim[20] = [0, 21.5, 0, 0, 0.8];
   // kamera: pusat, setengah lebar, setengah tinggi, saat utuh dan saat terurai penuh
   var LIHAT = {
-    kota: [[0, 1.75, 0, 17.9, 12.9]], joglo: [[-5.95, 0.6, 10.35, 1.5, 1.05], [-5.85, 1.2, 10.45, 2.4, 2.15]], tiny: [[-9.75, 0.45, 10.3, 1.35, 0.95], [-9.65, 0.85, 10.35, 1.9, 1.6]],
+    kota: [[0, 1.2, 9.4, 26.4, 16.6]], joglo: [[-5.95, 0.6, 10.35, 1.5, 1.05], [-5.85, 1.2, 10.45, 2.4, 2.15]], tiny: [[-9.75, 0.45, 10.3, 1.35, 0.95], [-9.65, 0.85, 10.35, 1.9, 1.6]],
     bim: [[1.1, 1.9, -5.6, 4.1, 3.7], [1.1, 3.4, -5.2, 5.2, 5.6]], stasiun: [[1.0, 1.5, 7.6, 3.6, 2.6], [1.0, 2.1, 7.6, 3.9, 3.3]], jembatan: [[6.6, 1.6, 0, 3.4, 2.9], [6.6, 1.7, 0, 3.4, 3.1]], drone: [[0, 5.3, 3.4, 1.5, 1.2]]
   };
+  // petak distrik karya: atap dan dinding terangkat saat dibuka
+  if (window.DISTRIK) for (var pi = 0; pi < window.DISTRIK.jumlah; pi++) { var lt = window.DISTRIK.letak(pi); if ([0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 19, 20].indexOf(pi) >= 0) URAI['p' + pi] = { 2: [0, 5, 0, 0.2, 1], 3: [0, 10, 0, 0, 0.8] }; LIHAT['p' + pi] = [[lt[0], 0.6, lt[1], 2.6, 2.1], [lt[0], 1.3, lt[1], 2.8, 2.7]]; }
   function halus(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
   function urai(nama, e) {
     var g = GRUP[nama], u = URAI[nama]; if (!g || !u) return;
@@ -259,7 +268,7 @@
 
   /* ---------- kamera isometrik dan label ---------- */
   var cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 400), base = PI / 4, turn = 0, W = 1, H = 1;
-  var view = { x: 0, y: 1.75, z: 0, half: 17.9, tall: 12.9, top: 27 }, buka = null, e = 0, eTuju = 0, zoom = 1, maju = 1, dari = null;
+  var view = { x: 0, y: 1.2, z: 9.4, half: 26.4, tall: 16.6, top: 27 }, buka = null, e = 0, eTuju = 0, zoom = 1, maju = 1, dari = null;
   var pins = [].slice.call(host.querySelectorAll('[data-at]')).map(function (el) {
     var p = el.dataset.at.split(',').map(Number); return { el: el, p: new T.Vector3(p[0], p[1], p[2]), v: new T.Vector3(), l: 0 };
   });
@@ -308,7 +317,7 @@
     host.classList.toggle('buka', !!nama);
     drone.visible = !nama || nama === 'drone'; bus.visible = nama !== 'jembatan'; mobil.forEach(function (g) { g.visible = bus.visible; });
     if (nama) { GRUP[nama].baut.forEach(function (m) { m.visible = true; }); var b = LIHAT[nama][1] || LIHAT[nama][0]; bayang(b[0], b[1], b[2], Math.max(b[3], b[4]) * 1.5 + 1); }
-    else bayang(0, 0, 0, 19);
+    else bayang(0, 0, 9.4, 28);
     if (still) { maju = 1; e = eTuju; if (nama) urai(nama, e); renderer.shadowMap.needsUpdate = true; pandang(1); }
     if (!on) { draw(); play(true); } kabar();
   }
@@ -349,7 +358,7 @@
   canvas.addEventListener('pointermove', function (ev) { if (drag) { turn = drag.t - (ev.clientX - drag.x) * 0.008; if (!on) draw(); } });
   ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { drag = null; }); });
 
-  bayang(0, 0, 0, 19);
+  bayang(0, 0, 9.4, 28);
   if (SHOT) {
     window.city = { T: T, world: world, view: view, draw: draw, step: step, size: size, light: light, bayang: bayang, urai: urai, grup: GRUP, jumlah: jumlah, renderer: renderer, setTurn: function (v) { turn = v; }, setClock: function (v) { clock = v; }, lihat: function (a, z) { ['x', 'y', 'z', 'half', 'tall', 'top'].forEach(function (n, i) { if (a[i] !== undefined) view[n] = a[i]; }); zoom = z || 1; }, drone: drone, cone: cone, train: train, bus: bus };
     step(0); view.x = 0; light(); size(); return;
@@ -372,10 +381,16 @@
     var p = ev.target.closest('.pin'); if (!p) return;
     asal = p; var d = p.dataset; judul.textContent = d.judul; ket.textContent = d.ket; panel.hidden = false;
     geser.value = 0; baris.hidden = !URAI[d.fokus]; fokus(d.fokus);
-    hitung.textContent = GRUP[d.fokus].n.toLocaleString('id-ID') + ' komponen'; taut.hidden = !d.cat; if (d.cat) { taut.href = 'works.html?cat=' + d.cat; taut.textContent = 'Lihat karya ' + d.cat; }
+    hitung.textContent = GRUP[d.fokus].n.toLocaleString('id-ID') + ' komponen'; taut.hidden = !(d.cat || d.karya || d.taut);
+    if (d.karya) { taut.href = 'works.html?karya=' + encodeURIComponent(d.karya); taut.textContent = 'Lihat karya terkait'; }
+    else if (d.taut) { taut.href = d.taut; taut.textContent = 'Baca artikelnya'; }
+    else if (d.cat) { taut.href = 'works.html?cat=' + d.cat; taut.textContent = 'Lihat karya ' + d.cat; }
     panel.querySelector('.kupas-tutup').focus({ preventScroll: true });
     if (innerWidth <= 860) host.scrollIntoView({ block: 'start' });
   });
+  // daftar semua karya di bawah model: sama dengan memilih labelnya
+  var daftar = document.getElementById('daftar-kota');
+  if (daftar) { daftar.hidden = false; daftar.addEventListener('click', function (ev) { var b = ev.target.closest('[data-pilih]'); if (!b) return; var p = host.querySelector('.pin[data-fokus="' + b.dataset.pilih + '"]'); if (p) { if (buka) tutup(); p.click(); asal = b; host.scrollIntoView({ block: 'center' }); } }); }
   geser.addEventListener('input', function () { eTuju = e = geser.value / 100; urai(buka, e); renderer.shadowMap.needsUpdate = true; if (!on) { pandang(1); draw(); } });
   panel.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
