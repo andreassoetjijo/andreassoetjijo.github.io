@@ -102,10 +102,10 @@
 
   function terapkan() {
     render(); gambarArtikel(); gambarPost();
-    document.querySelectorAll('#highlights li[data-org], #photos figure[data-org]').forEach(function (el) {
+    document.querySelectorAll('#highlights li[data-org], #medium article[data-org], #photos figure[data-org]').forEach(function (el) {
       el.hidden = !cocok(el.getAttribute('data-org'), el.getAttribute('data-tahun'), el.getAttribute('data-bidang'));
     });
-    ['highlights', 'photos'].forEach(function (id) {
+    ['highlights', 'medium', 'photos'].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) s.hidden = !s.querySelector('[data-org]:not([hidden])');
     });
