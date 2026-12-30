@@ -211,19 +211,53 @@ h2.judul-bagian { font-size: clamp(2rem, 4vw, 2.8rem); }
 @media (min-width: 1000px) and (max-width: 1500px) { .nav { gap: 10px; padding-inline: 16px; } .nav-links a { padding: 10px 7px; font-size: .94rem; } .brand { font-size: 1.05rem; } }
 @media (min-width: 1000px) and (max-width: 1200px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .card.sorot { scroll-margin-top: 84px; }
-.pin.no::before { height: 12px; }
-.pin.no span { bottom: 12px; display: flex; align-items: center; gap: 6px; padding: 3px; border-radius: 999px; }
-.pin.no i { display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 50%; background: #2f7d5b; color: #fff; font: 700 .72rem/1 "Barlow", sans-serif; }
-.pin.no em { display: none; font-style: normal; padding-right: 8px; }
-.pin.no:hover, .pin.no:focus-visible { z-index: 5; }
-.pin.no:hover em, .pin.no:focus-visible em { display: inline; }
-.daftar-kota { padding: 4px var(--gut) 0 56px; }
-.daftar-kota summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
-.daftar-kota summary::before { content: "▸"; margin-right: 8px; }
-.daftar-kota[open] summary::before { content: "▾"; }
-.daftar-kota ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.daftar-kota button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 .95rem "Barlow", sans-serif; cursor: pointer; }
-.daftar-kota button:hover { background: #ffd65c; color: #10301f; }
-.daftar-kota i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2f7d5b; color: #fff; font: 700 .8rem/1 "Barlow", sans-serif; }
-@media (max-width: 860px) { .daftar-kota { padding-left: var(--gut); } .pin.no i { min-width: 17px; height: 17px; font-size: .62rem; } }
-.pin:not(.no) { z-index: 2; }
+
+
+/* kota karya bundar */
+#city { overflow: hidden; }
+.tanda { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; display: none; }
+.live .tanda { display: block; }
+.tanda::before { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: 16px; background: #10301f; }
+.tanda::after { content: ""; position: absolute; left: -3px; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: #10301f; }
+.tanda-ikon { position: absolute; left: -15px; bottom: 15px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid #2f7d5b; box-shadow: 0 2px 5px rgba(16,48,31,.3); font-size: 16px; line-height: 1; }
+.tanda-ikon i { position: absolute; right: -5px; top: -5px; min-width: 15px; height: 15px; border-radius: 50%; background: #e2574c; color: #fff; font: 700 10px/15px "Barlow", sans-serif; }
+.tanda em { position: absolute; left: 0; bottom: 50px; transform: translateX(-50%); display: none; white-space: nowrap; font-style: normal; font-weight: 600; font-size: .9rem; line-height: 1; padding: 8px 11px; border-radius: 6px; background: #10301f; color: #fff; pointer-events: none; }
+.tanda:hover, .tanda:focus-visible { z-index: 5; outline: 0; }
+.tanda:hover em, .tanda:focus-visible em { display: block; }
+.tanda:hover .tanda-ikon, .tanda:focus-visible .tanda-ikon { background: #ffd65c; }
+.kota-zoom { position: absolute; right: 16px; bottom: 44px; display: flex; flex-direction: column; gap: 6px; }
+.kota-zoom button { width: 40px; height: 40px; border: 0; border-radius: 8px; background: #fff; color: #10301f; font: 700 1.3rem/1 "Barlow", sans-serif; box-shadow: 0 2px 5px rgba(16,48,31,.25); cursor: pointer; }
+#city:not(.live) .kota-zoom, #city.jalan .kota-zoom, #city.jalan .hint, #city.buka .hint { display: none; }
+.city-wrap .bubble { position: absolute; right: 24px; top: 16px; width: min(340px, calc(100% - 48px)); max-height: calc(100% - 32px); overflow: auto; padding: 16px 18px 18px; border-radius: 16px; background: var(--bg); color: var(--ink); box-shadow: var(--shadow); z-index: 8; }
+.bubble[hidden], #jalan-ajak[hidden], #jalan-hud[hidden] { display: none !important; }
+.bubble-x { position: absolute; right: 8px; top: 8px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #10301f; color: #fff; font-size: 1rem; cursor: pointer; }
+.bubble-gambar { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #e4eee2; margin-bottom: 12px; }
+.bubble-gambar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+.bubble-gambar img.tampil { opacity: 1; }
+.bubble h2 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 6px; }
+.bubble-ket { font-size: .98rem; line-height: 1.45; margin: 0 0 12px; }
+.btn-lihat { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #2f7d5b; color: #fff; font-weight: 600; text-decoration: none; }
+.kota-preview { text-align: center; margin: 8px 0 0; }
+#mulai-jalan { min-height: 48px; padding: 0 34px; border: 0; border-radius: 999px; background: #10301f; color: #fff; font: 700 1.1rem "Barlow", sans-serif; cursor: pointer; }
+/* mode jalan kaki: model memenuhi layar */
+body.sedang-jalan { overflow: hidden; }
+body.sedang-jalan .hero { z-index: 100 !important; overflow: visible !important; position: static !important; transform: none !important; }
+#city.jalan { position: fixed !important; inset: 0; width: 100%; height: 100% !important; height: 100dvh !important; min-height: 0; aspect-ratio: auto !important; margin: 0 !important; z-index: 1000; background: #cfeaf5; touch-action: none; }
+#city.jalan canvas { touch-action: none; -webkit-mask-image: none !important; mask-image: none !important; }
+.jalan-keluar { position: absolute; left: 12px; top: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #10301f; color: #fff; font: 600 1rem "Barlow", sans-serif; cursor: pointer; z-index: 6; }
+.jalan-petunjuk { position: absolute; right: 12px; top: 12px; max-width: min(320px, 46vw); margin: 0; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.85); color: #10301f; font-size: .85rem; line-height: 1.3; }
+.jalan-pad { position: absolute; left: 14px; bottom: 16px; display: grid; grid-template-columns: repeat(3, 54px); gap: 6px; z-index: 6; }
+.jalan-pad button { height: 54px; border: 0; border-radius: 12px; background: rgba(255,255,255,.88); color: #10301f; font-size: 1.25rem; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+#jalan-ajak { position: absolute; left: 50%; bottom: 200px; transform: translateX(-50%); width: min(340px, calc(100% - 32px)); padding: 16px 18px; border-radius: 16px; background: #fffaf0; color: #10301f; box-shadow: 0 8px 30px rgba(16,48,31,.35); text-align: center; z-index: 7; }
+#jalan-ajak h3 { margin: 0 0 12px; font-size: 1.2rem; }
+#jalan-ajak .btn-lihat, #jalan-ajak button { width: 100%; min-height: 44px; margin-top: 6px; }
+#jalan-ajak button { border: 2px solid #10301f; border-radius: 999px; background: none; color: #10301f; font: 600 1rem "Barlow", sans-serif; cursor: pointer; }
+@media (max-width: 860px) {
+  .city-wrap #city { aspect-ratio: 5 / 4; min-height: 0; height: auto; }
+  .city-wrap .bubble { position: relative; right: auto; top: auto; width: auto; max-height: none; margin: 10px var(--gut) 0; }
+  .tanda-ikon { left: -11px; bottom: 9px; width: 22px; height: 22px; font-size: 11px; border-width: 1.5px; }
+  .tanda::before { height: 10px; }
+  .tanda-ikon i { min-width: 11px; height: 11px; font-size: 8px; line-height: 11px; }
+  .kota-zoom { display: none; }
+  .city-wrap .hint { display: none; }
+}
