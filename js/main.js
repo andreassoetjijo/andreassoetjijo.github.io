@@ -123,17 +123,17 @@
   // Jumlah karya di kartu perusahaan (beranda)
   document.querySelectorAll('[data-org-n]').forEach(function (el) {
     var n = WORKS.filter(function (w) { return w.org === el.getAttribute('data-org-n'); }).length;
-    el.textContent = window.SITE_LANG === 'id' ? 'Lihat ' + n + ' karya →' : 'See ' + n + (n === 1 ? ' work →' : ' works →');
+    el.textContent = ({ id: 'Lihat ' + n + ' karya →', zh: '查看 ' + n + ' 个作品 →', de: n + (n === 1 ? ' Projekt ansehen →' : ' Projekte ansehen →') })[window.SITE_LANG] || 'See ' + n + (n === 1 ? ' work →' : ' works →');
   });
 
   // Headline di bawah menu, isinya dari js/kabar.js: hanya 31 hari terakhir dan yang akan datang
   var bilah = document.querySelector('.nav');
   if (bilah && typeof KABAR !== 'undefined') {
     var hari = new Date(); hari.setHours(0, 0, 0, 0);
-    var bulan = (window.SITE_LANG === 'id' ? 'Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des' : 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ');
+    var bulan = (({ id: 'Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des', zh: '1月 2月 3月 4月 5月 6月 7月 8月 9月 10月 11月 12月', de: 'Jan Feb März Apr Mai Juni Juli Aug Sept Okt Nov Dez' })[window.SITE_LANG] || 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ');
     var kabar = KABAR.map(function (k) {
       var t = k.tanggal.split('-'), d = new Date(+t[0], t[1] - 1, +t[2]);
-      return { k: k, umur: Math.round((hari - d) / 864e5), tgl: (k.hanyaBulan ? '' : +t[2] + ' ') + bulan[t[1] - 1] + ' ' + t[0] };
+      return { k: k, umur: Math.round((hari - d) / 864e5), tgl: window.SITE_LANG === 'zh' ? t[0] + '年' + (+t[1]) + '月' + (k.hanyaBulan ? '' : +t[2] + '日') : (k.hanyaBulan ? '' : +t[2] + (window.SITE_LANG === 'de' ? '. ' : ' ')) + bulan[t[1] - 1] + ' ' + t[0] };
     }).filter(function (x) { return x.umur <= 31; }).sort(function (x, y) { return x.umur - y.umur; }).slice(0, 4);
     if (kabar.length) bilah.insertAdjacentHTML('afterend', '<nav class="kabar" aria-label="Kabar bulan ini">' + kabar.map(function (x) {
       return '<a href="' + esc(x.k.link) + '">' + (x.k.gambar ? '<img src="' + esc(x.k.gambar) + '" width="360" height="192" alt="">' : '') +
@@ -272,7 +272,7 @@
       var en = window.SITE_LANG !== 'id';
       this.href = cara === 'wa'
         ? 'https://wa.me/6287786562030?text=' + encodeURIComponent(teks)
-        : 'mailto:andreas.soetjijo@gmail.com?subject=' + encodeURIComponent(en ? 'Message from your website' : 'Pesan dari website') + '&body=' + encodeURIComponent(teks);
+        : 'mailto:andreas.soetjijo@gmail.com?subject=' + encodeURIComponent({ zh: '来自您网站的留言', de: 'Nachricht von Ihrer Website' }[window.SITE_LANG] || (en ? 'Message from your website' : 'Pesan dari website')) + '&body=' + encodeURIComponent(teks);
     });
   });
 

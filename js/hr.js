@@ -35,6 +35,8 @@ var KPI = [
   { role: "magang", jenis: "skala", val: 30, suf: "+", lbl: "Rapat pemerintah pusat dan daerah dilaporkan", det: "Kementerian Dalam Negeri, 2022", en: ["Central and regional government meetings reported", "Ministry of Home Affairs, 2022"] }
 ];
 
+var KPI_MULTI = {"Budget absorbed faster than the year before": {"zh": ["预算执行快于上年", "截至第三季度多执行 1.48 万亿印尼盾（2024 年 8.05 万亿，2023 年 6.57 万亿）"], "de": ["Budget schneller abgerufen als im Vorjahr", "Bis zum 3. Quartal 1,48 Billionen IDR mehr abgerufen (8,05 Bio. 2024, 6,57 Bio. 2023)"]}, "Packages condensed into one monthly report": {"zh": ["工程包汇总为一份月报", "领导只需阅读一份绩效报告即可决策"], "de": ["Pakete in einem Monatsbericht gebündelt", "Die Leitung entscheidet anhand eines einzigen Leistungsberichts"]}, "To judge 11 finalists of the BIM Competition 2026": {"zh": ["完成 BIM 大赛 2026 的 11 支决赛队伍评审", "当天完成主持和评委最终评分汇总"], "de": ["Für die Bewertung von 11 Finalisten des BIM-Wettbewerbs 2026", "Moderation und Jurywertung am selben Tag"]}, "Construction packages finished on time": {"zh": ["施工包按期完工", "监控的 245 个 SBSN 道路与桥梁工程包中 214 个，2024 年"], "de": ["Baupakete termingerecht fertig", "214 von 245 überwachten SBSN-Straßen- und Brückenpaketen, 2024"]}, "SBSN 2025 packages with complete documents": {"zh": ["2025 年 SBSN 工程包文件齐全", "截至 2025 年 3 月，148 个中 135 个就绪"], "de": ["SBSN-Pakete 2025 mit vollständigen Unterlagen", "135 von 148 Paketen bereit (März 2025)"]}, "Ministry buildings modelled in BIM": {"zh": ["栋公共工程部建筑完成 BIM 建模", "Autodesk Revit，用于数字资产管理"], "de": ["Ministeriumsgebäude in BIM modelliert", "Autodesk Revit, für digitales Anlagenmanagement"]}, "Learners mentored until they published their analysis": {"zh": ["学员在指导下发布了自己的分析", "6 期 MAPID Academy，2025 年 1 月至 2026 年 9 月"], "de": ["Lernende bis zur eigenen Veröffentlichung betreut", "6 Jahrgänge der MAPID Academy, Januar 2025 bis September 2026"]}, "Budget of monitored packages": {"zh": ["受监控工程包预算", "2024 年 SBSN 组合，每月向领导报告"], "de": ["Budget der überwachten Pakete", "SBSN-Portfolio 2024, monatlich an die Leitung berichtet"]}, "Articles published": {"zh": ["篇已发表文章", "2025 年 5 篇、2026 年 5 篇，主题为 BIM、CDE 和数字孪生"], "de": ["Veröffentlichte Artikel", "5 in 2025 und 5 in 2026 zu BIM, CDE und digitalen Zwillingen"]}, "Drone, TLS and LiDAR survey sites": {"zh": ["个无人机、TLS 与 LiDAR 测量地点", "UNIPI 校园建设与 Ciawi 大坝资产管理"], "de": ["Orte mit Drohnen-, TLS- und LiDAR-Vermessung", "Bau des UNIPI-Campus und Anlagenmanagement Ciawi-Damm"]}, "Participants in the Smart Infrastructure thematic class": {"zh": ["智慧基础设施专题课学员", "担任主讲，2026 年 3 月 28–29 日"], "de": ["Teilnehmende im Themenkurs Smart Infrastructure", "Als Hauptreferent, 28.–29. März 2026"]}, "Provinces mapped for National Strategic Projects": {"zh": ["个省份完成国家战略项目制图", "内政部，2022 年"], "de": ["Provinzen für nationale strategische Projekte kartiert", "Innenministerium, 2022"]}, "Central and regional government meetings reported": {"zh": ["场中央与地方政府会议报告", "内政部，2022 年"], "de": ["Sitzungen von Zentral- und Regionalregierung protokolliert", "Innenministerium, 2022"]}};
+
 (function () {
   var T = {
     id: {
@@ -64,19 +66,44 @@ var KPI = [
       head: ["Measured impact", "KPI terukur"],
       note: "Figures are taken from performance reports and work documents for each role."
     }
+    ,
+    zh: {
+      roles: { utama: "重点", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "实习", semua: "全部（" + KPI.length + "）" },
+      roleName: { binamarga: "项目管理官，公路总司", pusdatin: "GIS 与 BIM，公共工程部 Pusdatin", mapid: "培训师与导师，MAPID", magang: "实习生，内政部" },
+      link: "查看相关作品 →", baca: "阅读文章 →", pre: { "Rp": "印尼盾 " }, suf: { " poin": " 个百分点", " hari": " 天", " T": " 万亿" }, dot: ".",
+      grup: { efisiensi: ["效率", "更快、更精简的工作"], capaian: ["达成情况", "已交付的成果"], skala: ["工作规模", "所处理工作的体量"] },
+      tag: "个人速览",
+      h2: "GIS 与 BIM 分析师，具有城市规划与基础设施项目管理背景",
+      facts: [["全职经验", "公共工程部 2 年 7 个月（2024 年 5 月 – 2026 年 12 月）"], ["实习经验", "9 个月：ITDP Indonesia（2023 年 11 月 – 2024 年 5 月）和内政部（2022 年 6–8 月）"], ["最近职位", "公共工程部 Pusdatin 空间数据分析助理（GIS 与 BIM）"], ["学历", "万隆理工学院城市与区域规划学士"], ["核心技能", "ArcGIS、ArcGIS Enterprise、Autodesk Revit、AutoCAD、SketchUp、无人机测量、TLS、LiDAR、灾害风险制图、选址与数据清洗"], ["语言", "印尼语、英语（流利）、普通话、德语（学习中）"], ["所在地", "雅加达"], ["状态", "欢迎在 GIS、BIM 和基础设施规划领域合作"]],
+      btns: ["查看完整经历", "打印概要"],
+      head: ["量化成果", "KPI terukur"],
+      note: "数字取自各职位的绩效报告和工作文件。"
+    },
+    de: {
+      roles: { utama: "Highlights", binamarga: "Bina Marga", pusdatin: "Pusdatin PU", mapid: "MAPID", magang: "Praktikum", semua: "Alle (" + KPI.length + ")" },
+      roleName: { binamarga: "Project Management Officer, Generaldirektion Straßenbau", pusdatin: "GIS & BIM, Pusdatin, Ministerium für öffentliche Arbeiten", mapid: "Trainer & Mentor, MAPID", magang: "Praktikant, Innenministerium" },
+      link: "Zugehörige Arbeit ansehen →", baca: "Artikel lesen →", pre: { "Rp": "IDR " }, suf: { " poin": " Pkt.", " hari": " Tag", " T": " Bio." }, dot: ",",
+      grup: { efisiensi: ["Effizienz", "Arbeit, die schneller oder schlanker wurde"], capaian: ["Zielerreichung", "Gelieferte Ergebnisse"], skala: ["Umfang", "Größe der bearbeiteten Aufgaben"] },
+      tag: "Profil auf einen Blick",
+      h2: "GIS- & BIM-Analyst mit Hintergrund in Stadtplanung und Infrastruktur-Projektmanagement",
+      facts: [["Vollzeiterfahrung", "2 Jahre und 7 Monate im Ministerium für öffentliche Arbeiten (Mai 2024 – Dez. 2026)"], ["Praktika", "9 Monate: ITDP Indonesia (Nov. 2023 – Mai 2024) und Innenministerium (Juni – Aug. 2022)"], ["Letzte Position", "Assistent Geodatenanalyse (GIS & BIM), Pusdatin"], ["Ausbildung", "Bachelor in Stadt- und Regionalplanung, Institut Teknologi Bandung"], ["Kernkompetenzen", "ArcGIS, ArcGIS Enterprise, Autodesk Revit, AutoCAD, SketchUp, Drohnenvermessung, TLS, LiDAR, Risikokartierung, Standortwahl und Datenbereinigung"], ["Sprachen", "Indonesisch, Englisch (fließend), Mandarin, Deutsch (lernend)"], ["Wohnort", "Jakarta"], ["Status", "Offen für Zusammenarbeit in GIS, BIM und Infrastrukturplanung"]],
+      btns: ["Gesamte Erfahrung", "Überblick drucken"],
+      head: ["Messbare Wirkung", "KPI terukur"],
+      note: "Die Zahlen stammen aus Leistungsberichten und Arbeitsunterlagen der jeweiligen Position."
+    }
   };
   var grid = document.getElementById('kpi-grid'), tabs = document.getElementById('kpi-tabs');
   if (!grid || !tabs) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var active = 'utama';
-  var lang = window.SITE_LANG === 'id' ? 'id' : 'en';
+  var lang = T[window.SITE_LANG] ? window.SITE_LANG : 'en';
   // Bahasa mengikuti tombol EN | ID di bilah atas (js/lang-en.js)
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(n, dec) { return n.toFixed(dec || 0).replace('.', T[lang].dot); }
 
   function card(k) {
-    var L = T[lang], lbl = lang === 'en' && k.en ? k.en[0] : k.lbl, det = lang === 'en' && k.en ? k.en[1] : k.det;
+    var L = T[lang], asing = lang !== 'id' && (k[lang] || (KPI_MULTI[k.en && k.en[0]] || {})[lang] || k.en), lbl = asing ? asing[0] : k.lbl, det = asing ? asing[1] : k.det;
     var pre = k.pre ? (L.pre[k.pre] || k.pre) : '';
     var suf = k.suf ? (L.suf[k.suf] || k.suf) : '';
     var bar = k.bar != null ? '<div class="bar"><i data-w="' + k.bar + '"></i></div>' : '';
@@ -138,8 +165,8 @@ var KPI = [
     };
   }
   function applyLang() {
-    var E = T.en, en = lang === 'en';
-    sec.setAttribute('lang', en ? 'en' : 'id');
+    var en = lang !== 'id', E = T[lang] || T.en;
+    sec.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang);
     q('.hr-tag').innerHTML = en ? esc(E.tag) : saved.tag;
     q('h2').textContent = en ? E.h2 : saved.h2;
     [].forEach.call(sec.querySelectorAll('.hr-facts div'), function (d, i) {
@@ -158,7 +185,7 @@ var KPI = [
   sw.className = 'hr-lang';
   sw.setAttribute('role', 'group');
   sw.setAttribute('aria-label', 'Bahasa / Language');
-  sw.innerHTML = '<button type="button" data-lang="id" lang="id">ID</button><button type="button" data-lang="en" lang="en">EN</button>';
+  sw.innerHTML = '<button type="button" data-lang="id" lang="id">ID</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="de" lang="de">DE</button>';
   if (left) {
     snap();
     left.insertBefore(sw, left.firstChild);

@@ -1,10 +1,10 @@
 /* Bahasa situs: Inggris bawaan, Indonesia lewat tombol ID (atau ?lang=id). Dipakai js/hr.js dan js/lang.js. */
 var SITE_LANG = (function () {
-  var m = /[?&]lang=(en|id)\b/.exec(location.search), l = m && m[1];
+  var m = /[?&]lang=(en|id|zh|de)\b/.exec(location.search), l = m && m[1];
   try { if (l) localStorage.setItem('site-lang', l); else l = localStorage.getItem('site-lang'); } catch (e) {}
-  return l === 'id' ? 'id' : 'en';
+  return l === 'id' || l === 'zh' || l === 'de' ? l : 'en';
 })();
-document.documentElement.lang = SITE_LANG;
+document.documentElement.lang = SITE_LANG === 'zh' ? 'zh-CN' : SITE_LANG;
 
 /*
   TERJEMAHAN INGGRIS (English translation)
