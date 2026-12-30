@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workshop – Andreas Calvin Soetjijo</title>
-  <meta name="description" content="Workshop of Andreas Calvin Soetjijo: a live test project on digital twin, facility management and area routing that you can try in the browser.">
+  <meta name="description" content="Workshop of Andreas Calvin Soetjijo: live test projects (digital twin with facility management, and a project finance dashboard) that you can try in the browser.">
   <meta name="author" content="Andreas Calvin Soetjijo">
   <link rel="canonical" href="https://andreassoetjijo.github.io/workshop.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Workshop – Andreas Calvin Soetjijo">
-  <meta property="og:description" content="Workshop of Andreas Calvin Soetjijo: a live test project on digital twin, facility management and area routing that you can try in the browser.">
+  <meta property="og:description" content="Workshop of Andreas Calvin Soetjijo: live test projects (digital twin with facility management, and a project finance dashboard) that you can try in the browser.">
   <meta property="og:url" content="https://andreassoetjijo.github.io/workshop.html">
   <meta property="og:image" content="https://andreassoetjijo.github.io/assets/og-image.png?v=lod400-1">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=kota3d-1" type="image/svg+xml">
   <script>/* Tahan tampilan sampai bahasa terpasang (js/lang.js), paling lama 2,5 detik */
     document.documentElement.classList.add('tunggu'); setTimeout(function () { document.documentElement.classList.remove('tunggu'); }, 2500);</script>
-  <link rel="stylesheet" href="css/style.css?v=workshop-2">
+  <link rel="stylesheet" href="css/style.css?v=workshop-3">
   <link rel="stylesheet" href="css/hr.css?v=proyek-1">
   <link rel="stylesheet" href="css/theme.css?v=pastel-3">
 </head>
@@ -41,15 +41,22 @@
   <main id="workshop">
     <section class="section">
       <h1>Workshop</h1>
-      <div class="uji">
-        <div>
+      <div class="uji-grid">
+        <article class="uji-kartu">
           <h2>Testing: digital twin, facility management, dan routing area</h2>
           <p>Pilot project yang saya buat untuk uji coba. Bisa langsung dicoba di bawah ini: rute dalam gedung, tampilan 3D, aset, laporan kerusakan, sampai simulasi bencana.</p>
           <p class="note">Semua datanya dummy. Ini bukan layanan resmi Kementerian Pekerjaan Umum.</p>
-        </div>
-        <a class="btn" href="workshop/digital-twin/index.html" target="_blank" rel="noopener">Buka layar penuh</a>
+          <a class="btn" href="workshop/digital-twin/index.html" target="_blank" rel="noopener">Buka layar penuh</a>
+          <iframe class="uji-layar" src="workshop/digital-twin/index.html" title="Pilot project digital twin, facility management, dan routing area" loading="lazy" allow="geolocation; fullscreen"></iframe>
+        </article>
+        <article class="uji-kartu">
+          <h2>Testing: dashboard keuangan proyek</h2>
+          <p>Dashboard untuk memantau keuangan proyek rumah: pemasukan, pengeluaran material, gaji pekerja, bukti pembayaran, serta unduh Excel dan PDF.</p>
+          <p class="note">Nama proyek dan seluruh angkanya dummy.</p>
+          <a class="btn" href="workshop/keuangan/index.html" target="_blank" rel="noopener">Buka layar penuh</a>
+          <iframe class="uji-layar" src="workshop/keuangan/index.html" title="Dashboard keuangan proyek (data dummy)" loading="lazy"></iframe>
+        </article>
       </div>
-      <iframe class="uji-layar" src="workshop/digital-twin/index.html" title="Pilot project digital twin, facility management, dan routing area" loading="lazy" allow="geolocation; fullscreen"></iframe>
     </section>
   </main>
 
@@ -59,7 +66,7 @@
     <a href="#top">Kembali ke atas</a>
   </footer>
 
-  <script src="js/lang-en.js?v=en-15"></script>
+  <script src="js/lang-en.js?v=en-17"></script>
   <script src="js/kabar.js?v=kabar-2"></script>
   <script src="js/main.js?v=kabar-2"></script>
   <script src="js/lang.js?v=kuliah-1"></script>
