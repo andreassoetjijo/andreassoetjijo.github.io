@@ -611,7 +611,31 @@ var LANG_EN = {
   "Mewakili monitoring proyek jalan dan jembatan SBSN. Kabel dengan angkurnya, gelagar baja, balok melintang, pelat lantai, aspal, dan pagar.": "Stands for the SBSN road and bridge project monitoring. Cables with their anchors, steel girders, cross beams, deck slab, asphalt and railings.",
   "Analisis Lokasi F&B Bandung": "Bandung F&B Location Analysis",
   "F&B Bandung": "Bandung F&B",
-  "Gerai dengan lingkaran area tangkapan, kompetitor, dan akses jalan: laporan analisis lokasi grup F&B di Kota Bandung.": "Outlet with catchment rings, competitors and road access: a location analysis report for an F&B group in Bandung."
+  "Gerai dengan lingkaran area tangkapan, kompetitor, dan akses jalan: laporan analisis lokasi grup F&B di Kota Bandung.": "Outlet with catchment rings, competitors and road access: a location analysis report for an F&B group in Bandung.",
+  "Kota 3D bundar berisi satu adegan untuk tiap karya": "Circular 3D city with one scene for each work",
+  "Kota bundar berisi adegan tiap karya": "Circular city with a scene for each work",
+  "Geser untuk memutar, pilih ikon untuk membuka": "Drag to rotate, pick an icon to open",
+  "✕ Keluar preview": "✕ Exit preview",
+  "WASD atau panah untuk berjalan, geser layar untuk melihat": "WASD or arrows to walk, drag the screen to look",
+  "Putar kiri": "Turn left",
+  "Putar kanan": "Turn right",
+  "Maju": "Forward",
+  "Mundur": "Back",
+  "Geser kiri": "Step left",
+  "Geser kanan": "Step right",
+  "Pilihan di bangunan": "Building options",
+  "Lihat pekerjaan": "View work",
+  "Rincian karya": "Work details",
+  "Lihat Detail": "View details",
+  "Gedung Kelas A: Smart Infrastructure": "Classroom A: Smart Infrastructure",
+  "Gedung Kelas B: Kebencanaan": "Classroom B: Disaster Management",
+  "Gedung Kelas C: Mentor Karier BluScape": "Classroom C: BluScape Career Mentoring",
+  "Reformasi Parkir Jakarta": "Jakarta Parking Reform",
+  "TOD Kebon Jeruk": "Kebon Jeruk TOD",
+  "Risiko Tsunami Sukabumi": "Sukabumi Tsunami Risk",
+  "Drone & LiDAR: UNIPI dan Bendungan Ciawi": "Drone & LiDAR: UNIPI and Ciawi Dam",
+  "Scan to BIM Gedung PU": "Scan to BIM, PU Buildings",
+  "Monitoring Jalan & Jembatan SBSN": "SBSN Road & Bridge Monitoring"
 };
 /* Judul kecil di samping judul bagian: di versi Inggris diganti ke bahasa Indonesia */
 var LANG_EN_SMALL = { "About": "Tentang", "Skills": "Keahlian", "Software": "Aplikasi", "Works": "Karya", "Publications & highlights": "Publikasi & kegiatan", "LinkedIn posts": "Posting LinkedIn", "Photos": "Dokumentasi", "Articles": "Artikel", "Project summary": "Ringkasan proyek", "Contact": "Kontak" };
