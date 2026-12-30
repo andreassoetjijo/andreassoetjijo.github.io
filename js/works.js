@@ -21,6 +21,22 @@
 */
 const WORKS = [
   {
+    title: "Analisis Lokasi Gerai Grup F&B di Kota Bandung",
+    org: "mapid",
+    year: "2026",
+    category: "GIS",
+    summary: "Laporan analisis lokasi untuk grup F&B Indonesia yang menaungi jaringan resto dan kafe masakan Indonesia, bakso, dan ayam. Mencakup area tangkapan, demografi dan target pasar, POI, aksesibilitas dan lalu lintas, serta kompetisi.",
+    impact: ["Laporan 79 halaman", "Area tangkapan dianalisis pada radius 500 m, 1 km, 2 km dan isokron 5, 10, 15 menit", "Ditutup dengan ringkasan eksekutif serta kekuatan dan risiko utama lokasi"],
+    tags: ["Site Selection", "Catchment Area", "Isochrone", "Competitor Analysis"],
+    image: "assets/foto/fnb-bandung-kompetitor.jpg",
+    photos: [
+      ["assets/foto/fnb-bandung-kompetitor.jpg", "Persebaran kompetitor langsung dalam isokron 15 menit"],
+      ["assets/foto/fnb-bandung-tenant.jpg", "Persebaran tenant makanan dan minuman di Kota Bandung"]
+    ],
+    link: "",
+    linkLabel: ""
+  },
+  {
     title: "Site Selection Gerai Minuman Specialty & Pastry di 15 Kota",
     org: "mapid",
     year: "2026",
