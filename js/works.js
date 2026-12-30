@@ -87,9 +87,17 @@ const WORKS = [
     summary: "Memandu sesi presentasi finalis dari bidang jalan, bendungan, dan gedung, serta menyusun rekap skor akhir juri.",
     impact: ["11 finalis dipandu dalam satu hari penjurian"],
     tags: ["BIM", "Public Speaking"],
-    image: "assets/works/hall.jpg",
-    link: "",
-    linkLabel: ""
+    image: "assets/foto/lomba-bim-1.jpg",
+    photos: [
+      ["assets/foto/lomba-bim-1.jpg", "Foto bersama di Lomba BIM PU 2026, 26 November 2026"],
+      ["assets/foto/lomba-bim-2.jpg", "Sesi presentasi finalis Lomba BIM 2026"],
+      ["assets/foto/lomba-bim-3.jpg", "Juri menyimak paparan finalis Lomba BIM 2026"],
+      ["assets/foto/lomba-bim-4.jpg", "Persiapan paparan finalis Lomba BIM 2026"],
+      ["assets/foto/lomba-bim-5.jpg", "Diskusi saat sesi Lomba BIM 2026"],
+      ["assets/foto/lomba-bim-6.jpg", "Foto bersama tim penyelenggara Lomba BIM PU 2026"]
+    ],
+    link: "https://lnkd.in/p/gDGTsK_8",
+    linkLabel: "Baca post LinkedIn"
   },
   {
     title: "Smart Infrastructure: Spatial Analytics, Disaster Risk, and the Future of Digital Twin",
