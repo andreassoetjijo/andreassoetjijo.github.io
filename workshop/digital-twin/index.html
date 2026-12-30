@@ -188,7 +188,7 @@ nav button,#rail button i,.tl i{position:relative}.tl i{display:inline-block}
 <aside id="side"><p class="mut">Pilih menu di atas untuk memulai.</p></aside><div id="ask" onclick="if(event.target==this)askX()"></div></main>
 <div id="md"><div><b id="mdt"></b><div id="mdi"></div><canvas id="mdc" width="480" height="260"></canvas><p class="mut" id="mdu"></p><button onclick="closeCam()">Tutup</button></div></div>
 <div id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/vendor/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),V3=THREE.Vector3,H=3.4,OX={A:0,B:60},FL=['B1','L1','L2','L3','L4','L5','L6','L7','L8'];
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
@@ -383,7 +383,7 @@ function rot(d){const a=S.cur;a.r+=d;a.g.rotation.y=a.r}
 function toWh(id){const a=AS.find(x=>x.id==id);a.wh=true;a.g.visible=false;S.cur=null;S.edit=false;toast('Dipindahkan ke Gudang');vis();render()}
 function lapor(id){const a=AS.find(x=>x.id==id);S.rf={jenis:'Barang rusak',room:a.room,aset:id};go('rp')}
 /* ===== Laporan ===== */
-const PIC={Budi:'budi@pu.go.id',Doni:'doni@pu.go.id',Siti:'siti@pu.go.id'},SC={'Belum Diproses':'#d9381e','Diproses':'#e0a000','Selesai':'#2f8f5b'},SO={'Belum Diproses':0,'Diproses':1,'Selesai':2},VO={Parah:0,Sedang:1,Ringan:2};
+const PIC={Budi:'budi@contoh.id',Doni:'doni@contoh.id',Siti:'siti@contoh.id'},SC={'Belum Diproses':'#d9381e','Diproses':'#e0a000','Selesai':'#2f8f5b'},SO={'Belum Diproses':0,'Diproses':1,'Selesai':2},VO={Parah:0,Sedang:1,Ringan:2};
 const paneLbl=id=>{const p=PNL.find(x=>x.id==id);return p?`Gedung ${p.b} · ${FL[p.f]} · Kaca ${p.n}`:'-'},locOf=r=>r.pane?paneLbl(r.pane):RB(r.room).full;
 function rfSet(k,v){S.rf=Object.assign({jenis:'Barang rusak',room:'',aset:'',pane:''},S.rf||{});S.rf[k]=v;if(k=='room')S.rf.aset='';render()}
 function rpPanel(){const f=Object.assign({jenis:'Barang rusak',room:'',aset:'',pane:''},S.rf||{}),L=RP.slice().sort((a,b)=>S.rs=='tgl'?b.tgl.localeCompare(a.tgl):S.rs=='st'?SO[a.st]-SO[b.st]:VO[a.sev]-VO[b.sev]),jw=f.jenis.startsWith('Jendela');
