@@ -89,15 +89,17 @@
       terapkan();
     });
     urutkan(tanya.get('urut') === 'bidang' ? 'bidang' : 'tahun');
-    if (karya) WORKS.some(function (w) {
+    // Ditunda sampai semua penyiapan selesai: kartu digambar ulang sekali lagi setelah ini
+    if (karya) setTimeout(function () { WORKS.some(function (w) {
       if (w.title.indexOf(karya) !== 0) return false;
       var kartu = Array.prototype.filter.call(grid.querySelectorAll('.card'), function (c) { return c.getAttribute('data-judul').indexOf(karya) === 0 || c.getAttribute('data-judul') === (window.LANG_EN || {})[w.title]; })[0];
       if (!kartu) return false;
       kartu.classList.add('sorot');
-      addEventListener('load', function () { kartu.scrollIntoView({ block: 'center', behavior: 'instant' }); });
+      var gulir = function () { kartu.scrollIntoView({ block: kartu.offsetHeight > innerHeight - 140 ? 'start' : 'center', behavior: 'instant' }); };
+      if (document.readyState === 'complete') gulir(); else addEventListener('load', gulir);
       setTimeout(function () { kartu.classList.remove('sorot'); }, 4000);
       return true;
-    });
+    }); }, 0);
   }
 
   function terapkan() {
