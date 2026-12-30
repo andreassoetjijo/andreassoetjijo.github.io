@@ -13,6 +13,8 @@ document.documentElement.lang = SITE_LANG;
   Kalau menambah karya baru di js/works.js, tambahkan juga terjemahan judul, ringkasan, dan capaiannya di sini.
 */
 var LANG_EN = {
+  "Anggota": "Member",
+  "Indonesia Digital Twin Community (IDTC)": "Indonesia Digital Twin Community (IDTC)",
   "Okt 2023": "Oct 2023",
   "Dinas Lingkungan Hidup Provinsi DKI Jakarta": "Jakarta Provincial Environment Agency",
   "hari survei lapangan": "days of field survey",
