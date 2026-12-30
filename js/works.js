@@ -191,7 +191,7 @@ const WORKS = [
     year: "2026",
     category: "Acara",
     summary: "Pembicara kelas tematik MAPID Academy lewat Zoom, 28–29 Maret 2026. Materinya analisis dampak bencana terhadap infrastruktur dengan GEO MAPID dan SIGI PU, sampai pengenalan digital twin.",
-    impact: ["77 slide materi untuk kelas dua hari", "30 peserta"],
+    impact: ["30 peserta", "77 slide materi untuk kelas dua hari"],
     tags: ["GEO MAPID", "SIGI PU", "Digital Twin", "Public Speaking"],
     image: "assets/foto/smart-sampul.jpg",
     photos: [
@@ -208,8 +208,8 @@ const WORKS = [
     org: "mapid",
     year: "2025",
     category: "Acara",
-    summary: "Materi kelas tematik MAPID Academy tentang peta yang dibutuhkan sebelum, saat, dan setelah bencana, 29 Juni 2025.",
-    impact: ["7 jenis peta dibahas untuk 3 tahap bencana: pra, saat, dan pascabencana"],
+    summary: "Pembicara kelas tematik MAPID Academy tentang peta yang dibutuhkan sebelum, saat, dan setelah bencana, 29 Juni 2025.",
+    impact: ["10 peserta", "7 jenis peta dibahas untuk 3 tahap bencana: pra, saat, dan pascabencana"],
     tags: ["Disaster Mapping", "GIS", "MAPID Academy", "Public Speaking"],
     image: "assets/foto/mapid-kelas-2.jpg",
     photos: [
