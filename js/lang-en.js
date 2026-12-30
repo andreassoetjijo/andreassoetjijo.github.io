@@ -57,7 +57,7 @@ var LANG_EN = {
   "peserta dilatih analisis geospasial": "learners trained in geospatial analysis", "artikel diterbitkan": "articles published",
   "Unduh CV (PDF)": "Download CV (PDF)", "Hubungi saya": "Contact me", "Foto Andreas Calvin Soetjijo": "Photo of Andreas Calvin Soetjijo",
   "Bukti dalam angka": "Proof in numbers",
-  "Organisasi tempat saya bekerja dan belajar": "Organisations I have worked and studied with", "Pernah bekerja dan belajar bersama": "Worked and studied with",
+  "Organisasi tempat saya bekerja dan belajar": "Organisations I have worked and studied with", "Perusahaan dan Institusi": "Companies and Institutions",
   "Kementerian Pekerjaan Umum": "Ministry of Public Works", "Pusdatin · Ditjen Bina Marga": "Pusdatin · Directorate General of Highways",
   "Magang analis": "Analyst intern", "Magang transportasi": "Transport intern", "Trainer & mentor": "Trainer & mentor",
   "Dinas Lingkungan Hidup DKI Jakarta": "Jakarta Environment Agency", "Surveyor proyek": "Project surveyor",
