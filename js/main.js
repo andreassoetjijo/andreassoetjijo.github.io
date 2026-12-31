@@ -317,7 +317,8 @@
       return fetch("https://abacus.jasoncameron.dev/" + (sudah ? "get" : "hit") + "/andreassoetjijo.github.io/" + k[1])
         .then(function (r) { if (r.status === 404) return { value: 0 }; if (!r.ok) throw r.status; return r.json(); });
     })).then(function (d) {
-      p.textContent = "Pengunjung hari ini: " + d[0].value + " \u00b7 Bulan ini: " + d[1].value;
+      var t = { id: ["Pengunjung hari ini", "Bulan ini"], en: ["Visitors today", "This month"], zh: ["今日访客", "本月"], de: ["Besucher heute", "Diesen Monat"] }[window.SITE_LANG] || ["Visitors today", "This month"];
+      p.textContent = t[0] + ": " + d[0].value + " \u00b7 " + t[1] + ": " + d[1].value;
       p.hidden = false;
     }).catch(function () {});
   }
