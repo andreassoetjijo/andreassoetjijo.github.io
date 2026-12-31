@@ -53,6 +53,21 @@ const WORKS = [
     linkLabel: ""
   },
   {
+    title: "Pelatihan MAPID 1-on-1: Site Selection untuk Ekspansi Outlet F&B",
+    org: "mapid",
+    year: "2026",
+    category: "GIS",
+    summary: "Sesi 1-on-1 selama 2 jam untuk perusahaan minuman di Kalimantan Selatan: fitur utama MAPID, site selection, dan site analysis untuk ekspansi outlet di Metropolitan Banjar Bakula.",
+    impact: ["Materi: fitur utama, alur analisis lokasi, site selection, site analysis, dan toolbox", "Penjelasan dinilai jelas dan baik", "Masukan klien: fitur kolaborasi langsung di aplikasi dan tampilan kompetitor per area"],
+    tags: ["GEO MAPID", "Site Selection", "Site Analysis", "Training"],
+    image: "assets/foto/mapid-banjar-peta.jpg",
+    photos: [
+      ["assets/foto/mapid-banjar-peta.jpg", "Peta site selection Kota Banjarmasin di MAPID"]
+    ],
+    link: "",
+    linkLabel: ""
+  },
+  {
     title: "Scan to BIM Gedung Kementerian PU",
     org: "pu",
     year: "2025–2026",

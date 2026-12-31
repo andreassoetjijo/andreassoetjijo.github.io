@@ -643,7 +643,13 @@ var LANG_EN = {
   "Mendukung pemantauan": "Supported monitoring of",
   "12 paket Sekolah Rakyat": "12 Sekolah Rakyat packages",
   "di 4 provinsi dan Multi-Utility Tunnel (MUT) di IKN.": "in 4 provinces and the Multi-Utility Tunnel (MUT) in IKN.",
-  "Ikut mengembangkan Common Data Environment (CDE) untuk koordinasi data proyek.": "Helped develop the Common Data Environment (CDE) for project data coordination."
+  "Ikut mengembangkan Common Data Environment (CDE) untuk koordinasi data proyek.": "Helped develop the Common Data Environment (CDE) for project data coordination.",
+  "Pelatihan MAPID 1-on-1: Site Selection untuk Ekspansi Outlet F&B": "1-on-1 MAPID Training: Site Selection for F&B Outlet Expansion",
+  "Sesi 1-on-1 selama 2 jam untuk perusahaan minuman di Kalimantan Selatan: fitur utama MAPID, site selection, dan site analysis untuk ekspansi outlet di Metropolitan Banjar Bakula.": "A 2-hour 1-on-1 session for a beverage company in South Kalimantan: core MAPID features, site selection and site analysis for outlet expansion in Metropolitan Banjar Bakula.",
+  "Materi: fitur utama, alur analisis lokasi, site selection, site analysis, dan toolbox": "Covered: core features, location analysis workflow, site selection, site analysis and the toolbox",
+  "Penjelasan dinilai jelas dan baik": "The explanation was rated clear and good",
+  "Masukan klien: fitur kolaborasi langsung di aplikasi dan tampilan kompetitor per area": "Client input: in-app live collaboration and a direct view of competitors by area",
+  "Peta site selection Kota Banjarmasin di MAPID": "Site selection map of Banjarmasin City in MAPID",
 };
 /* Judul kecil di samping judul bagian: di versi Inggris diganti ke bahasa Indonesia */
 var LANG_EN_SMALL = { "About": "Tentang", "Skills": "Keahlian", "Software": "Aplikasi", "Works": "Karya", "Publications & highlights": "Publikasi & kegiatan", "LinkedIn posts": "Posting LinkedIn", "Photos": "Dokumentasi", "Articles": "Artikel", "Project summary": "Ringkasan proyek", "Contact": "Kontak" };
