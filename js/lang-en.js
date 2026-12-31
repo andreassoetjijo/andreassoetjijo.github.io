@@ -200,6 +200,8 @@ var LANG_EN = {
   "Terbitan ITDP Indonesia, Juli 2024. Membantu penyusunan dan membuat laporan hasil survei Dukuh Atas.": "Published by ITDP Indonesia, July 2024. Assisted in preparing them and wrote the Dukuh Atas survey report.",
   "Lihat sertifikat": "View certificate", "Lihat surat keterangan": "View employment letter",
   "Surat keterangan kerja Pusdatin Kementerian PU, 16 Desember 2025. Nomor identitas ditutup": "Employment letter, Pusdatin, Ministry of Public Works, 16 December 2025. ID numbers covered",
+  "Surat 2025": "2025 letter", "Surat 2026": "2026 letter",
+  "Surat keterangan kerja Pusdatin Kementerian PU, 11 Desember 2026. Nomor identitas dan alamat ditutup": "Employment letter, Pusdatin, Ministry of Public Works, 11 December 2026. ID numbers and address covered",
   "Surat keterangan kerja freelance MAPID, 4 Oktober 2024. Alamat ditutup": "Freelance employment letter, MAPID, 4 October 2024. Addresses covered",
   "Certificate of Internship, ITDP Indonesia, November 2023 – Mei 2024": "Certificate of Internship, ITDP Indonesia, November 2023 – May 2024",
   "Sertifikat Kuliah Kerja Praktek, Ditjen Bina Pembangunan Daerah, 19 Agustus 2022. Nomor identitas ditutup": "Internship certificate, Directorate General of Regional Development, Ministry of Home Affairs, 19 August 2022. ID numbers covered",
