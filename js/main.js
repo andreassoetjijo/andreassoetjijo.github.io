@@ -297,3 +297,31 @@
     });
   });
 });
+/* Penghitung pengunjung harian & bulanan (layanan gratis Abacus, tanpa akun). */
+(function () {
+  var kaki = document.querySelector(".kaki-kanan") || document.querySelector(".footer");
+  if (!kaki || location.hostname !== "andreassoetjijo.github.io") return;
+  var p = document.createElement("p");
+  p.style.cssText = "font-size:.75rem;opacity:.7;margin:4px 0 0";
+  p.hidden = true;
+  kaki.appendChild(p);
+  function muat() {
+    if (document.hidden) return;
+    var hari = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10); // tanggal WIB
+    Promise.all([["hari", hari], ["bulan", hari.slice(0, 7)]].map(function (k) {
+      var sudah = false;
+      try {
+        sudah = localStorage.getItem("kunjung-" + k[0]) === k[1];
+        if (!sudah) localStorage.setItem("kunjung-" + k[0], k[1]);
+      } catch (e) { sudah = true; }
+      return fetch("https://abacus.jasoncameron.dev/" + (sudah ? "get" : "hit") + "/andreassoetjijo.github.io/" + k[1])
+        .then(function (r) { if (r.status === 404) return { value: 0 }; if (!r.ok) throw r.status; return r.json(); });
+    })).then(function (d) {
+      p.textContent = "Pengunjung hari ini: " + d[0].value + " \u00b7 Bulan ini: " + d[1].value;
+      p.hidden = false;
+    }).catch(function () {});
+  }
+  muat();
+  setInterval(muat, 15000);
+  document.addEventListener("visibilitychange", muat);
+})();
