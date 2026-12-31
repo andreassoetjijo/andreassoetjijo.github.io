@@ -645,7 +645,7 @@ var LANG_EN = {
   "di 4 provinsi dan Multi-Utility Tunnel (MUT) di IKN.": "in 4 provinces and the Multi-Utility Tunnel (MUT) in IKN.",
   "Ikut mengembangkan Common Data Environment (CDE) untuk koordinasi data proyek.": "Helped develop the Common Data Environment (CDE) for project data coordination.",
   "Pelatihan MAPID 1-on-1: Site Selection untuk Ekspansi Outlet F&B": "1-on-1 MAPID Training: Site Selection for F&B Outlet Expansion",
-  "Sesi 1-on-1 selama 2 jam untuk perusahaan minuman di Kalimantan Selatan: fitur utama MAPID, site selection, dan site analysis untuk ekspansi outlet di Metropolitan Banjar Bakula.": "A 2-hour 1-on-1 session for a beverage company in South Kalimantan: core MAPID features, site selection and site analysis for outlet expansion in Metropolitan Banjar Bakula.",
+  "Sesi 1-on-1 selama 2 jam untuk perusahaan minuman di Kalimantan Selatan: fitur utama MAPID, site selection, dan site analysis untuk ekspansi outlet di Metropolitan Banjar Bakula, 10 September 2026.": "A 2-hour 1-on-1 session for a beverage company in South Kalimantan: core MAPID features, site selection and site analysis for outlet expansion in Metropolitan Banjar Bakula, 10 September 2026.",
   "Materi: fitur utama, alur analisis lokasi, site selection, site analysis, dan toolbox": "Covered: core features, location analysis workflow, site selection, site analysis and the toolbox",
   "Penjelasan dinilai jelas dan baik": "The explanation was rated clear and good",
   "Masukan klien: fitur kolaborasi langsung di aplikasi dan tampilan kompetitor per area": "Client input: in-app live collaboration and a direct view of competitors by area",

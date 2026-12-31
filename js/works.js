@@ -57,7 +57,7 @@ const WORKS = [
     org: "mapid",
     year: "2026",
     category: "GIS",
-    summary: "Sesi 1-on-1 selama 2 jam untuk perusahaan minuman di Kalimantan Selatan: fitur utama MAPID, site selection, dan site analysis untuk ekspansi outlet di Metropolitan Banjar Bakula.",
+    summary: "Sesi 1-on-1 selama 2 jam untuk perusahaan minuman di Kalimantan Selatan: fitur utama MAPID, site selection, dan site analysis untuk ekspansi outlet di Metropolitan Banjar Bakula, 10 September 2026.",
     impact: ["Materi: fitur utama, alur analisis lokasi, site selection, site analysis, dan toolbox", "Penjelasan dinilai jelas dan baik", "Masukan klien: fitur kolaborasi langsung di aplikasi dan tampilan kompetitor per area"],
     tags: ["GEO MAPID", "Site Selection", "Site Analysis", "Training"],
     image: "assets/foto/mapid-banjar-peta.jpg",
