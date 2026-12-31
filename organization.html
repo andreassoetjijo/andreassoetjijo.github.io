@@ -50,6 +50,16 @@
       </div>
     </section>
 
+    <section class="section" id="hmp">
+      <style>
+        #hmp .organisasi-logo{width:120px;height:auto;background:#fff;border-radius:12px}
+        #hmp details{margin:6px 0 22px}
+        #hmp summary{cursor:pointer;font-weight:700;text-decoration:underline}
+      </style>
+      <img class="organisasi-logo" src="assets/logo/komisariat.png" width="204" height="192" alt="Komisariat HMP PL ITB">
+      <div id="hmp-isi"></div>
+    </section>
+
     <section class="section sert-grup" id="sert-1">
       <h2 class="judul-bagian">BIM, GIS &amp; Pemetaan</h2>
       <p class="lead">Scan to BIM, pemetaan digital, dan data spasial</p>
@@ -277,6 +287,37 @@
 
   <script src="js/lang-en.js?v=cv2"></script>
   <script src="js/lang-multi.js?v=cv2"></script>
+  <script>
+  (function () {
+    var L = window.SITE_LANG || "en", i = { id: 0, en: 1, zh: 2, de: 3 }[L];
+    function t(a) { return a[i]; }
+    var judul = ["Anggota Luar Biasa HMP PL ITB", "Extraordinary Member of HMP PL ITB", "HMP PL ITB 特别会员", "Außerordentliches Mitglied der HMP PL ITB"];
+    var rekam = ["Rekam Jejak / Previously as", "Previously as", "曾任职务", "Frühere Funktionen"];
+    var lihat = ["Lihat Detail", "View details", "查看详情", "Details ansehen"];
+    var peran = [
+      [["Bendahara Acara MPAK 2021", "Treasurer, MPAK 2021 Event", "MPAK 2021 活动财务负责人", "Schatzmeister, Veranstaltung MPAK 2021"], "Jul – Nov 2022", [
+        ["Menyusun rencana anggaran acara bersama ketua dan divisi terkait", "Prepared the event budget with the chair and related divisions", "与负责人及相关部门共同编制活动预算", "Veranstaltungsbudget mit Leitung und beteiligten Teams erstellt"],
+        ["Mengelola pemasukan dan pengeluaran serta memverifikasi bukti transaksi", "Managed income and expenses and verified transaction records", "管理收支并核对交易凭证", "Einnahmen und Ausgaben verwaltet und Belege geprüft"],
+        ["Menyusun laporan keuangan untuk pertanggungjawaban acara", "Prepared the financial report for event accountability", "编制活动财务报告以供审核交代", "Finanzbericht zur Rechenschaftslegung erstellt"]]],
+      [["Magang Divisi Kebendaharaan · Best Staff Intern", "Treasury Division Intern · Best Staff Intern", "财务部实习成员 · 最佳实习干事", "Praktikum im Finanzressort · Best Staff Intern"], "Okt 2021 – Feb 2022", [
+        ["Membantu pencatatan arus kas himpunan", "Helped record the association's cash flow", "协助记录协会现金流", "Bei der Erfassung des Cashflows der Vereinigung mitgewirkt"],
+        ["Membantu merapikan dan mengarsipkan bukti transaksi", "Helped organise and archive transaction records", "协助整理并归档交易凭证", "Beim Ordnen und Archivieren der Belege geholfen"],
+        ["Membantu menyiapkan rekap keuangan berkala", "Helped prepare periodic financial summaries", "协助编制定期财务汇总", "Bei regelmäßigen Finanzübersichten unterstützt"]]],
+      [["Bendahara Acara MPAK 2020", "Treasurer, MPAK 2020 Event", "MPAK 2020 活动财务负责人", "Schatzmeister, Veranstaltung MPAK 2020"], "Jul – Okt 2021", [
+        ["Menyusun dan memantau anggaran acara", "Drafted and monitored the event budget", "编制并跟踪活动预算", "Veranstaltungsbudget erstellt und überwacht"],
+        ["Memproses permintaan dana serta penggantian biaya panitia", "Processed fund requests and committee reimbursements", "处理筹委会的经费申请与报销", "Mittelanfragen und Erstattungen des Komitees bearbeitet"],
+        ["Menyusun laporan realisasi anggaran", "Prepared the budget realisation report", "编制预算执行报告", "Bericht zur Budgetausführung erstellt"]]],
+      [["Bendahara Pemilihan Umum Komisariat HMP PL ITB 2021", "Treasurer, 2021 Commissariat General Election", "2021 年分会大选财务负责人", "Schatzmeister, Kommissariatswahl 2021"], "Nov 2020 – Feb 2021", [
+        ["Merencanakan anggaran pelaksanaan pemilu", "Planned the election budget", "制定选举执行预算", "Wahlbudget geplant"],
+        ["Mencatat dan mengendalikan pengeluaran panitia", "Recorded and controlled committee spending", "记录并控制筹委会支出", "Ausgaben des Komitees erfasst und kontrolliert"],
+        ["Menyusun laporan keuangan akhir kepanitiaan", "Prepared the committee's final financial report", "编制筹委会最终财务报告", "Abschließenden Finanzbericht des Komitees erstellt"]]]];
+    var bulan = [null, { Okt: "Oct" }, {}, { Okt: "Okt" }][i] || {};
+    document.getElementById("hmp-isi").innerHTML = "<h2>" + t(judul) + "</h2><p class=\"lead\">" + t(rekam) + "</p>" + peran.map(function (p) {
+      return "<h3>" + t(p[0]) + "</h3><p>" + p[1].replace(/Okt/g, bulan.Okt || "Okt") + "</p><details><summary>" + t(lihat) + "</summary><ul>" +
+        p[2].map(function (b) { return "<li>" + t(b) + "</li>"; }).join("") + "</ul></details>";
+    }).join("");
+  })();
+  </script>
   <script src="js/kabar.js?v=kabar-2"></script>
   <script src="js/main.js?v=zhde-1"></script>
   <script src="js/lang.js?v=zhde-1"></script>
